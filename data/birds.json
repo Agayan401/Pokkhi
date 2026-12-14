@@ -260,12 +260,12 @@
     "assameseTransliteration": "Konu.wa"
   },
   {
-    "id": "asian-tit",
-    "name": "Asian-Tit",
+    "id": "cinereous-tit",
+    "name": "cinereous-Tit",
     "assameseName": "ভদৰকলী",
     "iucnStatus": "LC",
     "description": "Assam Seasonality: Widespread year-round resident in open forests, woodlands and gardens. The size of the bird is 13-15 cm. Striking black-and-white head pattern, grey upperparts, and white underparts with a black ventral line. Dimorphism: Monomorphic; male ventral line is generally broader and deeper black than the female's.",
-    "image": "images/birds/asian-tit.avif",
+    "image": "images/birds/cinereous-tit.avif",
     "ebird": {
       "speciesCode": "cintit13",
       "url": "https://ebird.org/species/cintit13"
