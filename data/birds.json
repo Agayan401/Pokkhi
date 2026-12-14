@@ -5356,6 +5356,19 @@
     "assameseTransliteration": "Roja Xogun"
   },
   {
+    "id": "red-naped-ibis",
+    "name": "Red-naped Ibis (Indian Black Ibis)",
+    "assameseName": "ৰঙামূৰীয়া আকুহী বগ",
+    "iucnStatus": "LC",
+    "description": "Presence in Assam: Scarce and localized resident or wandering visitor, mostly recorded in the western Brahmaputra plains. Unlike most other ibises, it prefers drier open country, fallow fields and river margins over dense marshes—so while it can turn up sporadically year-round, it is far less common in humid Assam than in northern and peninsular India, with sightings most noticeable during the drier winter months. Identification: Measures 60–68 cm in length with a 90–115 cm wingspan. A large, dark brownish-black ibis with glossy bluish-green iridescence on the wings and a distinct white shoulder patch visible on the upper wing. Its bare black head is crowned by a bright crimson-red patch of warty skin extending onto the nape. Male vs. Female: Sexes are visually identical.",
+    "image": "images/birds/red-naped-ibis.avif",
+    "ebird": {
+      "speciesCode": "renibi1",
+      "url": "https://ebird.org/species/renibi1"
+      },
+    "assameseTransliteration": "Ronga.muriya Akuhi Bog"
+  }, 
+  {
     "id": "red-necked-falcon",
     "name": "Red-necked Falcon",
     "assameseName": "ৰঙামূৰীয়া শেন",
@@ -6238,19 +6251,6 @@
       "url": "https://ebird.org/species/steeag1"
     },
     "assameseTransliteration": "Gha.noni Kuru.wa"
-  },
-  {
-    "id": "steppe-eagle",
-    "name": "Steppe Eagle",
-    "assameseName": "বিলাতী ঈগল",
-    "iucnStatus": "EN",
-    "description": "Assam Seasonality: Active year-round resident or seasonal migrant in Assam's diverse floodplains and forest layers. The size of the bird is 62-81 cm. Distinctive local avian species with regional field marks. Dimorphism: Sexes vary; males frequently show brighter plumage during the spring breeding cycle.",
-    "image": "images/birds/steppe-eagle.avif",
-    "ebird": {
-      "speciesCode": "steeag1",
-      "url": "https://ebird.org/species/steeag1"
-    },
-    "assameseTransliteration": "Bilati igol"
   },
   {
     "id": "stork-billed-kingfisher",
