@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://gibs.earthdata.nasa.gov; connect-src 'self' https://photon.komoot.io; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://gibs.earthdata.nasa.gov https://tiles.maps.eox.at; connect-src 'self' https://photon.komoot.io; base-uri 'none'">
 <style>
 #areas .areaModes{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border-radius:12px;background:#edf4ef;margin:0 0 14px}
 #areas .areaModes button{border:0;border-radius:9px;padding:11px 12px;font-weight:650;color:#23533d;background:transparent}
@@ -143,7 +143,7 @@ body:has(dialog[open]){overflow:hidden}dialog{width:min(610px,95vw);border:0;bor
 #styles button[data-base] .ic:last-child{visibility:hidden}
 #styles button[data-base][aria-pressed=true]{background:var(--pale);border-color:var(--teal)}
 #styles button[data-base][aria-pressed=true] .ic:last-child{visibility:visible}
-#imageOptions label,#acquired{font-size:15px}
+#imageOptions label,#acquired,#satelliteSource{font-size:15px}#satelliteSource{display:block;width:100%;margin:6px 0 14px;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:#173f30}#dailyImageDate{margin-top:10px}
 #acquired{margin-left:8px;border-radius:8px;border:1px solid var(--line);padding:7px 9px}
 #placeFinder .look{min-height:50px}
 #placeFinder small{font-size:13px}
@@ -1642,7 +1642,7 @@ details.learn summary,#regionalYears summary{cursor:pointer;font-weight:600;colo
             <li><a href="https://pokkhi.in/anatomy.html">ID Guide</a></li>
         </ul>
     </nav>
-<div id="explorerBar"><strong>Explorer</strong><button type="button" data-home class="explorerHome"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3Z"/></svg> Explorer home</button></div>
+<div id="explorerBar"><strong>Pokkhi Explorer</strong><button type="button" data-home class="explorerHome"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3Z"/></svg> Explorer home</button></div>
 <main id="shell" data-view="explore">
 <section id="controls" aria-label="Explore by bird or area">
 <div class="identity" id="intro">
@@ -1706,7 +1706,7 @@ details.learn summary,#regionalYears summary{cursor:pointer;font-weight:600;colo
 </div>
 
 <div id="tileError" role="status" hidden>Habitat unavailable. Boundaries shown. <button class="link" id="retryTiles">Retry</button></div>
-<div id="baseError" role="status" hidden>Parts of the map did not load. <button class="link" id="retryBase">Retry</button><button class="link" id="defaultStyle">Habitat</button></div>
+<div id="baseError" role="status" hidden>Parts of the map did not load. <button class="link" id="retryBase">Retry</button><button class="link" id="fallbackStyle" hidden>Landsat 2000</button><button class="link" id="defaultStyle">Habitat</button></div>
 <div id="pickHint" role="status" hidden>Tap the map to place the pin</div><div id="centreTarget" aria-hidden="true" hidden></div><div id="mapAction"><button id="cancelPick" hidden>Cancel</button><button id="atCentre" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM12 2v5m0 10v5M2 12h5m10 0h5m-10 0h.1"/></svg> <span>Use map centre</span></button></div>
 </div>
 </div>
@@ -1869,10 +1869,14 @@ details.learn summary,#regionalYears summary{cursor:pointer;font-weight:600;colo
 </dialog>
 <dialog id="styles" aria-labelledby="styleTitle">
 <div class="dialogHead"><h2 id="styleTitle">Satellite imagery</h2><button data-home class="dialogHome" aria-label="Return to Explorer home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3Z"/></svg> <span>Explorer</span></button><button class="close" aria-label="Close satellite settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-<div class="scroll"><p>NASA Terra satellite imagery (250 m). Choosing an image date does not change bird reports or the 2022 habitat map.</p>
-<div id="imageOptions"><label for="acquired">Satellite date</label><input type="date" value="2025-11-15" min="2000-02-24" id="acquired" required>
-<p>Images may show clouds or gaps. For older, finer imagery (30 m), choose Landsat below.</p>
-<label class="checkrow"><input type="checkbox" id="landsat">Landsat annual mosaic · 2000</label></div>
+<div class="scroll"><p>Choose imagery for orientation. Satellite selection does not change the bird reports or the 2022 habitat map.</p>
+<div id="imageOptions"><label for="satelliteSource">Imagery source</label><select id="satelliteSource">
+<option value="sentinel">Sentinel-2 cloudless · 2016 (10 m)</option>
+<option value="terra">NASA Terra daily (250 m)</option>
+<option value="landsat">NASA Landsat mosaic · 2000 (30 m)</option>
+</select>
+<p id="imageryDescription">High-detail true-colour mosaic from 2016–2017, with cloud reduction. It is not a current or live image.</p>
+<div id="dailyImageDate" hidden><label for="acquired">Satellite date</label><input type="date" value="2025-11-15" min="2000-02-24" id="acquired" required disabled></div></div>
 <p>Street and satellite views request tiles for the visible area from external providers. The bird data stays on this site.</p>
 <button class="primary" id="applyStyle">Show map</button>
 </div></dialog>
@@ -1949,7 +1953,7 @@ details.learn summary,#regionalYears summary{cursor:pointer;font-weight:600;colo
 <h3>Habitat maps</h3>
 <ul class="facts"><li>Adapted from <a href="https://doi.org/10.5281/zenodo.15063683">GLC_FCS30D</a> by Liangyun Liu, Xiao Zhang and Zhehua Li and <a href="https://doi.org/10.5281/zenodo.10068479">GWL_FCS30D</a> by Liangyun Liu and Xiao Zhang, Aerospace Information Research Institute, Chinese Academy of Sciences.</li><li>Both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li><li>Portolan Mirrors tiles clipped, projected to Albers and aggregated by Pokkhi.</li></ul>
 <h3>Satellite imagery</h3>
-<ul class="facts"><li>Satellite imagery from <a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA’s Global Imagery Browse Services (GIBS)</a>, part of NASA’s Earth Science Data and Information System (ESDIS).</li><li>The options use MODIS Terra daily corrected reflectance and the Landsat WELD 2000 annual mosaic.</li><li>Imagery is for orientation only.</li><li>NASA does not endorse Pokkhi.</li></ul>
+<ul class="facts"><li>Default: <a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), 10 m cloud-reduced true-colour mosaic, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li><li>Alternative imagery from <a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA’s Global Imagery Browse Services (GIBS)</a>: MODIS Terra daily corrected reflectance (250 m) and Landsat WELD 2000 annual mosaic (30 m).</li><li>Imagery is for orientation only. Sentinel-2 and Landsat are historical mosaics; zooming beyond their native resolution enlarges pixels rather than creating detail.</li><li>NASA does not endorse Pokkhi.</li></ul>
 <h3>Street map and place names</h3>
 <ul class="facts"><li>Street tiles and online place results © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</li><li>Map data is available under the ODbL.</li><li>Interactive requests follow the <a href="https://operations.osmfoundation.org/policies/tiles/">tile usage policy</a>.</li><li>Online searches use <a href="https://photon.komoot.io/">Photon by komoot</a>.</li><li>Rounded place coordinates from <a href="https://download.geonames.org/export/dump/">GeoNames India</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li></ul>
 <h3>Software and privacy</h3>
@@ -1991,13 +1995,20 @@ function evidenceFor(x){
  body.replaceChildren();review.replaceChildren();
  $('evidence').open=!x.count;
  $('hint').textContent=has('reference')?'Documentary sources':extra[x.sci]?.[1].length?'Explore historical names':x.rank==='group'?'Species uncertain':!x.count?'Evidence review':!parts.length?'Total reports only':parts[1]?fmt(parts[1])+' preserved specimen records included':'View record types';
- body.append(el('h3',x.sci==='Antigone antigone'?'Historical evidence':'Included in the regional total'));
+ body.append(el('h3',x.reportIds?'Yellow-billed Whistling Thrush · original records':x.sci==='Antigone antigone'?'Historical evidence':'Included in the regional total'));
  if(parts.length){
   const list=el('ul','');
   ['Human observations','Preserved specimens','Other evidence'].forEach((label,i)=>{if(parts[i])list.append(el('li',label+' · '+fmt(parts[i])))});
   body.append(list);
  }else body.append(el('p',x.sci==='Antigone antigone'?'One preserved specimen. Excluded from all map-based statistics.':has('default')?'The public summary excludes flagged domestic and feral records.':'No accepted mapped reports in Explorer.'));
  if(x.rank==='group')body.append(el('p','Older identifications cannot reliably distinguish the species recognised today. These reports remain together in a historical group.'));
+ if(x.reportIds){
+  const [species,group]=whistlingPair();
+  body.append(el('h3','Blue Whistling Thrush (pre-split group) · original records'));
+  const list=el('ul','');['Human observations','Preserved specimens','Other evidence'].forEach((label,i)=>{const n=records[group.name][0][i];if(n)list.append(el('li',label+' · '+fmt(n)))});body.append(list);
+  body.append(el('p','Combined display: '+fmt(species.count)+' modern species reports and '+fmt(group.count)+' historical group reports. The old records keep their original taxon and GBIF links.'));
+  const citation=el('a','2026 taxonomic split · Cornell Clements Checklist');citation.href=whistlingTaxonomySource;citation.target='_blank';citation.rel='noopener';body.append(citation);
+ }
 
 
  const context={
@@ -2063,10 +2074,25 @@ const nameDisplayKey=name=>name.normalize('NFKD').toLowerCase()
 const sameDisplayName=(a,b)=>nameDisplayKey(a)===nameDisplayKey(b);
 const displayClementsAlias=x=>{
  const alias=clementsAliases[x.sci];
- return alias&&x.name!==alias?alias:'';
+ return alias&&!sameDisplayName(x.name,alias)?alias:'';
+};
+const whistlingPrimary='Myophonus flavirostris',whistlingHistorical='Myophonus caeruleus sensu lato';
+const whistlingTaxonomySource='https://www.birds.cornell.edu/clementschecklist/updates-and-corrections-october-2026/';
+const whistlingPair=()=>[d.birds.find(x=>x.sci===whistlingPrimary),d.birds.find(x=>x.sci===whistlingHistorical)];
+const whistlingView=x=>{
+ if(x.sci!==whistlingPrimary||x.reportIds)return x;
+ const [species,group]=whistlingPair();
+ if(!species||!group)return x;
+ const sum=k=>species[k].map((n,i)=>n+(group[k][i]||0));
+ return {...species,reportIds:[species.id,group.id],count:species.count+group.count,states:sum('states'),months:sum('months'),years:sum('years')};
+};
+const whistlingNote=()=>{
+ const [species,group]=whistlingPair();
+ return 'Includes '+fmt(group.count)+' Blue Whistling Thrush (pre-split group) reports alongside '+fmt(species.count)+' Yellow-billed Whistling Thrush reports (regional, all dates). The 2026 split treats the China-breeding species separately. Historical reports remain under their original identification; their inclusion is not taxonomic reassignment.';
 };
 const taxonomyNote=x=>{
  if(!x)return '';
+ if(x.sci===whistlingPrimary)return whistlingNote();
  const children=clementsIncludes[x.sci];
  if(children){
   const names=children.map(([name])=>name).filter(name=>name!==x.name);
@@ -2076,6 +2102,7 @@ const taxonomyNote=x=>{
  return alternate?'Also called '+alternate+' in eBird/Clements.':'';
 };
 const taxonomyLabel=(x,query='')=>{
+ if(x.sci===whistlingPrimary)return 'Includes Blue Whistling Thrush (pre-split group) reports';
  const children=clementsIncludes[x.sci];
  if(children){
   const names=children.filter(([name])=>name!==x.name);
@@ -2122,6 +2149,7 @@ document.querySelectorAll('.copySource').forEach(btn=>btn.onclick=async()=>{
 });
 const researchCounts={"Ardeola speciosa":{"iNaturalist":1}};
 function show(bird){
+ bird=whistlingView(bird);
  $('regionalYears').open=false;
  const supplement=researchCounts[bird.sci],note=$('researchNote');
  note.hidden=!supplement&&bird.sci!=='Antigone antigone';
@@ -2153,7 +2181,7 @@ function show(bird){
  if(b.rank==='group')$('family').textContent='Historical group';
  const historical=b.sci==='Antigone antigone';
  $('total').textContent=historical?'1':fmt(b.count);
- $('total').nextElementSibling.textContent=historical?'Historical specimen':'Regional reports';
+ $('total').nextElementSibling.textContent=b.reportIds?'Regional reports (including pre-split group)':historical?'Historical specimen':'Regional reports';
  $('detail').hidden=!b.states.length;$('notice').hidden=historical||!!b.states.length;
  $('notice').textContent='No accepted mapped reports in Explorer. This species may still occur in the region.';
  $('states').replaceChildren();$('geo').replaceChildren();$('bars').replaceChildren();
@@ -2176,9 +2204,9 @@ for(const [,links] of Object.values(extra))for(const [old,target] of links)oldNa
 function matchesBird(x,q){return [x.name,x.sci,...x.aliases,...(oldNames.get(x.sci)||[])].some(y=>fold(y).includes(q))}
 $('monthly').onclick=()=>{monthly=true;chart()};$('period').onclick=()=>{monthly=false;chart()};
 $('csv').onclick=()=>{
- const rows=[['English name','Scientific name','Breakdown','Category','Records','Source DOI','Reuse terms','Required GBIF citation'],...[
- ['Region','Northeast India (1803–2025)',b.count],...b.states.map((n,i)=>['State',d.states[i],n]),...b.months.map((n,i)=>['Month',months[i],n]),...b.years.map((n,i)=>['Period',years[i],n])
- ].map(r=>[b.name,b.sci,...r,'10.15468/dl.htsx8w','CC BY-NC 4.0 • see source credits','GBIF.org (30 December 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.htsx8w'])];
+ const rows=[['English name','Scientific name','Breakdown','Category','Records','Source DOI','Reuse terms','Required GBIF citation'],...(b.reportIds?whistlingPair():[b]).flatMap(x=>[
+ ['Region','Northeast India (1803–2025)',x.count],...x.states.map((n,i)=>['State',d.states[i],n]),...x.months.map((n,i)=>['Month',months[i],n]),...x.years.map((n,i)=>['Period',years[i],n])
+ ].map(r=>[x.name,x.sci,...r,'10.15468/dl.htsx8w','CC BY-NC 4.0 • see source credits','GBIF.org (30 December 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.htsx8w']))];
  const a=el('a','');a.download='Pokkhi-'+fold(b.name)+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 };
 for(const s of d.sources){const li=el('li',s.text+' · '),a=el('a',s.license.includes('zero')?'CC0':s.license.includes('by-nc')?'CC BY-NC 4.0':'CC BY 4.0');a.href=s.license;li.append(a);$('refs').append(li)}
@@ -2430,7 +2458,7 @@ const longMonths='January February March April May June July August September Oc
 longMonths.forEach((n,i)=>$('monthChoices').append(new Option(n,i)));
 const all=s=>[...document.querySelectorAll(s)],on=(id,fn)=>$(id).onclick=fn;
 const periodText=()=> (state.month<0?'':whenLabel().split(' · ')[0]+' · ')+(selectedCounts?yearsLabel():'1803–2025'),formatPoint=pt=>pt.lat.toFixed(4)+'° N · '+pt.lng.toFixed(4)+'° E';
-const state={mode:'explore',mask:255,district:null,areaChosen:false,pt:null,place:'',base:'habitat',dots:true,start:1803,end:2025,month:-1,landsat:false,day:'2025-11-15'};
+const state={mode:'explore',mask:255,district:null,areaChosen:false,pt:null,place:'',base:'habitat',dots:true,start:1803,end:2025,month:-1,satellite:'sentinel',day:'2025-11-15'};
 let data,failed=false,local=[],recent=[],run=0,visible=[],found=[],recentView,resetView=false;
 const mapped=new Set(d.birds.filter(x=>x.count).map(x=>x.name));
 d.birds.forEach((x,i)=>x.id=i);
@@ -2613,7 +2641,7 @@ function regionalYears(){
  loadYearIndex().then(()=>{
   if(bird!==b||!$('regionalYears').open)return;
   const sums=new Uint32Array(225),{year,amount,offsets}=yearsCache;
-  for(let j=0;j<offsets.length-1;j++)if((data.key[j]>>4)===bird.id)
+  for(let j=0;j<offsets.length-1;j++)if((bird.reportIds||[bird.id]).includes(data.key[j]>>4))
    for(let p=offsets[j];p<offsets[j+1];p++)if(year[p]<224)sums[year[p]]+=amount[p];
   if(sums.reduce((a,n)=>a+n,0)!==bird.count)throw Error();
   box.replaceChildren(el('p','Choose a year to show reports across all eight states on the map.'));
@@ -2658,7 +2686,7 @@ async function sourceList(sites,regional=false){
   let total=0;
   for(const s of sites)for(let j=s.start;j<s.end;j++){
    const key=data.key[j];
-   if((bird&&key>>4!==bird.id)||!periodOK(key&15,month))continue;
+   if((bird&&!(bird.reportIds||[bird.id]).includes(key>>4))||!periodOK(key&15,month))continue;
    for(let p=offsets[j];p<offsets[j+1];p++){
     const y=year[p]+1802;if(y>2025)continue;
     if((start!==1803||end!==2025)&&(y<start||y>end))continue;
@@ -2717,11 +2745,11 @@ function showPoint(bin){
  loadYearIndex().then(()=>{if(container.isConnected)dates.textContent='Reported years · '+datedSpan(yearCounts(bin.sites))}).catch(()=>{dates.textContent='Reported years unavailable.'});
  const statesHere=[...new Set(bin.sites.map(site=>d.states[site.st]))];
  container.append(el('small',statesHere.join(', ')+(bin.n===1?' · '+bin.anchor.lat.toFixed(2)+'° N, '+bin.anchor.lng.toFixed(2)+'° E':' · '+bin.n+' nearby location groups')));
- if(state.mode!=='bird'){
+ if(state.mode!=='bird'||b.reportIds){
   const totals=new Map(),amount=selectedCounts||data.amount;
   for(const site of bin.sites)for(let j=site.start;j<site.end;j++){
    const code=data.key[j],k=code>>4,n=amount[j];
-   if(n&&periodOK(code&15,state.month))totals.set(k,(totals.get(k)||0)+n);
+   if(n&&periodOK(code&15,state.month)&&(state.mode!=='bird'||b.reportIds.includes(k)))totals.set(k,(totals.get(k)||0)+n);
   }
   const list=el('ul','');list.className='pointBirds';
   for(const [k,n] of [...totals].sort((a,b)=>b[1]-a[1]||d.birds[a[0]].name.localeCompare(d.birds[b[0]].name))){
@@ -2817,7 +2845,7 @@ async function loadData(){
 }
 function periodOK(m,i){return i<0||m>0&&(i===m-1||i===12+Math.floor(m%12/3))}
 function aggregate(){
- const {sites,key}=data,amount=selectedCounts||data.amount,i=state.month,filter=state.mode==='bird'?b.id:-1;
+ const {sites,key}=data,amount=selectedCounts||data.amount,i=state.month,filter=state.mode==='bird'?(b.reportIds||[b.id]):null;
  const pt=state.pt,range=+radius.value*1000;
  let total=0;
  counts.fill(0);hist.fill(0);visible=[];
@@ -2828,9 +2856,9 @@ function aggregate(){
   let sum=0;
   for(let j=site.start;j<site.end;j++){
    const code=key[j],k=code>>4,m=code&15;
-   if(filter>=0&&filter!==k)continue;
+   if(filter&&!filter.includes(k))continue;
    const n=amount[j];
-   if(filter>=0&&m)hist[m-1]+=n;
+   if(filter&&m)hist[m-1]+=n;
    if(!periodOK(m,i))continue;
    counts[k]+=n;sum+=n;
   }
@@ -2839,6 +2867,16 @@ function aggregate(){
  return total;
 }
 let baseLayer;
+const satelliteSources={
+ sentinel:{label:'Sentinel-2 · 2016 · 10 m',url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',native:14,attribution:'<a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',description:'High-detail true-colour mosaic from 2016–2017, with cloud reduction. It is not a current or live image.'},
+ landsat:{label:'Landsat · 2000 · 30 m',url:'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual/default/2000-12-01/GoogleMapsCompatible_Level12/{z}/{y}/{x}.jpg',native:12,attribution:'<a href="https://www.earthdata.nasa.gov/gibs">NASA GIBS</a> · Landsat 2000',description:'Historical Landsat annual mosaic from 2000. Coverage and availability may vary.'},
+ terra:{label:'Terra · 250 m',native:9,attribution:'<a href="https://www.earthdata.nasa.gov/gibs">NASA GIBS</a> · Terra',description:'Daily NASA Terra imagery. Choose an acquisition date; clouds or gaps may obscure the ground.'}
+};
+function satelliteConfig(source,day){
+ const config=satelliteSources[source]||satelliteSources.sentinel;
+ if(source!=='terra')return config;
+ return {...config,label:'Terra · '+day,url:'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/'+day+'/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',attribution:config.attribution+' '+day};
+}
 function setBase(){
  if(baseLayer){baseLayer.remove();baseLayer=null}
  $('baseError').hidden=true;
@@ -2846,15 +2884,16 @@ function setBase(){
  $('shell').dataset.base=base;
  all('[data-layer]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.layer===base)));
  $('satOptions').hidden=base!=='satellite';
- $('imageDate').textContent=state.landsat?'Landsat 2000':state.day;
+ const satellite=satelliteConfig(state.satellite,state.day);
+ $('imageDate').textContent=satellite.label;
+ $('fallbackStyle').hidden=base!=='satellite'||state.satellite!=='sentinel';
  syncMapKey();
  if(showHabitat())regionMask.remove();else regionMask.addTo(map);
  applyLayer();
- const nasa=state.landsat?'Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual/default/2000-12-01/GoogleMapsCompatible_Level12':'MODIS_Terra_CorrectedReflectance_TrueColor/default/'+state.day+'/GoogleMapsCompatible_Level9';
  if(!showHabitat()){
-  const street=base==='street',url=street?'https://tile.openstreetmap.org/{z}/{x}/{y}.png':'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/'+nasa+'/{z}/{y}/{x}.jpg';
-  const attribution=street?'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>':'<a href="https://www.earthdata.nasa.gov/gibs">NASA GIBS</a> · '+(state.landsat?'Landsat 2000':'Terra '+state.day);
-  const layer=L.tileLayer(url,{noWrap:true,bounds:mapBounds,maxZoom:17,maxNativeZoom:street?17:state.landsat?12:9,attribution,referrerPolicy:'strict-origin-when-cross-origin',updateWhenIdle:true});
+  const street=base==='street',url=street?'https://tile.openstreetmap.org/{z}/{x}/{y}.png':satellite.url;
+  const attribution=street?'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>':satellite.attribution;
+  const layer=L.tileLayer(url,{noWrap:true,bounds:mapBounds,maxZoom:17,maxNativeZoom:street?17:satellite.native,attribution,referrerPolicy:'strict-origin-when-cross-origin',updateWhenIdle:true,keepBuffer:2});
   baseLayer=layer;layer.on('tileerror',()=>{if(layer===baseLayer)$('baseError').hidden=false});layer.addTo(map);
  }
  paintStates();paint();
@@ -2870,19 +2909,26 @@ on('mapKey',()=>openDialog('keyPanel'));
 const desktopLegend=$('desktopKey');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&desktopLegend.open&&innerWidth>800){desktopLegend.open=false;desktopLegend.querySelector('summary').focus({preventScroll:true})}});
 document.addEventListener('pointerdown',e=>{if(desktopLegend.open&&!desktopLegend.contains(e.target))desktopLegend.open=false});
+function syncSatelliteSettings(){
+ const source=$('satelliteSource').value,daily=source==='terra';
+ $('dailyImageDate').hidden=!daily;$('acquired').disabled=!daily;
+ $('imageryDescription').textContent=satelliteSources[source].description;
+}
 function settings(){
  $('acquired').max=new Date(Date.now()-86400000).toISOString().slice(0,10);
- $('acquired').value=state.day;$('landsat').checked=state.landsat;$('acquired').disabled=state.landsat;
+ $('acquired').value=state.day;$('satelliteSource').value=state.satellite;syncSatelliteSettings();
  openDialog('styles');
 }
 on('satOptions',settings);
-$('landsat').onchange=()=>$('acquired').disabled=$('landsat').checked;
+$('satelliteSource').onchange=syncSatelliteSettings;
 on('applyStyle',()=>{
- if(!$('landsat').checked&&!$('acquired').reportValidity())return;
- state.landsat=$('landsat').checked;
- if(!state.landsat)state.day=$('acquired').value;
+ const source=$('satelliteSource').value;if(!Object.hasOwn(satelliteSources,source))return;
+ if(source==='terra'&&!$('acquired').reportValidity())return;
+ state.satellite=source;
+ if(source==='terra')state.day=$('acquired').value;
  closeDialog(()=>{setBase();draw()});
 });
+on('fallbackStyle',()=>{state.satellite='landsat';setBase();draw()});
 on('retryBase',setBase);
 on('defaultStyle',()=>switchMap('habitat'));
 let tiles,loadingTiles=false;
@@ -3137,7 +3183,7 @@ function yearCounts(sites){
  const {offsets,year,amount}=yearsCache, sums=new Uint32Array(225);
  for(const s of sites)for(let j=s.start;j<s.end;j++){
   const k=data.key[j];
-  if((state.mode==='bird'&&k>>4!==b.id)||!periodOK(k&15,state.month))continue;
+  if((state.mode==='bird'&&!(b.reportIds||[b.id]).includes(k>>4))||!periodOK(k&15,state.month))continue;
   for(let p=offsets[j];p<offsets[j+1];p++){
    const y=year[p];if(y===224)continue;
    if(!selectedCounts||(1802+y>=state.start&&1802+y<=state.end))sums[y]+=amount[p];
@@ -3208,7 +3254,7 @@ function draw(){
  const species=d.birds.filter(x=>counts[x.id]&&x.rank!=='group').length;
  const groups=d.birds.filter(x=>counts[x.id]&&x.rank==='group').length;
  const active=hasSelection()||state.month!==-1||!!selectedCounts;
- $('reports').textContent=fmt(total);$('countLabel').textContent=total===1?'Report':'Reports';
+ $('reports').textContent=fmt(total);$('countLabel').textContent=bird&&b.reportIds?'Reports incl. pre-split group':total===1?'Report':'Reports';
  $('statesN').textContent=fmt(bird?visible.length:species);
  $('secondLabel').textContent=bird?(visible.length===1?'Reported location':'Reported locations'):species===1?'Species':'Species';
  $('limited').hidden=true;
@@ -3227,6 +3273,10 @@ function draw(){
    missing?'Read the evidence':active?'Clear area and date filters':'',missing?profile:clearFilters,true);
  }
  if(bird){
+  if(b.reportIds){
+   const [species,group]=whistlingPair();
+   $('selectedTaxonomy').textContent='Selected filters: '+fmt(counts[species.id])+' Yellow-billed reports + '+fmt(counts[group.id])+' Blue Whistling Thrush (pre-split group) reports. Historical identifications remain unchanged (2026 split).';
+  }
   $('miniChart').hidden=!hist.some(Boolean);
   if(active||!total){
    $('limited').hidden=false;$('limited').textContent=scope+'All eight states · '+fmt(b.count)+(b.count===1?' mapped report':' mapped reports')+' across all dates.';
@@ -3754,7 +3804,7 @@ function entry(x,near=false){
  if(near){const num=el('span',fmt(counts[x.id]));num.className='entryKind';if(x.rank==='group')v.append(el('small','Historical group'));btn.append(num)}
  else{
   const kind=el('span',kinds(x));kind.className='entryKind';
-  if(x.count)kind.append(el('small',fmt(x.count)+(x.count===1?' report':' reports')+' · Region, all dates'));
+  if(x.count){const shown=whistlingView(x);kind.append(el('small',fmt(shown.count)+(shown.count===1?' report':' reports')+(shown.reportIds?' (incl. pre-split group)':'')+' · Region, all dates'));}
   btn.append(kind);
  }
  btn.onclick=()=>{if(near)choose(x,true);else closeDialog(()=>choose(x,false))};
@@ -3899,7 +3949,7 @@ function go(mode,remember=true){
 }
 function home(){
  const reset=()=>{
-  state.base='habitat';state.landsat=false;state.day='2025-11-15';desktopLegend.open=false;
+  state.base='habitat';state.satellite='sentinel';state.day='2025-11-15';desktopLegend.open=false;
   $('q').value='';clearBirdSearch();placeInput.value='';
   resetFilters();history.replaceState({mode:'explore'},'',location.pathname+location.search);
   $('searchInput').focus({preventScroll:true});
