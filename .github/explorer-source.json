@@ -1,9 +1,9 @@
 {
   "sourceRepository": "Agayan401/pokkhi-habitat-explorer",
-  "sourceCommit": "1cc603e56dc1bd33b7540e76d66dfe262cd9c3e6",
+  "sourceCommit": "6d5e5584044008aaaddd4d649f53bc9b3296709e",
   "destination": "explorer/",
   "fileCount": 1423,
-  "totalBytes": 47526187,
+  "totalBytes": 47526186,
   "sourceReleaseManifest": "release/checksums.json",
   "allSHA256Verified": true
 }

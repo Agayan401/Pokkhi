@@ -1108,7 +1108,7 @@ const anatomyInfo = {
     },
     "Eye Ring": {
         title: "Eye Ring",
-        description: "An eye ring is a ring of feathers or bare skin surrounding the eye. Its presence, colour, and thickness are useful identification features.",
+        description: "An eye ring is a ring of feathers or bare skin surrounding the eye. Its presence, colour and thickness are useful identification features.",
         image: "images/eye_ring.webp",
         caption: "Eye ring of an Indian White Eye.",
         examples: ["Indian White Eye", "Yellow-eyed Babbler"]
@@ -1199,7 +1199,7 @@ const anatomyInfo = {
     },
     "Tail": {
         title: "Tail",
-        description: "The tail helps with balance, steering, braking, and display. Tail length, shape, and pattern are often important identification features.",
+        description: "The tail helps with balance, steering, braking and display. Tail length, shape and pattern are often important identification features.",
         image: "images/tail.webp",
         caption: "Tail of a Long-tailed Shrike.",
         examples: ["Long-tailed Shrike", "Fork-tailed Drongo"]
