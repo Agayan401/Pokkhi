@@ -1878,7 +1878,7 @@ p {
 }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 768px) {
 
 .logo img {
 
@@ -2037,10 +2037,6 @@ p {
 
     font-size: 0.95rem;
 }
-
-}
-
-@media (max-width: 768px) {
 
     /* =========================
    MOBILE HERO
