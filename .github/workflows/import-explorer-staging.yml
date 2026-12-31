@@ -1,0 +1,60 @@
+name: Stage stable Pokkhi Explorer copy
+on:
+  push:
+    branches: [explorer-domain-import]
+    paths: ['.github/workflows/import-explorer-staging.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: explorer-domain-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/explorer-domain-import'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: explorer-domain-import
+      - name: Checkout exact live Explorer release
+        uses: actions/checkout@v4
+        with:
+          repository: Agayan401/pokkhi-habitat-explorer
+          ref: 1cc603e56dc1bd33b7540e76d66dfe262cd9c3e6
+          path: _explorer_source
+          persist-credentials: false
+      - name: Assemble only checksum-verified public release files
+        run: |
+          test "$(git -C _explorer_source rev-parse HEAD)" = "1cc603e56dc1bd33b7540e76d66dfe262cd9c3e6"
+          test ! -e explorer
+          cd _explorer_source
+          python3 release/assemble.py "$GITHUB_WORKSPACE/explorer"
+      - name: Verify exact copy and write provenance
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          checks=json.loads(Path('_explorer_source/release/checksums.json').read_text())
+          root=Path('explorer')
+          files={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+          assert files==set(checks), (len(files),len(checks))
+          for name,digest in checks.items():
+              assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest, name
+          assert len(files)==1423, len(files)
+          assert 'bird-photos/catalog.json' not in files
+          assert (root/'index.html').is_file()
+          report={'sourceRepository':'Agayan401/pokkhi-habitat-explorer','sourceCommit':'1cc603e56dc1bd33b7540e76d66dfe262cd9c3e6','destination':'explorer/','fileCount':len(files),'totalBytes':sum((root/p).stat().st_size for p in files),'sourceReleaseManifest':'release/checksums.json','allSHA256Verified':True}
+          Path('.github/explorer-source.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PY
+      - name: Commit exact public snapshot to staging only
+        run: |
+          test "$(git branch --show-current)" = explorer-domain-import
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add explorer .github/explorer-source.json
+          git commit -m 'Stage checksum-verified live Explorer snapshot at /explorer/'
+          git push origin HEAD:refs/heads/explorer-domain-import
