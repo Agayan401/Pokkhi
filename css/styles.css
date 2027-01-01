@@ -520,16 +520,23 @@ p {
     gap: .8rem;
 }
 
-.status-legend span {
-
+.status-legend button {
     padding: .45rem .85rem;
-
+    border: 2px solid transparent;
     border-radius: 999px;
-
+    min-height: 38px;
+    font: inherit;
     font-weight: 700;
-
+    line-height: 1.15;
     color: white;
+    cursor: pointer;
+    transition: box-shadow .2s ease, transform .2s ease;
 }
+.status-legend button:disabled { cursor: wait; opacity: .75; }
+.status-legend button:not(:disabled):hover { transform: translateY(-1px); }
+.status-legend button[aria-pressed="true"] { border-color: #14532d; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #14532d; }
+.status-legend button:focus-visible { outline: 3px solid #14532d; outline-offset: 3px; }
+#countLC, #countVU, #countEN { color: #111827; }
 
 #countLC {
     background: #22c55e;
@@ -1916,11 +1923,15 @@ p {
     pointer-events: auto;
 }
 
+.navbar-title { min-width: 0; }
+
 .navbar-title img {
 
-    height: 42px;
+    height: 50px;
 
     width: auto;
+    max-width: 100%;
+    object-fit: contain;
 }
 
 .nav-links {
@@ -2125,7 +2136,7 @@ p {
         gap: .5rem;
     }
 
-    .status-legend span {
+    .status-legend button {
 
         font-size: .8rem;
     }
@@ -3522,4 +3533,49 @@ MOBILE
     .navbar-title img { height: 56px; max-width: 100%; object-fit: contain; }
     .nav-links { gap: clamp(.75rem, 1.5vw, 1.5rem); flex: 0 0 auto; }
     .nav-links a { white-space: nowrap; }
+}
+
+/* A direct distribution link alongside the existing conservation badge. */
+.bird-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .55rem;
+}
+.card-explorer-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: .45rem .8rem;
+    border: 1px solid #c5ddcb;
+    border-radius: 10px;
+    background: #f0f6f0;
+    color: #14532d;
+    font-size: .86rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.card-explorer-link:hover { background: #dcfce7; border-color: #86c99a; }
+.card-explorer-link:focus-visible, #modalExplorer:focus-visible { outline: 3px solid rgba(20,83,45,.35); outline-offset: 2px; }
+.modal-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; align-items: center; }
+.modal-links #modalEbird { margin-top: 0; }
+#modalExplorer {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .7rem 1rem;
+    border: 1px solid #14532d;
+    border-radius: 10px;
+    background: #14532d;
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+#modalExplorer:hover { background: #1c6940; }
+@media (max-width: 768px) {
+    .status-legend button { min-height: 40px; }
+    .card-explorer-link { min-height: 44px; }
 }
