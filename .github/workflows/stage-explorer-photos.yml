@@ -1,0 +1,79 @@
+name: Stage verified Explorer photographs
+on:
+  push:
+    branches: [photos/production-rollout-20270101]
+    paths: ['.github/workflows/stage-explorer-photos.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Agayan401/pokkhi-habitat-explorer
+          ref: ff09dbb71b18862eb34bab210df84e32662d53fe
+          path: .photo-source
+          persist-credentials: false
+          sparse-checkout: |
+            release/checksums.json
+            release/web/bird-photo-catalogue.js
+            release/web/bird-image-previews.json
+            release/web/bird-photo-packs
+          sparse-checkout-cone-mode: false
+      - name: Validate and stage photos only
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, pathlib, re
+          src = pathlib.Path('.photo-source/release')
+          output = pathlib.Path('explorer')
+          sums = (src/'checksums.json').read_bytes()
+          assert hashlib.sha256(sums).hexdigest() == 'f52aa794626eecf93f88447b9de22553e198a8a2d150cfedd3cab26957630a53'
+          manifest = json.loads(sums)
+          def checked(name):
+              data = (src/'web'/name).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == manifest[name], name
+              return data
+          catalogue = checked('bird-photo-catalogue.js')
+          assert hashlib.sha256(catalogue).hexdigest() == 'f0360539fe3b6fc818cc0e41fdcfeb5d6caec3da58be918b5f1fbd0602e9376d'
+          prefix = 'window.PokkhiPhotoCatalogue = '
+          txt = catalogue.decode('utf-8').strip()
+          assert txt.startswith(prefix) and txt.endswith(';')
+          rows = json.loads(txt[len(prefix):-1])
+          assert len(rows) == 427
+          paths = {}
+          for sci, row in rows.items():
+              target = row['thumb']
+              assert re.fullmatch(r'bird-photos/[a-z-]+\.jpg',target), target
+              assert target not in paths
+              paths[target] = row['sha256']
+          assert len(paths) == 427
+          packs = sorted(k for k in manifest if k.startswith('bird-photo-packs/'))
+          assert len(packs) == 28
+          seen = set()
+          for rel in packs:
+              assert re.fullmatch(r'bird-photo-packs/pack-[0-9]{3}\.json', rel)
+              for filename, encoded in json.loads(checked(rel)).items():
+                  assert re.fullmatch(r'[a-z-]+\.jpg',filename)
+                  relative = 'bird-photos/'+filename
+                  assert relative in paths and relative not in seen
+                  image = base64.b64decode(encoded, validate=True)
+                  assert image[:2] == b'\xff\xd8' and image[-2:] == b'\xff\xd9'
+                  assert hashlib.sha256(image).hexdigest() == paths[relative]
+                  target = output/relative
+                  target.parent.mkdir(exist_ok=True)
+                  target.write_bytes(image)
+                  seen.add(relative)
+          assert seen == set(paths)
+          (output/'bird-photo-catalogue.js').write_bytes(catalogue)
+          (output/'bird-image-previews.json').write_bytes(checked('bird-image-previews.json'))
+          print('427 individual JPEGs, catalogue and six pilot previews verified')
+          PY
+      - name: Commit validated images to staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add explorer/bird-photos explorer/bird-photo-catalogue.js explorer/bird-image-previews.json
+          git commit -m "Stage 427 verified bird photographs and six pilot previews"
+          git push origin HEAD:photos/production-rollout-20270101
