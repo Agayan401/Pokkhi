@@ -3210,6 +3210,7 @@ MOBILE
 ========================================== */
 
 #sources,
+#explorer-citation,
 #disclaimer,
 #privacy,
 #terms,
@@ -3224,6 +3225,7 @@ MOBILE
 }
 
 #sources h2,
+#explorer-citation h2,
 #disclaimer h2,
 #privacy h2,
 #terms h2,
@@ -3236,6 +3238,7 @@ MOBILE
 }
 
 #sources p,
+#explorer-citation p,
 #disclaimer p,
 #privacy p,
 #terms p,
@@ -3247,7 +3250,10 @@ MOBILE
 
 }
 
-#sources h3{
+#sources h3,
+#explorer-citation h3,
+#privacy h3,
+#terms h3{
 
     margin:2rem 0 .8rem;
 
@@ -3257,19 +3263,67 @@ MOBILE
 
 }
 
-#sources ul{
+#sources ul,
+#explorer-citation ul{
 
     margin:1rem 0 1.5rem 1.5rem;
 
 }
 
-#sources li{
+#sources li,
+#explorer-citation li{
 
     margin-bottom:.55rem;
 
     line-height:1.8;
 
 }
+
+/* Reuse the information-page typography for the Explorer policy sections. */
+#explorer-citation p + p,
+#disclaimer p + p,
+#privacy p + p,
+#terms p + p {
+    margin-top: .9rem;
+}
+
+#explorer-citation a,
+#disclaimer a,
+#privacy a,
+#terms a {
+    color: #14532d;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+}
+
+#explorer-citation,
+#contact {
+    scroll-margin-top: 118px;
+}
+
+#contact .contact-emails {
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    margin-top: 18px;
+    text-align: center;
+}
+
+#contact .contact-emails a {
+    color: #14532d;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+#contact .contact-emails a:hover,
+#contact .contact-emails a:focus-visible {
+    text-decoration: underline;
+}
+
 /* ==========================
    INFORMATION PAGE MOBILE FIX
 ========================== */
@@ -3277,6 +3331,7 @@ MOBILE
 @media (max-width: 768px) {
 
     #sources,
+    #explorer-citation,
     #disclaimer,
     #privacy,
     #terms,
@@ -3287,6 +3342,7 @@ MOBILE
     }
 
     #sources h2,
+    #explorer-citation h2,
     #disclaimer h2,
     #privacy h2,
     #terms h2,
@@ -3297,6 +3353,7 @@ MOBILE
     }
 
     #sources p,
+    #explorer-citation p,
     #disclaimer p,
     #privacy p,
     #terms p,
@@ -3456,4 +3513,13 @@ MOBILE
         transition-duration: 0.55s;
     }
 
+}
+
+/* Keep the longer Explorer label clear of the centred wordmark on smaller desktops. */
+@media (min-width: 769px) and (max-width: 1240px) {
+    .navbar { gap: 1rem; padding-inline: 1rem; }
+    .navbar-title { position: static; transform: none; min-width: 0; flex: 0 1 auto; }
+    .navbar-title img { height: 56px; max-width: 100%; object-fit: contain; }
+    .nav-links { gap: clamp(.75rem, 1.5vw, 1.5rem); flex: 0 0 auto; }
+    .nav-links a { white-space: nowrap; }
 }

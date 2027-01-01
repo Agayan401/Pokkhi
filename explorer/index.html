@@ -1291,6 +1291,16 @@ TEAM MODAL
 @media(max-width:480px){#searchInput{padding:16px}}
 /* Shared Pokkhi interface from Agayan401/Pokkhi @ 0478d717a80c9037805244594529d26c82ffa2ab. Header/footer art and styles are original project assets. */
 /* Integration overrides: keep the shared site styling, isolate it from the explorer controls. */
+
+/* Keep the longer Explorer label clear of the centred wordmark on smaller desktops. */
+@media (min-width: 769px) and (max-width: 1240px) {
+    #pokkhiNavbar.navbar { gap: 1rem; padding-inline: 1rem; }
+    #pokkhiNavbar .navbar-title { position: static; transform: none; min-width: 0; flex: 0 1 auto; }
+    #pokkhiNavbar .navbar-title img { height: 56px; max-width: 100%; object-fit: contain; }
+    #pokkhiNavbar .nav-links { gap: clamp(.75rem, 1.5vw, 1.5rem); flex: 0 0 auto; }
+    #pokkhiNavbar .nav-links a { white-space: nowrap; }
+}
+
 :root{--pokkhi-nav-height:102px;--explorer-bar-height:40px;--head:calc(var(--pokkhi-nav-height) + var(--explorer-bar-height))}
 #pokkhiNavbar{width:100%;height:var(--pokkhi-nav-height);grid-area:auto;justify-self:auto;gap:0;font:16px/1.2 Inter,Arial,sans-serif}
 html,body{max-width:100%;min-width:0;overflow-x:clip}
@@ -1655,7 +1665,7 @@ details.learn summary,#regionalYears summary{cursor:pointer;font-weight:600;colo
             <li><a href="https://pokkhi.in/">Home</a></li>
             <li><a href="https://pokkhi.in/#directory">Directory</a></li>
             <li><a href="https://pokkhi.in/#about">About</a></li>
-            <li><a href="https://pokkhi.in/explorer/">Explorer</a></li>
+            <li><a href="https://pokkhi.in/explorer/">Pokkhi Explorer</a></li>
             <li><a href="https://pokkhi.in/anatomy.html">ID Guide</a></li>
         </ul>
     </nav>
