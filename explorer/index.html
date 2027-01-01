@@ -1176,11 +1176,15 @@ TEAM MODAL
     pointer-events: auto;
 }
 
+.navbar-title { min-width: 0; }
+
 .navbar-title img {
 
-    height: 42px;
+    height: 50px;
 
     width: auto;
+    max-width: 100%;
+    object-fit: contain;
 }
 
 .nav-links {
@@ -3773,6 +3777,13 @@ const clementsIncludes={"Porphyrio porphyrio":[["Gray-headed Swamphen","Porphyri
 const clementsNames=x=>[...(clementsAliases[x.sci]?[clementsAliases[x.sci]]:[]),...(clementsIncludes[x.sci]||[]).flat()];
 const regionalNames=JSON.parse($('regionalNames').textContent);
 const regionalFor=x=>regionalNames[x.sci]||[];
+// Directory IDs, not loose common-name matching, resolve the published crosswalk.
+const directoryBirdById=new Map(d.birds.filter(x=>regionalFor(x)[3]).map(x=>[regionalFor(x)[3],x]));
+function directoryBirdFromHash(hash){
+ const prefix='#bird=';
+ if(!hash.startsWith(prefix))return null;
+ try{return directoryBirdById.get(decodeURIComponent(hash.slice(prefix.length)))||null}catch{return null}
+}
 const relatedNames=x=>[...x.aliases,...(oldNames.get(x.sci)||[]),...(alsoCalled.get(x.sci)||[]),...clementsNames(x),...(regionalFor(x)[2]&&regionalFor(x)[2]!==x.name?[regionalFor(x)[2]]:[])];
 const searchIndex=new Map(d.birds.map(x=>{
  const [assameseName='',assameseTransliteration='']=regionalFor(x);
@@ -3946,9 +3957,14 @@ function identity(x){
  $('recent').replaceChildren();$('historyBox').hidden=recent.length<2;
  for(const y of recent.slice(1)){const btn=el('button',y.name);btn.onclick=()=>choose(y);$('recent').append(btn)}
 }
-function choose(x,near=false){
+function choose(x,near=false,remember=true){
  if(state.mode==='explore')recentView={y:scrollY,pt:map.getCenter(),zoom:map.getZoom(),filter:signature()};
- clearBirdSearch();state.dots=true;summaryView='species';setPicking(false);identity(x);go('bird');
+ clearBirdSearch();state.dots=true;summaryView='species';setPicking(false);identity(x);go('bird',remember);
+ // On an incoming directory link, keep the URL aligned with subsequent selections.
+ if(!history.state?.stack?.length&&(!remember||location.hash.startsWith('#bird='))){
+  const slug=regionalFor(x)[3];
+  history.replaceState({...history.state,mode:'bird'},'',slug?'#bird='+encodeURIComponent(slug):'#birds');
+ }
 }
 function signature(){return JSON.stringify([state.mask,state.district,state.pt?.lat,state.pt?.lng,radius.value,state.month,state.start,state.end])}
 function profile(){if(!b)return;openDialog('profile');$('panel').scrollTop=0}
@@ -4057,14 +4073,21 @@ window.addEventListener('popstate',e=>{
  const stack=e.state?.stack||[];
  for(const dialog of all('dialog[open]').reverse())if(!stack.includes(dialog.id))dialog.close();
  for(const id of stack)if(!$(id).open)$(id).showModal();
- if(e.state?.mode&&state.mode!==e.state.mode)go(e.state.mode,false);
+ const linked=directoryBirdFromHash(location.hash);
+ if(e.state?.mode==='bird'&&linked&&!stack.length&&b?.sci!==linked.sci)choose(linked,false,false);
+ else if(e.state?.mode&&state.mode!==e.state.mode)go(e.state.mode,false);
  const proceed=afterBack;afterBack=null;proceed?.();
 });
-const hash=location.hash;
+const hash=location.hash,linkedBird=directoryBirdFromHash(hash);
 history.replaceState({mode:'explore'},'');
-go('explore',false);
-if(['#sources','#methods','#tutorial'].includes(hash))guide(hash.slice(1));
-if(['#birds','#panel'].includes(hash))finder();
-if(['#habitat','#terrain'].includes(hash)){draw()}
+if(linkedBird){
+ // Enter the species directly without an intermediate history entry.
+ choose(linkedBird,false,false);
+}else{
+ go('explore',false);
+ if(['#sources','#methods','#tutorial'].includes(hash))guide(hash.slice(1));
+ if(['#birds','#panel'].includes(hash)||hash.startsWith('#bird='))finder();
+ if(['#habitat','#terrain'].includes(hash)){draw()}
+}
 loadData();
 </script></body></html>

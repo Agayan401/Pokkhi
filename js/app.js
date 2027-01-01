@@ -89,6 +89,7 @@ const suggestionsBox = document.getElementById("suggestions");
 const directorySuggestionsBox = document.getElementById("directorySuggestions");
 const resetSearchBtn = document.getElementById("resetSearchBtn");
 const loadMoreBtn = document.getElementById("loadMoreBtn");
+const statusLegendButtons = [...document.querySelectorAll(".status-legend button[data-status]")];
 
 let birdsPerPage = 12;
 let visibleBirds = 12;
@@ -419,6 +420,15 @@ function updateStatistics() {
     document.getElementById("countEN").textContent = `EN ${en}`;
     document.getElementById("countCR").textContent = `CR ${cr}`;
 
+    const categoryCounts = { LC: lc, NT: nt, VU: vu, EN: en, CR: cr };
+    statusLegendButtons.forEach(button => {
+        const code = button.dataset.status;
+        const label = Array.from(statusFilter.options).find(option => option.value === code)?.textContent || code;
+        button.setAttribute("aria-label", `${label}: ${categoryCounts[code]} species. Filter the directory.`);
+        button.disabled = false;
+    });
+    syncStatusLegend();
+
     const total = lc + nt + vu + en + cr;
     if (total > 0) {
         document.getElementById("barLC").style.width = `${(lc / total) * 100}%`;
@@ -434,7 +444,8 @@ function updateStatistics() {
 function updateResultCount() {
     const resultCount = document.getElementById("resultCount");
     if (resultCount) {
-        resultCount.textContent = `Showing ${filteredBirds.length} birds`;
+        const selected = statusFilter && statusFilter.value !== "All" ? ` · ${statusFilter.selectedOptions[0].textContent}` : "";
+        resultCount.textContent = `Showing ${filteredBirds.length} ${filteredBirds.length === 1 ? "bird" : "birds"}${selected}`;
     }
 }
 
@@ -525,6 +536,24 @@ const excludedBirds = new Set([
     "white-throated-needletail"
 ]);
 
+function explorerHref(bird) {
+    return "/explorer/#bird=" + encodeURIComponent(bird.id);
+}
+function appendExplorerLink(card, bird) {
+    const actions = card.querySelector(".bird-card-actions");
+    if (!actions) return;
+    const link = document.createElement("a");
+    link.className = "card-explorer-link";
+    link.href = explorerHref(bird);
+    link.textContent = "View in Explorer →";
+    link.setAttribute("aria-label", "View " + bird.name + " in Pokkhi Explorer");
+    actions.appendChild(link);
+}
+function handleDirectoryCardClick(event, bird) {
+    if (event.target.closest("a")) return; // Follow the Explorer link, without also opening the card modal.
+    openModal(bird);
+}
+
 function renderBirdOfDay() {
     const container = document.getElementById("birdOfDay");
     if (!birds.length) return;
@@ -547,7 +576,7 @@ function renderBirdOfDay() {
             <div class="bird-info">
                 <h3>${bird.name}</h3>
                 <p class="assamese-name">${getAssameseDisplay(bird)}</p>
-                <span class="status-badge ${getStatusClass(bird.iucnStatus)}">${bird.iucnStatus || ""}</span>
+                <div class="bird-card-actions"><span class="status-badge ${getStatusClass(bird.iucnStatus)}">${bird.iucnStatus || ""}</span></div>
                 <p class="featured-description">${(bird.description || "").substring(0, 180)}...</p>
                 <button class="featured-btn">Learn More</button>
             </div>
@@ -556,7 +585,8 @@ function renderBirdOfDay() {
 
     const card = container.querySelector(".bird-card");
     if (card) {
-        card.addEventListener("click", () => openModal(bird));
+        appendExplorerLink(card, bird);
+        card.addEventListener("click", event => handleDirectoryCardClick(event, bird));
     }
 }
 
@@ -580,10 +610,11 @@ function renderBirds(birdList) {
             <div class="bird-info">
                 <h3>${bird.name}</h3>
                 <p class="assamese-name">${getAssameseDisplay(bird)}</p>
-                <span class="status-badge ${getStatusClass(bird.iucnStatus)}">${bird.iucnStatus || ""}</span>
+                <div class="bird-card-actions"><span class="status-badge ${getStatusClass(bird.iucnStatus)}">${bird.iucnStatus || ""}</span></div>
             </div>
         `;
-        card.addEventListener("click", () => openModal(bird));
+        appendExplorerLink(card, bird);
+        card.addEventListener("click", event => handleDirectoryCardClick(event, bird));
         birdGrid.appendChild(card);
     });
 
@@ -755,6 +786,25 @@ function performSearch() {
 }, 500);
 }
 
+function syncStatusLegend() {
+    const status = statusFilter?.value || "All";
+    statusLegendButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.status === status)));
+}
+statusLegendButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        if (!birds.length || !statusFilter) return;
+        for (const input of [searchInput, directorySearchInput]) {
+            if (input) { input.value = ""; input.blur(); }
+        }
+        statusFilter.value = button.dataset.status;
+        filterBirds();
+        document.getElementById("directory")?.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+            block: "start"
+        });
+    });
+});
+
 function filterBirds() {
     const heroSearch = searchInput.value.toLowerCase().trim();
     const directorySearch = directorySearchInput ? directorySearchInput.value.toLowerCase().trim() : "";
@@ -771,6 +821,7 @@ function filterBirds() {
     const hasActiveFilter = search !== "" || status !== "All";
     if (resetSearchBtn) resetSearchBtn.style.display = hasActiveFilter ? "inline-block" : "none";
 
+    syncStatusLegend();
     renderBirds(filteredBirds);
     updateResultCount();
     showSuggestions(heroSearch, suggestionsBox, searchInput);
@@ -818,15 +869,10 @@ if (statusFilter) {
 
 if (resetSearchBtn) {
     resetSearchBtn.addEventListener("click", () => {
-        filteredBirds = [...birds];
-        visibleBirds = 12;
-        renderBirds(filteredBirds);
-        updateResultCount();
         if (searchInput) searchInput.value = "";
         if (directorySearchInput) directorySearchInput.value = "";
         statusFilter.value = "All";
-        suggestionsBox.style.display = "none";
-        resetSearchBtn.style.display = "none";
+        filterBirds();
     });
 }
 
@@ -874,6 +920,12 @@ function openModal(bird) {
     modalStatus.textContent = `IUCN Status: ${bird.iucnStatus || ""}`;
     modalStatus.className = `status-badge ${getStatusClass(bird.iucnStatus)}`;
     document.getElementById("modalDescription").textContent = bird.description || "";
+
+const modalExplorer = document.getElementById("modalExplorer");
+if (modalExplorer) {
+    modalExplorer.href = explorerHref(bird);
+    modalExplorer.setAttribute("aria-label", "View " + bird.name + " in Pokkhi Explorer");
+}
 
 const modalEbird = document.getElementById("modalEbird");
 
