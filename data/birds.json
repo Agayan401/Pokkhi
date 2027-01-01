@@ -1,6 +1,7 @@
 [
   {
     "id": "abbott-s-babbler",
+    "scientificName": "Malacocincla abbotti",
     "name": "Abbott's Babbler",
     "assameseName": "এবটৰ ঢাপলিকা",
     "iucnStatus": "LC",
@@ -14,6 +15,7 @@
   },
   {
     "id": "alexandrine-parakeet",
+    "scientificName": "Psittacula eupatria",
     "name": "Alexandrine Parakeet",
     "assameseName": "ৰাজ ভাটৌ",
     "iucnStatus": "LC",
@@ -27,6 +29,7 @@
   },
   {
     "id": "alpine-swift",
+    "scientificName": "Tachymarptis melba",
     "name": "Alpine Swift",
     "assameseName": "হিম বতাহী",
     "iucnStatus": "LC",
@@ -40,6 +43,7 @@
   },
   {
     "id": "amur-falcon",
+    "scientificName": "Falco amurensis",
     "name": "Amur Falcon",
     "assameseName": "আমুৰ শেন",
     "iucnStatus": "LC",
@@ -53,6 +57,7 @@
   },
   {
     "id": "ashy-bulbul",
+    "scientificName": "Hemixos flavala",
     "name": "Ashy Bulbul",
     "assameseName": "কজলা ফেচুলুকা",
     "iucnStatus": "LC",
@@ -66,6 +71,7 @@
   },
   {
     "id": "ashy-drongo",
+    "scientificName": "Dicrurus leucophaeus",
     "name": "Ashy Drongo",
     "assameseName": "ধোঁৱাবৰণীয়া ফেঁচু",
     "iucnStatus": "LC",
@@ -79,6 +85,7 @@
   },
   {
     "id": "ashy-prinia",
+    "scientificName": "Prinia socialis",
     "name": "Ashy Prinia",
     "assameseName": "ধোঁৱাবৰণীয়া নলচুপি চৰাই",
     "iucnStatus": "LC",
@@ -92,6 +99,7 @@
   },
   {
     "id": "ashy-woodswallow",
+    "scientificName": "Artamus fuscus",
     "name": "Ashy Woodswallow",
     "assameseName": "বতাহী চৰাই / আমচকা",
     "iucnStatus": "LC",
@@ -105,6 +113,7 @@
   },
   {
     "id": "ashy-headed-green-pigeon",
+    "scientificName": "Treron phayrei",
     "name": "Ashy-headed Green Pigeon",
     "assameseName": "ইটাগুৰীয়া হাইঠা",
     "iucnStatus": "LC",
@@ -118,6 +127,7 @@
   },
   {
     "id": "ashy-throated-warbler",
+    "scientificName": "Phylloscopus maculipennis",
     "name": "Ashy-throated Warbler",
     "assameseName": "কজলা ডিঙিৰ টিপচী",
     "iucnStatus": "LC",
@@ -131,6 +141,7 @@
   },
   {
     "id": "asian-barred-owlet",
+    "scientificName": "Glaucidium cuculoides",
     "name": "Asian barred Owlet",
     "assameseName": "উৰুলী ফেঁচা / কুৰুলী ফেঁচা",
     "iucnStatus": "LC",
@@ -144,6 +155,7 @@
   },
   {
     "id": "asian-emerald-cuckoo",
+    "scientificName": "Chrysococcyx maculatus",
     "name": "Asian Emerald Cuckoo",
     "assameseName": "পান্না কেতেকী",
     "iucnStatus": "LC",
@@ -157,6 +169,7 @@
   },
   {
     "id": "asian-emerald-dove",
+    "scientificName": "Chalcophaps indica",
     "name": "Asian Emerald Dove",
     "assameseName": "শিল কপৌ/মাটি কপৌ",
     "iucnStatus": "LC",
@@ -170,6 +183,7 @@
   },
   {
     "id": "asian-fairy-bluebird",
+    "scientificName": "Irena puella",
     "name": "Asian Fairy Bluebird",
     "assameseName": "নীলমতী",
     "iucnStatus": "LC",
@@ -183,6 +197,7 @@
   },
   {
     "id": "asian-green-bee-eater",
+    "scientificName": "Merops orientalis",
     "name": "Asian Green Bee-eater",
     "assameseName": "মৌ-খাঁটি / মৌ-খোৱা",
     "iucnStatus": "LC",
@@ -196,6 +211,7 @@
   },
   {
     "id": "asian-house-martin",
+    "scientificName": "Delichon dasypus",
     "name": "Asian House Martin",
     "assameseName": "ঘৰ তেলটুপী",
     "iucnStatus": "LC",
@@ -209,6 +225,7 @@
   },
   {
     "id": "asian-koel",
+    "scientificName": "Eudynamys scolopaceus",
     "name": "Asian Koel",
     "assameseName": "কুলি চৰাই",
     "iucnStatus": "LC",
@@ -222,6 +239,7 @@
   },
   {
     "id": "asian-openbil",
+    "scientificName": "Anastomus oscitans",
     "name": "Asian Openbil",
     "assameseName": "শামুকভঙা / শামুকখোলা",
     "iucnStatus": "LC",
@@ -235,6 +253,7 @@
   },
   {
     "id": "asian-palm-swift",
+    "scientificName": "Cypsiurus balasiensis",
     "name": "Asian Palm Swift",
     "assameseName": "তাল বতাহী",
     "iucnStatus": "LC",
@@ -248,6 +267,7 @@
   },
   {
     "id": "asian-woolly-necked-stork",
+    "scientificName": "Ciconia episcopus",
     "name": "Asian Woolly-necked Stork",
     "assameseName": "কণুৱা",
     "iucnStatus": "NT",
@@ -261,6 +281,7 @@
   },
   {
     "id": "cinereous-tit",
+    "scientificName": "Parus cinereus",
     "name": "cinereous-Tit",
     "assameseName": "ভদৰকলী",
     "iucnStatus": "LC",
@@ -274,6 +295,7 @@
   },
   {
     "id": "australasian-grass-owl",
+    "scientificName": "Tyto longimembris",
     "name": "Australasian Grass-Owl",
     "assameseName": "উলূ-ফেঁচা",
     "iucnStatus": "LC",
@@ -287,6 +309,7 @@
   },
   {
     "id": "baer-s-pochard",
+    "scientificName": "Aythya baeri",
     "name": "Baer's Pochard",
     "assameseName": "বৰ কলীমূৰী হাঁহ",
     "iucnStatus": "CR",
@@ -300,6 +323,7 @@
   },
   {
     "id": "baikal-bush-warbler",
+    "scientificName": "Locustella davidi",
     "name": "Baikal Bush Warbler",
     "assameseName": "বৈকালৰ টিপচী",
     "iucnStatus": "LC",
@@ -313,6 +337,7 @@
   },
   {
     "id": "baikal-teal",
+    "scientificName": "Sibirionetta formosa",
     "name": "Baikal Teal",
     "assameseName": "বৈকাল হাঁহ",
     "iucnStatus": "LC",
@@ -326,6 +351,7 @@
   },
   {
     "id": "baillon-s-crake",
+    "scientificName": "Zapornia pusilla",
     "name": "Baillon's Crake",
     "assameseName": "বাইলনৰ জিকৰ",
     "iucnStatus": "LC",
@@ -339,6 +365,7 @@
   },
   {
     "id": "banded-bay-cuckoo",
+    "scientificName": "Cacomantis sonneratii",
     "name": "Banded-bay Cuckoo",
     "assameseName": "পৰলা কেতেকী",
     "iucnStatus": "LC",
@@ -352,6 +379,7 @@
   },
   {
     "id": "bank-myna",
+    "scientificName": "Acridotheres ginginianus",
     "name": "Bank Myna",
     "assameseName": "গাং শালিকা",
     "iucnStatus": "LC",
@@ -365,6 +393,7 @@
   },
   {
     "id": "bank-swallow",
+    "scientificName": "Riparia riparia",
     "name": "Bank Swallow",
     "assameseName": "কূলীয় চাতক",
     "iucnStatus": "LC",
@@ -378,6 +407,7 @@
   },
   {
     "id": "bar-headed-goose",
+    "scientificName": "Anser indicus",
     "name": "Bar-headed Goose",
     "assameseName": "ধৃতৰাজ",
     "iucnStatus": "LC",
@@ -391,6 +421,7 @@
   },
   {
     "id": "bar-tailed-godwit",
+    "scientificName": "Limosa lapponica",
     "name": "Bar-tailed Godwit",
     "assameseName": "ইটাগুড়ীয়া বালিবগোৱা",
     "iucnStatus": "NT",
@@ -404,6 +435,7 @@
   },
   {
     "id": "bar-winged-flycatcher-shrike",
+    "scientificName": "Hemipus picatus",
     "name": "Bar-winged Flycatcher-Shrike",
     "assameseName": "ক’লা আঁচৰ আমচকা",
     "iucnStatus": "LC",
@@ -417,6 +449,7 @@
   },
   {
     "id": "barn-owl",
+    "scientificName": "Tyto javanica",
     "name": "Barn Owl",
     "assameseName": "লক্ষ্মী ফেঁচা",
     "iucnStatus": "LC",
@@ -430,6 +463,7 @@
   },
   {
     "id": "barn-swallow",
+    "scientificName": "Hirundo rustica",
     "name": "Barn Swallow",
     "assameseName": "তেলটুপী / চাতক",
     "iucnStatus": "LC",
@@ -443,6 +477,7 @@
   },
   {
     "id": "barred-buttonquail",
+    "scientificName": "Turnix suscitator",
     "name": "Barred Buttonquail",
     "assameseName": "বতাহ চৰাই",
     "iucnStatus": "LC",
@@ -456,6 +491,7 @@
   },
   {
     "id": "barred-cuckoo-dove",
+    "scientificName": "Macropygia unchall",
     "name": "Barred Cuckoo Dove",
     "assameseName": "দেও কপৌ",
     "iucnStatus": "LC",
@@ -469,6 +505,7 @@
   },
   {
     "id": "bay-woodpecker",
+    "scientificName": "Blythipicus pyrrhotis",
     "name": "Bay Woodpecker",
     "assameseName": "ৰঙা বাঢ়ৈটোকা / ৰঙা-ডিঙিৰ বাঢ়ৈটোকা",
     "iucnStatus": "LC",
@@ -482,6 +519,7 @@
   },
   {
     "id": "baya-weaver",
+    "scientificName": "Ploceus philippinus",
     "name": "Baya Weaver",
     "assameseName": "টোকোৰা চৰাই",
     "iucnStatus": "LC",
@@ -495,6 +533,7 @@
   },
   {
     "id": "bearded-vulture",
+    "scientificName": "Gypaetus barbatus",
     "name": "Bearded Vulture",
     "assameseName": "দড়ীয়া শগুন",
     "iucnStatus": "NT",
@@ -508,6 +547,7 @@
   },
   {
     "id": "bengal-bushlark",
+    "scientificName": "Plocealauda assamica",
     "name": "Bengal Bushlark",
     "assameseName": "ভৰদ্বাজ",
     "iucnStatus": "LC",
@@ -521,6 +561,7 @@
   },
   {
     "id": "bengal-florican",
+    "scientificName": "Houbaropsis bengalensis",
     "name": "Bengal Florican",
     "assameseName": "উলূম'ৰা",
     "iucnStatus": "CR",
@@ -534,6 +575,7 @@
   },
   {
     "id": "besra",
+    "scientificName": "Tachyspiza virgata",
     "name": "Besra",
     "assameseName": "টুনীখোৱা / টুনীখোৱা শেন",
     "iucnStatus": "LC",
@@ -547,6 +589,7 @@
   },
   {
     "id": "black-baza",
+    "scientificName": "Aviceda leuphotes",
     "name": "Black Baza",
     "assameseName": "ক'লা টিকনী শেন",
     "iucnStatus": "LC",
@@ -560,6 +603,7 @@
   },
   {
     "id": "black-bittern",
+    "scientificName": "Botaurus flavicollis",
     "name": "Black Bittern",
     "assameseName": "কলিয়ৰী / কালিঘুঁকি",
     "iucnStatus": "LC",
@@ -573,6 +617,7 @@
   },
   {
     "id": "black-bulbul",
+    "scientificName": "Hypsipetes leucocephalus",
     "name": "Black Bulbul",
     "assameseName": "ৰঙাঠোটি বুলবুলি",
     "iucnStatus": "LC",
@@ -586,6 +631,7 @@
   },
   {
     "id": "black-drongo",
+    "scientificName": "Dicrurus macrocercus",
     "name": "Black Drongo",
     "assameseName": "ফেঁচু / ফেৰেংগাদাও /ফেহু",
     "iucnStatus": "LC",
@@ -599,6 +645,7 @@
   },
   {
     "id": "black-eagle",
+    "scientificName": "Ictinaetus malaiensis",
     "name": "Black Eagle",
     "assameseName": "ক'লা কুৰুৱা",
     "iucnStatus": "LC",
@@ -612,6 +659,7 @@
   },
   {
     "id": "black-francolin",
+    "scientificName": "Francolinus francolinus",
     "name": "Black Francolin",
     "assameseName": "কৈৰা / কয়েৰ / তিতিৰ",
     "iucnStatus": "LC",
@@ -625,6 +673,7 @@
   },
   {
     "id": "black-kite",
+    "scientificName": "Milvus migrans",
     "name": "Black Kite",
     "assameseName": "চিলনী / মটীয়া চিলনী",
     "iucnStatus": "LC",
@@ -638,6 +687,7 @@
   },
   {
     "id": "black-redstart",
+    "scientificName": "Phoenicurus ochruros",
     "name": "Black Redstart",
     "assameseName": "ক'লা চমকা",
     "iucnStatus": "LC",
@@ -651,6 +701,7 @@
   },
   {
     "id": "black-stork",
+    "scientificName": "Ciconia nigra",
     "name": "Black Stork",
     "assameseName": "কালশৰ / কাকৈপোতা",
     "iucnStatus": "LC",
@@ -664,6 +715,7 @@
   },
   {
     "id": "black-backed-dwarf-kingfisher",
+    "scientificName": "Ceyx erithaca",
     "name": "Black-backed Dwarf Kingfisher",
     "assameseName": "বাওনা মাছৰোকা",
     "iucnStatus": "LC",
@@ -677,6 +729,7 @@
   },
   {
     "id": "black-backed-forktail",
+    "scientificName": "Enicurus immaculatus",
     "name": "Black-backed Forktail",
     "assameseName": "কেটেপা টিপ",
     "iucnStatus": "LC",
@@ -690,6 +743,7 @@
   },
   {
     "id": "black-breasted-parrotbill",
+    "scientificName": "Paradoxornis flavirostris",
     "name": "Black-breasted Parrotbill",
     "assameseName": "বুতবুত চৰাই / নল-খাগৰি ভাটৌ",
     "iucnStatus": "VU",
@@ -703,6 +757,7 @@
   },
   {
     "id": "black-breasted-thrush",
+    "scientificName": "Turdus dissimilis",
     "name": "Black-breasted Thrush",
     "assameseName": "ক'লাবুকুৱা ঢাপলিকা / ক'লাবুকুৰ বনজুৰি",
     "iucnStatus": "LC",
@@ -716,6 +771,7 @@
   },
   {
     "id": "black-breasted-weaver",
+    "scientificName": "Ploceus benghalensis",
     "name": "Black-breasted Weaver",
     "assameseName": "ক’লা বুকুৱা টোকোৰা",
     "iucnStatus": "LC",
@@ -729,6 +785,7 @@
   },
   {
     "id": "black-browed-reed-warbler",
+    "scientificName": "Acrocephalus bistrigiceps",
     "name": "Black-browed Reed Warbler",
     "assameseName": "কজলাসনা নল চটচটী",
     "iucnStatus": "LC",
@@ -742,6 +799,7 @@
   },
   {
     "id": "black-capped-kingfisher",
+    "scientificName": "Halcyon pileata",
     "name": "Black-capped Kingfisher",
     "assameseName": "ক'লামূৰীৰা মাছৰোকা",
     "iucnStatus": "LC",
@@ -755,6 +813,7 @@
   },
   {
     "id": "black-crested-bulbul",
+    "scientificName": "Rubigula flaviventris",
     "name": "Black-crested Bulbul",
     "assameseName": "হালধীয়া বুলবুলি",
     "iucnStatus": "LC",
@@ -768,6 +827,7 @@
   },
   {
     "id": "black-crowned-night-heron",
+    "scientificName": "Nycticorax nycticorax",
     "name": "Black-crowned Night Heron",
     "assameseName": "ওৱাক চৰাই / কোৱাক চৰাই / সাঁজ বগ",
     "iucnStatus": "LC",
@@ -781,6 +841,7 @@
   },
   {
     "id": "black-faced-bunting",
+    "scientificName": "Schoeniclus spodocephalus",
     "name": "Black-faced Bunting",
     "assameseName": "ক'লা মুখৰ টুনী টোকোৰা",
     "iucnStatus": "LC",
@@ -794,6 +855,7 @@
   },
   {
     "id": "black-headed-gull",
+    "scientificName": "Chroicocephalus ridibundus",
     "name": "Black-headed Gull",
     "assameseName": "কালফোট সাগৰ চিলনী",
     "iucnStatus": "LC",
@@ -807,6 +869,7 @@
   },
   {
     "id": "black-headed-ibis",
+    "scientificName": "Threskiornis melanocephalus",
     "name": "Black-headed Ibis",
     "assameseName": "আকুহী বগ",
     "iucnStatus": "LC",
@@ -820,6 +883,7 @@
   },
   {
     "id": "black-hooded-oriole",
+    "scientificName": "Oriolus xanthornus",
     "name": "Black-hooded Oriole",
     "assameseName": "সখিয়তী",
     "iucnStatus": "LC",
@@ -833,6 +897,7 @@
   },
   {
     "id": "black-naped-monarch",
+    "scientificName": "Hypothymis azurea",
     "name": "Black-naped Monarch",
     "assameseName": "ৰাজকোঁৱৰ",
     "iucnStatus": "LC",
@@ -846,6 +911,7 @@
   },
   {
     "id": "black-naped-oriole",
+    "scientificName": "Oriolus chinensis",
     "name": "Black-naped Oriole",
     "assameseName": "কাজলবুলীয়া পাটমাদৈ",
     "iucnStatus": "LC",
@@ -859,6 +925,7 @@
   },
   {
     "id": "black-necked-crane",
+    "scientificName": "Grus nigricollis",
     "name": "Black-necked Crane",
     "assameseName": "দেও কৰ্চন",
     "iucnStatus": "NT",
@@ -872,6 +939,7 @@
   },
   {
     "id": "black-necked-stork",
+    "scientificName": "Ephippiorhynchus asiaticus",
     "name": "Black-necked Stork",
     "assameseName": "তেলীয়া সাৰেং",
     "iucnStatus": "NT",
@@ -885,6 +953,7 @@
   },
   {
     "id": "black-rumped-flameback",
+    "scientificName": "Dinopium benghalense",
     "name": "Black-rumped Flameback",
     "assameseName": "সোণ বাঢ়ৈটোকা",
     "iucnStatus": "LC",
@@ -898,6 +967,7 @@
   },
   {
     "id": "black-tailed-crake",
+    "scientificName": "Zapornia bicolor",
     "name": "Black-tailed Crake",
     "assameseName": "ক'লা নেজী জিকৰ",
     "iucnStatus": "LC",
@@ -911,6 +981,7 @@
   },
   {
     "id": "black-tailed-godwit",
+    "scientificName": "Limosa limosa",
     "name": "Black-tailed Godwit",
     "assameseName": "ক'লানেজী বালিবগোৱা",
     "iucnStatus": "NT",
@@ -924,6 +995,7 @@
   },
   {
     "id": "black-throated-sunbird",
+    "scientificName": "Aethopyga saturata",
     "name": "Black-throated Sunbird",
     "assameseName": "মৌপিয়া",
     "iucnStatus": "LC",
@@ -937,6 +1009,7 @@
   },
   {
     "id": "black-throated-thrush",
+    "scientificName": "Turdus atrogularis",
     "name": "Black-throated Thrush",
     "assameseName": "ক'লাডিঙি বনজুৰি",
     "iucnStatus": "LC",
@@ -950,6 +1023,7 @@
   },
   {
     "id": "black-winged-cuckooshrike",
+    "scientificName": "Lalage melaschistos",
     "name": "Black-winged Cuckooshrike",
     "assameseName": "এৰা-খাঁতী",
     "iucnStatus": "LC",
@@ -963,6 +1037,7 @@
   },
   {
     "id": "black-winged-kite",
+    "scientificName": "Elanus caeruleus",
     "name": "Black-winged Kite",
     "assameseName": "বগা চিলনী",
     "iucnStatus": "LC",
@@ -976,6 +1051,7 @@
   },
   {
     "id": "black-winged-stilt",
+    "scientificName": "Himantopus himantopus",
     "name": "Black-winged Stilt",
     "assameseName": "দীঘলঠেঙীয়া",
     "iucnStatus": "LC",
@@ -989,6 +1065,7 @@
   },
   {
     "id": "blossom-headed-parakeet",
+    "scientificName": "Psittacula roseata",
     "name": "Blossom-headed Parakeet",
     "assameseName": "চন্দনা ভাটৌ / ৰঙামণি ভাটৌ",
     "iucnStatus": "NT",
@@ -1002,6 +1079,7 @@
   },
   {
     "id": "blue-and-white-flycatcher",
+    "scientificName": "Cyanoptila cyanomelana",
     "name": "Blue and White Flycatcher",
     "assameseName": "নীলা-বগা মাখিয়তী",
     "iucnStatus": "LC",
@@ -1015,6 +1093,7 @@
   },
   {
     "id": "blue-rock-thrush",
+    "scientificName": "Monticola solitarius",
     "name": "Blue Rock Thrush",
     "assameseName": "নীলা বনজুৰি",
     "iucnStatus": "LC",
@@ -1028,6 +1107,7 @@
   },
   {
     "id": "blue-bearded-bee-eater",
+    "scientificName": "Nyctyornis athertoni",
     "name": "Blue-bearded Bee-eater",
     "assameseName": "নীলাপাখি মৌখোৱা",
     "iucnStatus": "LC",
@@ -1041,6 +1121,7 @@
   },
   {
     "id": "blue-breasted-quail",
+    "scientificName": "Synoicus chinensis",
     "name": "Blue-breasted Quail",
     "assameseName": "মচুৱা বটেৰ",
     "iucnStatus": "LC",
@@ -1054,6 +1135,7 @@
   },
   {
     "id": "blue-capped-rock-thrush",
+    "scientificName": "Monticola cinclorhyncha",
     "name": "Blue-capped Rock Thrush",
     "assameseName": "নীলামূৰী ঢাপলিকা",
     "iucnStatus": "LC",
@@ -1067,6 +1149,7 @@
   },
   {
     "id": "blue-eared-barbet",
+    "scientificName": "Psilopogon cyanotis",
     "name": "Blue-eared Barbet",
     "assameseName": "নীলা কাণৰ হেটুলুকা",
     "iucnStatus": "LC",
@@ -1080,6 +1163,7 @@
   },
   {
     "id": "blue-eared-kingfisher",
+    "scientificName": "Alcedo meninting",
     "name": "Blue-eared Kingfisher",
     "assameseName": "নীলা মাছৰোকা",
     "iucnStatus": "LC",
@@ -1093,6 +1177,7 @@
   },
   {
     "id": "blue-fronted-redstart",
+    "scientificName": "Phoenicurus frontalis",
     "name": "Blue-fronted Redstart",
     "assameseName": "নীলামুখী ৰঙিলী / নীলামুৰীয়া চমকা",
     "iucnStatus": "LC",
@@ -1106,6 +1191,7 @@
   },
   {
     "id": "blue-tailed-bee-eater",
+    "scientificName": "Merops philippinus",
     "name": "Blue-tailed Bee-eater",
     "assameseName": "জিঙাখাঁতী / জিঞা খাঁতী/ পাখি খোৱা / মাটি ভাটৌ",
     "iucnStatus": "LC",
@@ -1119,6 +1205,7 @@
   },
   {
     "id": "blue-throated-barbet",
+    "scientificName": "Psilopogon asiaticus",
     "name": "Blue-throated Barbet",
     "assameseName": "নীলকণ্ঠ হেটুলুকা",
     "iucnStatus": "LC",
@@ -1132,6 +1219,7 @@
   },
   {
     "id": "blue-throated-flycatcher",
+    "scientificName": "Cyornis rubeculoides",
     "name": "Blue-throated Flycatcher",
     "assameseName": "নীলাডিঙীয়া মাখিয়তী",
     "iucnStatus": "LC",
@@ -1145,6 +1233,7 @@
   },
   {
     "id": "blue-winged-leafbird",
+    "scientificName": "Chloropsis moluccensis",
     "name": "Blue-winged Leafbird",
     "assameseName": "নীলা পাত চৰাই",
     "iucnStatus": "LC",
@@ -1158,6 +1247,7 @@
   },
   {
     "id": "blue-winged-minla",
+    "scientificName": "Actinodura cyanouroptera",
     "name": "Blue-winged Minla",
     "assameseName": "নীলাডেউকাৰ মিন্‌লা",
     "iucnStatus": "LC",
@@ -1171,6 +1261,7 @@
   },
   {
     "id": "bluethroat",
+    "scientificName": "Luscinia svecica",
     "name": "Bluethroat",
     "assameseName": "নীলকণ্ঠী",
     "iucnStatus": "LC",
@@ -1184,6 +1275,7 @@
   },
   {
     "id": "blunt-winged-warbler",
+    "scientificName": "Acrocephalus concinens",
     "name": "Blunt-winged Warbler",
     "assameseName": "ভোটা ডেউকাৰ টিপচী",
     "iucnStatus": "LC",
@@ -1197,6 +1289,7 @@
   },
   {
     "id": "blyth-s-kingfisher",
+    "scientificName": "Alcedo hercules",
     "name": "Blyth's Kingfisher",
     "assameseName": "সেউজীয়া মাছৰোকা",
     "iucnStatus": "NT",
@@ -1210,6 +1303,7 @@
   },
   {
     "id": "blyth-s-paradise-flycatcher",
+    "scientificName": "Terpsiphone affinis",
     "name": "Blyth's Paradise Flycatcher",
     "assameseName": "বাৰীসুন্দৰী / নন্দন পক্ষী",
     "iucnStatus": "LC",
@@ -1223,6 +1317,7 @@
   },
   {
     "id": "blyth-s-pipit",
+    "scientificName": "Anthus godlewskii",
     "name": "Blyth's Pipit",
     "assameseName": "ব্লাইথৰ মাটিমাহী",
     "iucnStatus": "LC",
@@ -1236,6 +1331,7 @@
   },
   {
     "id": "blyth-s-reed-warbler",
+    "scientificName": "Acrocephalus dumetorum",
     "name": "Blyth's Reed Warbler",
     "assameseName": "ব্লাইথৰ নলটিপচী",
     "iucnStatus": "LC",
@@ -1249,6 +1345,7 @@
   },
   {
     "id": "brahminy-kite",
+    "scientificName": "Haliastur indus",
     "name": "Brahminy Kite",
     "assameseName": "ধুবুনী চিলনী / ৰঙা চিলনী",
     "iucnStatus": "LC",
@@ -1262,6 +1359,7 @@
   },
   {
     "id": "brahminy-starling",
+    "scientificName": "Sturnia pagodarum",
     "name": "Brahminy Starling",
     "assameseName": "বামুণী শালিকা",
     "iucnStatus": "LC",
@@ -1275,6 +1373,7 @@
   },
   {
     "id": "bristled-grassbird",
+    "scientificName": "Schoenicola striatus",
     "name": "Bristled Grassbird",
     "assameseName": "চুটিপাখী টিপচী",
     "iucnStatus": "VU",
@@ -1288,6 +1387,7 @@
   },
   {
     "id": "bronze-winged-jacana",
+    "scientificName": "Metopidius indicus",
     "name": "Bronze -winged Jacana",
     "assameseName": "দলপুঙা",
     "iucnStatus": "LC",
@@ -1301,6 +1401,7 @@
   },
   {
     "id": "bronzed-drongo",
+    "scientificName": "Dicrurus aeneus",
     "name": "Bronzed Drongo",
     "assameseName": "মাটীয়া ফেঁচু",
     "iucnStatus": "LC",
@@ -1314,6 +1415,7 @@
   },
   {
     "id": "brown-crake",
+    "scientificName": "Zapornia akool",
     "name": "Brown Crake",
     "assameseName": "মুগা জিকৰ",
     "iucnStatus": "LC",
@@ -1327,6 +1429,7 @@
   },
   {
     "id": "brown-dipper",
+    "scientificName": "Cinclus pallasii",
     "name": "Brown Dipper",
     "assameseName": "ডুপ্‌ডুপ্‌",
     "iucnStatus": "LC",
@@ -1340,6 +1443,7 @@
   },
   {
     "id": "brown-fish-owl",
+    "scientificName": "Ketupa zeylonensis",
     "name": "Brown Fish Owl",
     "assameseName": "মছুৱা হুদু",
     "iucnStatus": "LC",
@@ -1353,6 +1457,7 @@
   },
   {
     "id": "brown-hawk-owl",
+    "scientificName": "Ninox scutulata",
     "name": "Brown Hawk Owl",
     "assameseName": "কৌ ফেঁচা / দুখী ফেঁচা / মৰ চৰাই",
     "iucnStatus": "LC",
@@ -1366,6 +1471,7 @@
   },
   {
     "id": "brown-headed-gull",
+    "scientificName": "Chroicocephalus brunnicephalus",
     "name": "Brown Headed Gull",
     "assameseName": "ৰামপাৰ",
     "iucnStatus": "LC",
@@ -1379,6 +1485,7 @@
   },
   {
     "id": "brown-hornbill",
+    "scientificName": "Anorrhinus austeni",
     "name": "Brown Hornbill",
     "assameseName": "মূগা ধণেশ",
     "iucnStatus": "NT",
@@ -1392,6 +1499,7 @@
   },
   {
     "id": "brown-shrike",
+    "scientificName": "Lanius cristatus",
     "name": "Brown Shrike",
     "assameseName": "মুগা এৰাখাতী",
     "iucnStatus": "LC",
@@ -1405,6 +1513,7 @@
   },
   {
     "id": "brown-wood-owl",
+    "scientificName": "Strix leptogrammica",
     "name": "Brown Wood Owl",
     "assameseName": "কাঠ হুদু",
     "iucnStatus": "LC",
@@ -1418,6 +1527,7 @@
   },
   {
     "id": "brown-backed-needletail",
+    "scientificName": "Hirundapus giganteus",
     "name": "Brown-backed Needletail",
     "assameseName": "মুগী-পিঠিয়া বতাহী",
     "iucnStatus": "LC",
@@ -1431,6 +1541,7 @@
   },
   {
     "id": "brown-breasted-flycatcher",
+    "scientificName": "Muscicapa muttui",
     "name": "Brown-breasted Flycatcher",
     "assameseName": "মূগী-বুকুৱা নাচনী",
     "iucnStatus": "LC",
@@ -1444,6 +1555,7 @@
   },
   {
     "id": "brown-cheeked-fulvetta",
+    "scientificName": "Alcippe poioicephala",
     "name": "Brown-cheeked Fulvetta",
     "assameseName": "মুগী ফুলভিটা",
     "iucnStatus": "LC",
@@ -1457,6 +1569,7 @@
   },
   {
     "id": "buff-barred-warbler",
+    "scientificName": "Phylloscopus pulcher",
     "name": "Buff Barred Warbler",
     "assameseName": "পাতল-দণ্ডী টিপচী",
     "iucnStatus": "LC",
@@ -1470,6 +1583,7 @@
   },
   {
     "id": "burmese-shrike",
+    "scientificName": "Lanius collurioides",
     "name": "Burmese Shrike",
     "assameseName": "মানদেশীয় এৰাখাঁতী",
     "iucnStatus": "LC",
@@ -1483,6 +1597,7 @@
   },
   {
     "id": "cattle-egret",
+    "scientificName": "Ardea coromanda",
     "name": "Cattle Egret",
     "assameseName": "গো-বগ / বগলী",
     "iucnStatus": "LC",
@@ -1496,6 +1611,7 @@
   },
   {
     "id": "changeable-hawk-eagle",
+    "scientificName": "Nisaetus cirrhatus",
     "name": "Changeable Hawk Eagle",
     "assameseName": "দেও ঈগল",
     "iucnStatus": "LC",
@@ -1509,6 +1625,7 @@
   },
   {
     "id": "chestnut-headed-tesia",
+    "scientificName": "Cettia castaneocoronata",
     "name": "Chestnut headed-Tesia",
     "assameseName": "ৰঙাটুপীৰ মাটি ধেপেচি",
     "iucnStatus": "LC",
@@ -1522,6 +1639,7 @@
   },
   {
     "id": "chestnut-munia",
+    "scientificName": "Lonchura atricapilla",
     "name": "Chestnut Munia",
     "assameseName": "ক'লামূৰি টুনি",
     "iucnStatus": "LC",
@@ -1535,6 +1653,7 @@
   },
   {
     "id": "chestnut-bellied-nuthatch",
+    "scientificName": "Sitta cinnamoventris",
     "name": "Chestnut-bellied Nuthatch",
     "assameseName": "জেঠী চৰাই",
     "iucnStatus": "LC",
@@ -1548,6 +1667,7 @@
   },
   {
     "id": "chestnut-bellied-rock-thrush",
+    "scientificName": "Monticola rufiventris",
     "name": "Chestnut-bellied Rock Thrush",
     "assameseName": "ৰঙচুৱাপেটীয়া বনজুৰি / বাদামীপেটীয়া নীলমতী",
     "iucnStatus": "LC",
@@ -1561,6 +1681,7 @@
   },
   {
     "id": "chestnut-capped-babbler",
+    "scientificName": "Timalia pileata",
     "name": "Chestnut-capped Babbler",
     "assameseName": "টুপীমূৰীয়া ঢাপলিকা",
     "iucnStatus": "LC",
@@ -1574,6 +1695,7 @@
   },
   {
     "id": "chestnut-crowned-warbler",
+    "scientificName": "Phylloscopus castaniceps",
     "name": "Chestnut-crowned Warbler",
     "assameseName": "ৰঙামূৰীয়া টিপচী",
     "iucnStatus": "LC",
@@ -1587,6 +1709,7 @@
   },
   {
     "id": "chestnut-eared-bunting",
+    "scientificName": "Emberiza fucata",
     "name": "Chestnut-eared Bunting",
     "assameseName": "ৰঙা-কাণৰ টুনী টোকোৰা",
     "iucnStatus": "LC",
@@ -1600,6 +1723,7 @@
   },
   {
     "id": "chestnut-headed-bee-eater",
+    "scientificName": "Merops leschenaulti",
     "name": "Chestnut-headed Bee-eater",
     "assameseName": "উঁই ভুৰুকা / বাদামীমূৰীয়া মৌখোৱা",
     "iucnStatus": "LC",
@@ -1613,6 +1737,7 @@
   },
   {
     "id": "chestnut-tailed-minla",
+    "scientificName": "Actinodura strigula",
     "name": "Chestnut-tailed Minla",
     "assameseName": "ৰঙচুৱা-নেজী মিনলা",
     "iucnStatus": "LC",
@@ -1626,6 +1751,7 @@
   },
   {
     "id": "chestnut-tailed-starling",
+    "scientificName": "Sturnia malabarica",
     "name": "Chestnut-tailed Starling",
     "assameseName": "কাঠ শালিকা",
     "iucnStatus": "LC",
@@ -1639,6 +1765,7 @@
   },
   {
     "id": "chestnut-winged-cuckoo",
+    "scientificName": "Clamator coromandus",
     "name": "Chestnut-winged Cuckoo",
     "assameseName": "সুন্দৰী কুলি / বন পিয়লী চৰাই",
     "iucnStatus": "LC",
@@ -1652,6 +1779,7 @@
   },
   {
     "id": "chinese-pond-heron",
+    "scientificName": "Ardeola bacchus",
     "name": "Chinese Pond Heron",
     "assameseName": "চীনা কণামুচৰি",
     "iucnStatus": "LC",
@@ -1665,6 +1793,7 @@
   },
   {
     "id": "cinereous-vulture",
+    "scientificName": "Aegypius monachus",
     "name": "Cinereous Vulture",
     "assameseName": "ক'লা শগুন",
     "iucnStatus": "NT",
@@ -1678,6 +1807,7 @@
   },
   {
     "id": "cinnamon-bittern",
+    "scientificName": "Botaurus cinnamomeus",
     "name": "Cinnamon Bittern",
     "assameseName": "ইটাগুৰীয়া",
     "iucnStatus": "LC",
@@ -1691,6 +1821,7 @@
   },
   {
     "id": "citrine-wagtail",
+    "scientificName": "Motacilla citreola",
     "name": "Citrine Wagtail",
     "assameseName": "বালিমাহী",
     "iucnStatus": "LC",
@@ -1704,6 +1835,7 @@
   },
   {
     "id": "clamorous-reed-warbler",
+    "scientificName": "Acrocephalus stentoreus",
     "name": "Clamorous Reed Warbler",
     "assameseName": "বৰ চটচটী",
     "iucnStatus": "LC",
@@ -1717,6 +1849,7 @@
   },
   {
     "id": "collared-falconet",
+    "scientificName": "Microhierax caerulescens",
     "name": "Collared Falconet",
     "assameseName": "কটীয়া শেন",
     "iucnStatus": "LC",
@@ -1730,6 +1863,7 @@
   },
   {
     "id": "collared-owlet",
+    "scientificName": "Taenioptynx brodiei",
     "name": "Collared owlet",
     "assameseName": "সৰু ফেঁচা",
     "iucnStatus": "LC",
@@ -1743,6 +1877,7 @@
   },
   {
     "id": "collared-scops-owl",
+    "scientificName": "Otus lettia",
     "name": "Collared Scops-Owl",
     "assameseName": "নিউ ফেঁচা",
     "iucnStatus": "LC",
@@ -1756,6 +1891,7 @@
   },
   {
     "id": "common-coot",
+    "scientificName": "Fulica atra",
     "name": "Common Coot",
     "assameseName": "নল ঢেকৰ / সন্ন্যাসী চৰাই",
     "iucnStatus": "LC",
@@ -1769,6 +1905,7 @@
   },
   {
     "id": "common-crane",
+    "scientificName": "Grus grus",
     "name": "Common Crane",
     "assameseName": "কৰ্চণ চৰাই",
     "iucnStatus": "LC",
@@ -1782,6 +1919,7 @@
   },
   {
     "id": "common-cuckoo",
+    "scientificName": "Cuculus canorus",
     "name": "Common Cuckoo",
     "assameseName": "লাহী কেতেকী",
     "iucnStatus": "LC",
@@ -1795,6 +1933,7 @@
   },
   {
     "id": "common-goldeneye",
+    "scientificName": "Bucephala clangula",
     "name": "Common Goldeneye",
     "assameseName": "সোণালী চকুৱা",
     "iucnStatus": "LC",
@@ -1808,6 +1947,7 @@
   },
   {
     "id": "common-green-magpie",
+    "scientificName": "Cissa chinensis",
     "name": "Common Green Magpie",
     "assameseName": "ৰূপহী চেকচেকী",
     "iucnStatus": "LC",
@@ -1821,6 +1961,7 @@
   },
   {
     "id": "common-greenshank",
+    "scientificName": "Tringa nebularia",
     "name": "Common Greenshank",
     "assameseName": "পাত ঠেঙী",
     "iucnStatus": "LC",
@@ -1834,6 +1975,7 @@
   },
   {
     "id": "common-hawk-cuckoo",
+    "scientificName": "Hierococcyx varius",
     "name": "Common Hawk Cuckoo",
     "assameseName": "শেন কুলি / শেন সজীয়া কেতেকী",
     "iucnStatus": "LC",
@@ -1847,6 +1989,7 @@
   },
   {
     "id": "common-hill-myna",
+    "scientificName": "Gracula religiosa",
     "name": "Common Hill Myna",
     "assameseName": "মইনা চৰাই",
     "iucnStatus": "LC",
@@ -1860,6 +2003,7 @@
   },
   {
     "id": "common-iora",
+    "scientificName": "Aegithina tiphia",
     "name": "Common Iora",
     "assameseName": "বিহুৱতী / নিথো / কৃষ্ণ চৰাই",
     "iucnStatus": "LC",
@@ -1873,6 +2017,7 @@
   },
   {
     "id": "common-kestrel",
+    "scientificName": "Falco tinnunculus",
     "name": "Common Kestrel",
     "assameseName": "বাকুহি চৰাই",
     "iucnStatus": "LC",
@@ -1886,6 +2031,7 @@
   },
   {
     "id": "common-kingfisher",
+    "scientificName": "Alcedo atthis",
     "name": "Common Kingfisher",
     "assameseName": "মাছৰোকা/সৰু মাছৰোকা",
     "iucnStatus": "LC",
@@ -1899,6 +2045,7 @@
   },
   {
     "id": "common-merganser",
+    "scientificName": "Mergus merganser",
     "name": "Common Merganser",
     "assameseName": "কঁকিল-দড়িয়া হাঁহ / কঁকিলা-দড়িয়া হাঁহ",
     "iucnStatus": "LC",
@@ -1912,6 +2059,7 @@
   },
   {
     "id": "common-moorhen",
+    "scientificName": "Gallinula chloropus",
     "name": "Common Moorhen (Eurasian Moorhen)",
     "assameseName": "পানীডাউক / ঢেকৰ",
     "iucnStatus": "LC",
@@ -1925,6 +2073,7 @@
   },
   {
     "id": "common-myna",
+    "scientificName": "Acridotheres tristis",
     "name": "Common Myna",
     "assameseName": "শালিকা / ঘৰ শালিকা",
     "iucnStatus": "LC",
@@ -1938,6 +2087,7 @@
   },
   {
     "id": "common-pochard",
+    "scientificName": "Aythya ferina",
     "name": "Common Pochard",
     "assameseName": "গোধাকলী হাঁহ / ডুবডুবি হাঁহ",
     "iucnStatus": "VU",
@@ -1951,6 +2101,7 @@
   },
   {
     "id": "common-quail",
+    "scientificName": "Coturnix coturnix",
     "name": "Common Quail",
     "assameseName": "বতাহ চৰাই",
     "iucnStatus": "LC",
@@ -1964,6 +2115,7 @@
   },
   {
     "id": "common-redshank",
+    "scientificName": "Tringa totanus",
     "name": "Common Redshank",
     "assameseName": "ৰঙা ঠেঙী",
     "iucnStatus": "LC",
@@ -1977,6 +2129,7 @@
   },
   {
     "id": "common-rosefinch",
+    "scientificName": "Carpodacus erythrinus",
     "name": "Common Rosefinch",
     "assameseName": "গুলপীয়া ফিঞ্চ",
     "iucnStatus": "LC",
@@ -1990,6 +2143,7 @@
   },
   {
     "id": "common-sandpiper",
+    "scientificName": "Actitis hypoleucos",
     "name": "Common Sandpiper",
     "assameseName": "বালিখোচৰাঁ",
     "iucnStatus": "LC",
@@ -2003,6 +2157,7 @@
   },
   {
     "id": "common-shelduck",
+    "scientificName": "Tadorna tadorna",
     "name": "Common Shelduck",
     "assameseName": "ৰূপহী চকোৱা / বগা চাকৈ-চকোৱা",
     "iucnStatus": "LC",
@@ -2016,6 +2171,7 @@
   },
   {
     "id": "common-snipe",
+    "scientificName": "Gallinago gallinago",
     "name": "Common Snipe",
     "assameseName": "খাৰ চেলেকা / বন খোঁচৰা",
     "iucnStatus": "LC",
@@ -2029,6 +2185,7 @@
   },
   {
     "id": "common-starling-european-starling",
+    "scientificName": "Sturnus vulgaris",
     "name": "Common Starling / European Starling",
     "assameseName": "সুন্দৰী শালিকা",
     "iucnStatus": "LC",
@@ -2042,6 +2199,7 @@
   },
   {
     "id": "common-tailorbird",
+    "scientificName": "Orthotomus sutorius",
     "name": "Common Tailorbird",
     "assameseName": "পাতসিয়া চৰাই / টিপ্‌টিপি",
     "iucnStatus": "LC",
@@ -2055,6 +2213,7 @@
   },
   {
     "id": "common-woodshrike",
+    "scientificName": "Tephrodornis pondicerianus",
     "name": "Common Woodshrike",
     "assameseName": "সৰু আমচকা",
     "iucnStatus": "LC",
@@ -2068,6 +2227,7 @@
   },
   {
     "id": "coppersmith-barbet",
+    "scientificName": "Psilopogon haemacephalus",
     "name": "Coppersmith Barbet",
     "assameseName": "হেটুলুকা / বসন্ত চৰাই",
     "iucnStatus": "LC",
@@ -2081,6 +2241,7 @@
   },
   {
     "id": "cotton-pygmy-goose",
+    "scientificName": "Nettapus coromandelianus",
     "name": "Cotton Pygmy Goose",
     "assameseName": "কিকি হাঁহ",
     "iucnStatus": "LC",
@@ -2094,6 +2255,7 @@
   },
   {
     "id": "crested-bunting",
+    "scientificName": "Melophus lathami",
     "name": "Crested Bunting",
     "assameseName": "ক'লামুৰী টুনী টোকোৰা",
     "iucnStatus": "LC",
@@ -2107,6 +2269,7 @@
   },
   {
     "id": "crested-goshawk",
+    "scientificName": "Lophospiza trivirgata",
     "name": "Crested Goshawk",
     "assameseName": "টিকিয়া বাজ",
     "iucnStatus": "LC",
@@ -2120,6 +2283,7 @@
   },
   {
     "id": "crested-kingfisher",
+    "scientificName": "Megaceryle lugubris",
     "name": "Crested Kingfisher",
     "assameseName": "কেটেলা মাছৰোকা",
     "iucnStatus": "LC",
@@ -2133,6 +2297,7 @@
   },
   {
     "id": "crested-serpent-eagle",
+    "scientificName": "Spilornis cheela",
     "name": "Crested Serpent Eagle",
     "assameseName": "সাপ কটা / খোপা ডাঙৰী চৰাই",
     "iucnStatus": "LC",
@@ -2146,6 +2311,7 @@
   },
   {
     "id": "crested-treeswift",
+    "scientificName": "Hemiprocne coronata",
     "name": "Crested Treeswift",
     "assameseName": "গছ বতাহী",
     "iucnStatus": "LC",
@@ -2159,6 +2325,7 @@
   },
   {
     "id": "crimson-sunbird",
+    "scientificName": "Aethopyga siparaja",
     "name": "Crimson Sunbird",
     "assameseName": "ৰঙা মৌপিয়া/মৌপিয়া",
     "iucnStatus": "LC",
@@ -2172,6 +2339,7 @@
   },
   {
     "id": "crow-billed-drongo",
+    "scientificName": "Dicrurus annectens",
     "name": "Crow-billed Drongo",
     "assameseName": "কাউৰীঠুঁটীয়া ফেঁচু",
     "iucnStatus": "LC",
@@ -2185,6 +2353,7 @@
   },
   {
     "id": "dark-necked-tailorbird",
+    "scientificName": "Orthotomus atrogularis",
     "name": "Dark-necked Tailorbird",
     "assameseName": "ক'লাডিঙীয়া পাতসীয়া / টিপ্‌টিপ",
     "iucnStatus": "LC",
@@ -2198,6 +2367,7 @@
   },
   {
     "id": "dark-rumped-swift",
+    "scientificName": "Apus acuticauda",
     "name": "Dark-rumped Swift",
     "assameseName": "খাছীয়া বতাহী",
     "iucnStatus": "LC",
@@ -2211,6 +2381,7 @@
   },
   {
     "id": "dark-sided-flycatcher",
+    "scientificName": "Muscicapa sibirica",
     "name": "Dark-sided Flycatcher",
     "assameseName": "ধূসৰ-বৰণীয়া নাচনী",
     "iucnStatus": "LC",
@@ -2224,6 +2395,7 @@
   },
   {
     "id": "dark-sided-thrush",
+    "scientificName": "Zoothera marginata",
     "name": "Dark-sided Thrush",
     "assameseName": "ধোঁৱাবুলীয়া বনজুৰি",
     "iucnStatus": "LC",
@@ -2237,6 +2409,7 @@
   },
   {
     "id": "daurian-redstart",
+    "scientificName": "Phoenicurus auroreus",
     "name": "Daurian Redstart",
     "assameseName": "ডাউৰিয়ান ৰঙিলী / চমকা চৰাই",
     "iucnStatus": "LC",
@@ -2250,6 +2423,7 @@
   },
   {
     "id": "delicate-prinia",
+    "scientificName": "Prinia lepida",
     "name": "Delicate Prinia / Graceful Prinia",
     "assameseName": "ধূসৰ নলচুপি",
     "iucnStatus": "LC",
@@ -2263,6 +2437,7 @@
   },
   {
     "id": "dunlin",
+    "scientificName": "Calidris alpina",
     "name": "Dunlin",
     "assameseName": "পিতনিৰ বালিখোঁচৰা",
     "iucnStatus": "LC",
@@ -2276,6 +2451,7 @@
   },
   {
     "id": "dusky-eagle-owl",
+    "scientificName": "Ketupa coromanda",
     "name": "Dusky Eagle Owl",
     "assameseName": "হুদুম / হুদু / কুৰ-কুৰীয়া হুদু",
     "iucnStatus": "LC",
@@ -2289,6 +2465,7 @@
   },
   {
     "id": "dusky-warbler",
+    "scientificName": "Phylloscopus fuscatus",
     "name": "Dusky Warbler",
     "assameseName": "বাৰীটোকা",
     "iucnStatus": "LC",
@@ -2302,6 +2479,7 @@
   },
   {
     "id": "eared-grebe",
+    "scientificName": "Podiceps nigricollis",
     "name": "Eared Grebe or Black-necked Grebe",
     "assameseName": "ক’লা ডিঙীয়া পানীডুবি",
     "iucnStatus": "LC",
@@ -2315,6 +2493,7 @@
   },
   {
     "id": "eastern-marsh-harrier",
+    "scientificName": "Circus spilonotus",
     "name": "Eastern Marsh Harrier",
     "assameseName": "মছুৱা শেন / পানী চিলনী",
     "iucnStatus": "LC",
@@ -2328,6 +2507,7 @@
   },
   {
     "id": "eastern-red-rumped-swallow",
+    "scientificName": "Cecropis daurica",
     "name": "Eastern Red-rumped Swallow",
     "assameseName": "কজলা তেলটুপি / ফুটুকী  তেলটুপি",
     "iucnStatus": "LC",
@@ -2341,6 +2521,7 @@
   },
   {
     "id": "eastern-spot-billed-duck",
+    "scientificName": "Anas zonorhyncha",
     "name": "Eastern Spot-billed Duck",
     "assameseName": "দড়িয়া পাতিহাঁহ / বিলাতী ফুটুকী হাঁহ",
     "iucnStatus": "LC",
@@ -2354,6 +2535,7 @@
   },
   {
     "id": "eastern-yellow-wagtail",
+    "scientificName": "Motacilla tschutschensis",
     "name": "Eastern Yellow Wagtail",
     "assameseName": "হালধীয়া বালিমাহী",
     "iucnStatus": "LC",
@@ -2367,6 +2549,7 @@
   },
   {
     "id": "egyptian-vulture",
+    "scientificName": "Neophron percnopterus",
     "name": "Egyptian Vulture",
     "assameseName": "মিছৰীয় শগুন",
     "iucnStatus": "EN",
@@ -2380,6 +2563,7 @@
   },
   {
     "id": "eurasian-collared-dove",
+    "scientificName": "Streptopelia decaocto",
     "name": "Eurasian Collared Dove",
     "assameseName": "শেত কপৌ",
     "iucnStatus": "LC",
@@ -2393,6 +2577,7 @@
   },
   {
     "id": "eurasian-curlew",
+    "scientificName": "Numenius arquata",
     "name": "Eurasian Curlew",
     "assameseName": "কতৰা / আঁকোৰা ঠুটিয়া",
     "iucnStatus": "NT",
@@ -2406,6 +2591,7 @@
   },
   {
     "id": "eurasian-hobby",
+    "scientificName": "Falco subbuteo",
     "name": "Eurasian Hobby",
     "assameseName": "বিলাতী শেন",
     "iucnStatus": "LC",
@@ -2419,6 +2605,7 @@
   },
   {
     "id": "eurasian-hoopoe",
+    "scientificName": "Upupa epops",
     "name": "Eurasian Hoopoe",
     "assameseName": "কাঁকৈশিয়া/ ফণিকতৰা / গোবৰ-খোচৰা",
     "iucnStatus": "LC",
@@ -2432,6 +2619,7 @@
   },
   {
     "id": "eurasian-spoonbill",
+    "scientificName": "Platalea leucorodia",
     "name": "Eurasian Spoonbill",
     "assameseName": "খন্তীয়া বগ / মাহডলা",
     "iucnStatus": "LC",
@@ -2445,6 +2633,7 @@
   },
   {
     "id": "eurasian-tree-sparrow",
+    "scientificName": "Passer montanus",
     "name": "Eurasian Tree Sparrow",
     "assameseName": "বন চিৰিকা",
     "iucnStatus": "LC",
@@ -2458,6 +2647,7 @@
   },
   {
     "id": "eurasian-wigeon",
+    "scientificName": "Mareca penelope",
     "name": "Eurasian Wigeon",
     "assameseName": "খেৰী হাঁহ",
     "iucnStatus": "LC",
@@ -2471,6 +2661,7 @@
   },
   {
     "id": "eurasian-wryneck",
+    "scientificName": "Jynx torquilla",
     "name": "Eurasian Wryneck",
     "assameseName": "মাকো চৰাই",
     "iucnStatus": "LC",
@@ -2484,6 +2675,7 @@
   },
   {
     "id": "falcated-duck",
+    "scientificName": "Mareca falcata",
     "name": "Falcated Duck",
     "assameseName": "ৰূপহী হাঁহ / বিলাতী হাঁহ",
     "iucnStatus": "NT",
@@ -2497,6 +2689,7 @@
   },
   {
     "id": "ferruginous-flycatcher",
+    "scientificName": "Muscicapa ferruginea",
     "name": "Ferruginous Flycatcher",
     "assameseName": "ইটা-গুড়িয়া নাচনী চৰাই",
     "iucnStatus": "LC",
@@ -2510,6 +2703,7 @@
   },
   {
     "id": "ferruginous-pochard",
+    "scientificName": "Aythya nyroca",
     "name": "Ferruginous Pochard",
     "assameseName": "কাকলি হাঁহ/ বৰকালী হাঁহ",
     "iucnStatus": "NT",
@@ -2523,6 +2717,7 @@
   },
   {
     "id": "finn-s-weaver",
+    "scientificName": "Ploceus megarhynchus",
     "name": "Finn's Weaver",
     "assameseName": "হালধীয়া টোকোৰা চৰাই",
     "iucnStatus": "EN",
@@ -2536,6 +2731,7 @@
   },
   {
     "id": "fire-breasted-flowerpecker",
+    "scientificName": "Dicaeum ignipectus",
     "name": "Fire-breasted Flowerpecker",
     "assameseName": "বহ্নিবুকুৱা ফুলকুঁৱৰী",
     "iucnStatus": "LC",
@@ -2549,6 +2745,7 @@
   },
   {
     "id": "fire-tailed-sunbird",
+    "scientificName": "Aethopyga ignicauda",
     "name": "Fire-tailed Sunbird",
     "assameseName": "জুইনেজী মৌপিয়া / বহ্নিনেজীয়া মৌপিয়া",
     "iucnStatus": "LC",
@@ -2562,6 +2759,7 @@
   },
   {
     "id": "firethroat",
+    "scientificName": "Calliope pectardens",
     "name": "Firethroat",
     "assameseName": "অনলকণ্ঠী / অগ্নিকন্ঠী",
     "iucnStatus": "NT",
@@ -2575,6 +2773,7 @@
   },
   {
     "id": "forest-wagtail",
+    "scientificName": "Dendronanthus indicus",
     "name": "Forest Wagtail",
     "assameseName": "বন বালিমাহী",
     "iucnStatus": "LC",
@@ -2588,6 +2787,7 @@
   },
   {
     "id": "fulvous-whistling-duck",
+    "scientificName": "Dendrocygna bicolor",
     "name": "Fulvous Whistling Duck",
     "assameseName": "বৰ শৰালি",
     "iucnStatus": "LC",
@@ -2601,6 +2801,7 @@
   },
   {
     "id": "fulvous-breasted-woodpecker",
+    "scientificName": "Dendrocopos macei",
     "name": "Fulvous-breasted Woodpecker",
     "assameseName": "পখৰা কাঠৰোকা",
     "iucnStatus": "LC",
@@ -2614,6 +2815,7 @@
   },
   {
     "id": "gadwall",
+    "scientificName": "Mareca strepera",
     "name": "Gadwall",
     "assameseName": "মুগী হাঁহ",
     "iucnStatus": "LC",
@@ -2627,6 +2829,7 @@
   },
   {
     "id": "garganey",
+    "scientificName": "Spatula querquedula",
     "name": "Garganey",
     "assameseName": "কাজলবুলীয়া / কাঁচিয়লি হাঁহ",
     "iucnStatus": "LC",
@@ -2640,6 +2843,7 @@
   },
   {
     "id": "glossy-ibis",
+    "scientificName": "Plegadis falcinellus",
     "name": "Glossy Ibis",
     "assameseName": "কৃষ্ণ আকুহি বগ / আকুহি বগ",
     "iucnStatus": "LC",
@@ -2653,6 +2857,7 @@
   },
   {
     "id": "golden-babbler",
+    "scientificName": "Cyanoderma chrysaeum",
     "name": "Golden babbler",
     "assameseName": "সোণালী ঢাপলিকা",
     "iucnStatus": "LC",
@@ -2666,6 +2871,7 @@
   },
   {
     "id": "golden-bush-robin",
+    "scientificName": "Tarsiger chrysaeus",
     "name": "Golden bush Robin",
     "assameseName": "সোণালী দহিকতৰা",
     "iucnStatus": "LC",
@@ -2679,6 +2885,7 @@
   },
   {
     "id": "golden-headed-cisticola",
+    "scientificName": "Cisticola exilis",
     "name": "Golden headed Cisticola",
     "assameseName": "বিচনীনেজী চট্‌চটী/ টিক-টিক চৰাই",
     "iucnStatus": "LC",
@@ -2692,6 +2899,7 @@
   },
   {
     "id": "golden-oriole",
+    "scientificName": "Oriolus kundoo",
     "name": "Golden Oriole",
     "assameseName": "পাটমাদৈ",
     "iucnStatus": "LC",
@@ -2705,6 +2913,7 @@
   },
   {
     "id": "golden-crested-myna",
+    "scientificName": "Ampeliceps coronatus",
     "name": "Golden-crested Myna",
     "assameseName": "সোণালী মইনা",
     "iucnStatus": "LC",
@@ -2718,6 +2927,7 @@
   },
   {
     "id": "golden-fronted-leafbird",
+    "scientificName": "Chloropsis aurifrons",
     "name": "Golden-fronted Leafbird",
     "assameseName": "সোণ-কপালী পাত চৰাই",
     "iucnStatus": "LC",
@@ -2731,6 +2941,7 @@
   },
   {
     "id": "great-barbet",
+    "scientificName": "Psilopogon virens",
     "name": "Great Barbet",
     "assameseName": "যম ডাকিনী  / মৰ চৰাই",
     "iucnStatus": "LC",
@@ -2744,6 +2955,7 @@
   },
   {
     "id": "great-cormorant",
+    "scientificName": "Phalacrocorax carbo",
     "name": "Great Cormorant",
     "assameseName": "দৈকলা",
     "iucnStatus": "LC",
@@ -2757,6 +2969,7 @@
   },
   {
     "id": "great-egret",
+    "scientificName": "Ardea alba",
     "name": "Great Egret",
     "assameseName": "বৰ বগ",
     "iucnStatus": "LC",
@@ -2770,6 +2983,7 @@
   },
   {
     "id": "great-hornbill",
+    "scientificName": "Buceros bicornis",
     "name": "Great Hornbill",
     "assameseName": "ৰাজ ধনেশ / হোৱাং চৰাই",
     "iucnStatus": "VU",
@@ -2783,6 +2997,7 @@
   },
   {
     "id": "great-myna",
+    "scientificName": "Acridotheres grandis",
     "name": "Great Myna",
     "assameseName": "বৰ শালিকা",
     "iucnStatus": "LC",
@@ -2796,6 +3011,7 @@
   },
   {
     "id": "great-slaty-woodpecker",
+    "scientificName": "Mulleripicus pulverulentus",
     "name": "Great Slaty Woodpecker",
     "assameseName": "বৰ বাঢ়ৈটোকা / বৰছাইয়া বাঢ়ৈটোকা",
     "iucnStatus": "VU",
@@ -2809,6 +3025,7 @@
   },
   {
     "id": "great-thick-knee",
+    "scientificName": "Esacus recurvirostris",
     "name": "Great Thick-knee",
     "assameseName": "শিল-খোচৰা",
     "iucnStatus": "NT",
@@ -2822,6 +3039,7 @@
   },
   {
     "id": "great-white-pelican",
+    "scientificName": "Pelecanus onocrotalus",
     "name": "Great White Pelican",
     "assameseName": "বৰ বগী ভেলা",
     "iucnStatus": "LC",
@@ -2835,6 +3053,7 @@
   },
   {
     "id": "great-crested-grebe",
+    "scientificName": "Podiceps cristatus",
     "name": "Great-crested Grebe",
     "assameseName": "বৰ ডুবি / শিৱ হাঁহ",
     "iucnStatus": "LC",
@@ -2848,6 +3067,7 @@
   },
   {
     "id": "great-eared-nightjar",
+    "scientificName": "Lyncornis macrotis",
     "name": "Great-eared Nightjar",
     "assameseName": "ডাঙৰকণীয়া দিনকণা",
     "iucnStatus": "LC",
@@ -2861,6 +3081,7 @@
   },
   {
     "id": "greater-adjutant",
+    "scientificName": "Leptoptilos dubius",
     "name": "Greater Adjutant",
     "assameseName": "হাড়গিলা",
     "iucnStatus": "NT",
@@ -2874,6 +3095,7 @@
   },
   {
     "id": "greater-coucal",
+    "scientificName": "Centropus sinensis",
     "name": "Greater Coucal",
     "assameseName": "বৰ কুকুহা / ডাবহী কুকুহা / ফটাকুকুৰা",
     "iucnStatus": "LC",
@@ -2887,6 +3109,7 @@
   },
   {
     "id": "greater-flameback",
+    "scientificName": "Chrysocolaptes guttacristatus",
     "name": "Greater Flameback",
     "assameseName": "বৰ সোণ-বাঢ়ৈটোকা",
     "iucnStatus": "LC",
@@ -2900,6 +3123,7 @@
   },
   {
     "id": "greater-painted-snipe",
+    "scientificName": "Rostratula benghalensis",
     "name": "Greater Painted Snipe",
     "assameseName": "টুৰুং চৰাই",
     "iucnStatus": "LC",
@@ -2913,6 +3137,7 @@
   },
   {
     "id": "greater-racket-tailed-drongo",
+    "scientificName": "Dicrurus paradiseus",
     "name": "Greater Racket-tailed Drongo",
     "assameseName": "বৰ ভীমৰাজ",
     "iucnStatus": "LC",
@@ -2926,6 +3151,7 @@
   },
   {
     "id": "greater-scaup",
+    "scientificName": "Aythya marila",
     "name": "Greater Scaup",
     "assameseName": "বৰ পাতি হাঁহ",
     "iucnStatus": "LC",
@@ -2939,6 +3165,7 @@
   },
   {
     "id": "greater-short-toed-lark",
+    "scientificName": "Calandrella brachydactyla",
     "name": "Greater Short-toed Lark",
     "assameseName": "বৰ ভৰত পক্ষী",
     "iucnStatus": "LC",
@@ -2952,6 +3179,7 @@
   },
   {
     "id": "greater-spotted-eagle",
+    "scientificName": "Clanga clanga",
     "name": "Greater Spotted Eagle",
     "assameseName": "বৰ ঈগল",
     "iucnStatus": "VU",
@@ -2965,6 +3193,7 @@
   },
   {
     "id": "greater-white-fronted-goose",
+    "scientificName": "Anser albifrons",
     "name": "Greater White-fronted Goose",
     "assameseName": "বগামুখীয়া দেও ৰাজহাঁহ",
     "iucnStatus": "LC",
@@ -2978,6 +3207,7 @@
   },
   {
     "id": "greater-yellownape",
+    "scientificName": "Chrysophlegma flavinucha",
     "name": "Greater Yellownape",
     "assameseName": "হালধীয়াবাউসীয়া সৰু বাঢ়ৈটোকা",
     "iucnStatus": "VU",
@@ -2991,6 +3221,7 @@
   },
   {
     "id": "greater-necklaced-laughingthrush",
+    "scientificName": "Pterorhinus pectoralis",
     "name": "Greater-Necklaced Laughingthrush",
     "assameseName": "বৈৰাগী হাঁহিয়তী",
     "iucnStatus": "LC",
@@ -3004,6 +3235,7 @@
   },
   {
     "id": "green-cochoa",
+    "scientificName": "Cochoa viridis",
     "name": "Green Cochoa",
     "assameseName": "সেউজী কছুৱা",
     "iucnStatus": "LC",
@@ -3017,6 +3249,7 @@
   },
   {
     "id": "green-imperial-pigeon",
+    "scientificName": "Ducula aenea",
     "name": "Green Imperial-Pigeon",
     "assameseName": "পৰঘুমা",
     "iucnStatus": "LC",
@@ -3030,6 +3263,7 @@
   },
   {
     "id": "green-sandpiper",
+    "scientificName": "Tringa ochropus",
     "name": "Green Sandpiper",
     "assameseName": "বালিখোঁচৰা",
     "iucnStatus": "LC",
@@ -3043,6 +3277,7 @@
   },
   {
     "id": "green-billed-malkoha",
+    "scientificName": "Phaenicophaeus tristis",
     "name": "Green-billed Malkoha",
     "assameseName": "বমূৰা",
     "iucnStatus": "LC",
@@ -3056,6 +3291,7 @@
   },
   {
     "id": "green-winged-teal",
+    "scientificName": "Anas crecca",
     "name": "Green-winged Teal",
     "assameseName": "ঘিলা হাঁহ / পাতাৰি হাঁহ",
     "iucnStatus": "LC",
@@ -3069,6 +3305,7 @@
   },
   {
     "id": "greenish-warbler",
+    "scientificName": "Phylloscopus trochiloides",
     "name": "Greenish Warbler",
     "assameseName": "টিপচী",
     "iucnStatus": "LC",
@@ -3082,6 +3319,7 @@
   },
   {
     "id": "grey-bushchat",
+    "scientificName": "Saxicola ferreus",
     "name": "Grey Bushchat",
     "assameseName": "মটীয়া বনকতৰা / ধোঁৱাবৰণীয়া বনকথকি",
     "iucnStatus": "LC",
@@ -3095,6 +3333,7 @@
   },
   {
     "id": "grey-heron",
+    "scientificName": "Ardea cinerea",
     "name": "Grey Heron",
     "assameseName": "হালখেদা",
     "iucnStatus": "LC",
@@ -3108,6 +3347,7 @@
   },
   {
     "id": "grey-nightjar",
+    "scientificName": "Caprimulgus jotaka",
     "name": "Grey Nightjar",
     "assameseName": "পাত দিনকণা",
     "iucnStatus": "LC",
@@ -3121,6 +3361,7 @@
   },
   {
     "id": "grey-peacock-pheasant",
+    "scientificName": "Polyplectron bicalcaratum",
     "name": "Grey Peacock Pheasant",
     "assameseName": "কৃষ্ণ ডৰিক /  দেও-দৰিক",
     "iucnStatus": "LC",
@@ -3134,6 +3375,7 @@
   },
   {
     "id": "grey-treepie",
+    "scientificName": "Dendrocitta formosae",
     "name": "Grey Treepie",
     "assameseName": "ধোঁৱাবৰণীয়া চেকচেকী",
     "iucnStatus": "LC",
@@ -3147,6 +3389,7 @@
   },
   {
     "id": "grey-wagtail",
+    "scientificName": "Motacilla cinerea",
     "name": "Grey Wagtail",
     "assameseName": "মটীয়া বালিমাহী",
     "iucnStatus": "LC",
@@ -3160,6 +3403,7 @@
   },
   {
     "id": "grey-backed-shrike",
+    "scientificName": "Lanius tephronotus",
     "name": "Grey-backed Shrike",
     "assameseName": "কচাই চৰাই / বাঘ চৰাই",
     "iucnStatus": "LC",
@@ -3173,6 +3417,7 @@
   },
   {
     "id": "grey-bellied-cuckoo",
+    "scientificName": "Cacomantis passerinus",
     "name": "Grey-bellied Cuckoo",
     "assameseName": "ধূসৰ-পেটীয়া কেতেকী / ধূসৰ-পেটৰ কেতেকী",
     "iucnStatus": "LC",
@@ -3186,6 +3431,7 @@
   },
   {
     "id": "grey-bellied-tesia",
+    "scientificName": "Tesia cyaniventer",
     "name": "Grey-bellied Tesia",
     "assameseName": "ধোঁৱা-পেটীয়া মাটি ধেপেচি",
     "iucnStatus": "LC",
@@ -3199,6 +3445,7 @@
   },
   {
     "id": "grey-breasted-prinia",
+    "scientificName": "Prinia hodgsonii",
     "name": "Grey-breasted Prinia",
     "assameseName": "ধোঁৱাবুকুৱা নলচুপি",
     "iucnStatus": "LC",
@@ -3212,6 +3459,7 @@
   },
   {
     "id": "grey-capped-pygmy-woodpecker",
+    "scientificName": "Yungipicus canicapillus",
     "name": "Grey-capped pygmy Woodpecker",
     "assameseName": "বাঢ়ৈটোকা",
     "iucnStatus": "LC",
@@ -3225,6 +3473,7 @@
   },
   {
     "id": "grey-cheeked-warbler",
+    "scientificName": "Phylloscopus poliogenys",
     "name": "Grey-cheeked Warbler",
     "assameseName": "ধোঁৱাগালৰ টিপচী",
     "iucnStatus": "LC",
@@ -3238,6 +3487,7 @@
   },
   {
     "id": "grey-headed-canary-flycatcher",
+    "scientificName": "Culicicapa ceylonensis",
     "name": "Grey-headed Canary-flycatcher",
     "assameseName": "বাৰী নাচনী",
     "iucnStatus": "LC",
@@ -3251,6 +3501,7 @@
   },
   {
     "id": "grey-headed-fish-eagle",
+    "scientificName": "Icthyophaga ichthyaetus",
     "name": "Grey-headed Fish Eagle",
     "assameseName": "উকহ ",
     "iucnStatus": "NT",
@@ -3264,6 +3515,7 @@
   },
   {
     "id": "grey-headed-lapwing",
+    "scientificName": "Vanellus cinereus",
     "name": "Grey-headed Lapwing",
     "assameseName": "দলঘোঁৰা",
     "iucnStatus": "LC",
@@ -3277,6 +3529,7 @@
   },
   {
     "id": "grey-headed-parakeet",
+    "scientificName": "Psittacula finschii",
     "name": "Grey-headed Parakeet",
     "assameseName": "মদনা ভাটৌ",
     "iucnStatus": "NT",
@@ -3290,6 +3543,7 @@
   },
   {
     "id": "grey-headed-swamphen",
+    "scientificName": "Porphyrio porphyrio",
     "name": "Grey-headed Swamphen",
     "assameseName": "কাম চৰাই",
     "iucnStatus": "LC",
@@ -3303,6 +3557,7 @@
   },
   {
     "id": "grey-headed-woodpecker",
+    "scientificName": "Picus canus",
     "name": "Grey-headed Woodpecker",
     "assameseName": "মটিয়া কাঠৰোকা",
     "iucnStatus": "LC",
@@ -3316,6 +3571,7 @@
   },
   {
     "id": "grey-hooded-warbler",
+    "scientificName": "Phylloscopus xanthoschistos",
     "name": "Grey-hooded Warbler",
     "assameseName": "টিপচী",
     "iucnStatus": "LC",
@@ -3329,6 +3585,7 @@
   },
   {
     "id": "grey-lored-broadbill",
+    "scientificName": "Serilophus rubropygius",
     "name": "Grey-lored Broadbill",
     "assameseName": "ৰূপালী বহল-ঠুটীয়া",
     "iucnStatus": "LC",
@@ -3342,6 +3599,7 @@
   },
   {
     "id": "grey-sided-bush-warbler",
+    "scientificName": "Cettia brunnifrons",
     "name": "Grey-sided Bush Warbler",
     "assameseName": "ধোঁৱাবুলীয়া টিপচি",
     "iucnStatus": "LC",
@@ -3355,6 +3613,7 @@
   },
   {
     "id": "grey-sided-laughingthrush",
+    "scientificName": "Pterorhinus caerulatus",
     "name": "Grey-sided Laughingthrush",
     "assameseName": "ধোঁৱা-বৰণীয়া হাঁহিয়তী",
     "iucnStatus": "LC",
@@ -3368,6 +3627,7 @@
   },
   {
     "id": "grey-sided-thrush",
+    "scientificName": "Turdus feae",
     "name": "Grey-sided Thrush",
     "assameseName": "ধূসৰ বনজুৰি",
     "iucnStatus": "LC",
@@ -3381,6 +3641,7 @@
   },
   {
     "id": "grey-throated-babbler",
+    "scientificName": "Stachyris nigriceps",
     "name": "Grey-throated Babbler",
     "assameseName": "ঢাপলিকা / ধোঁৱাডিঙিৰ ঢাপলিকা",
     "iucnStatus": "LC",
@@ -3394,6 +3655,7 @@
   },
   {
     "id": "grey-throated-martin",
+    "scientificName": "Riparia chinensis",
     "name": "Grey-throated Martin",
     "assameseName": "চাতক",
     "iucnStatus": "LC",
@@ -3407,6 +3669,7 @@
   },
   {
     "id": "greylag-goose",
+    "scientificName": "Anser anser",
     "name": "Greylag Goose",
     "assameseName": "দেও ৰাজহাঁহ",
     "iucnStatus": "LC",
@@ -3420,6 +3683,7 @@
   },
   {
     "id": "hair-crested-drongo",
+    "scientificName": "Dicrurus hottentottus",
     "name": "Hair-crested Drongo",
     "assameseName": "কেশৰাজ",
     "iucnStatus": "LC",
@@ -3433,6 +3697,7 @@
   },
   {
     "id": "hen-harrier",
+    "scientificName": "Circus cyaneus",
     "name": "Hen harrier",
     "assameseName": "শেত চিলনী",
     "iucnStatus": "LC",
@@ -3446,6 +3711,7 @@
   },
   {
     "id": "hill-blue-flycatcher",
+    "scientificName": "Cyornis whitei",
     "name": "Hill Blue Flycatcher",
     "assameseName": "পাহাৰী নাচনী / পৰ্বতৰ নীলা নাচনী",
     "iucnStatus": "LC",
@@ -3459,6 +3725,7 @@
   },
   {
     "id": "hill-partridge",
+    "scientificName": "Arborophila torqueola",
     "name": "Hill Partridge",
     "assameseName": "পাহাৰী হঁয়ক'লী / কৈৰা",
     "iucnStatus": "LC",
@@ -3472,6 +3739,7 @@
   },
   {
     "id": "himalayan-buzzard",
+    "scientificName": "Buteo refectus",
     "name": "Himalayan Buzzard",
     "assameseName": "হিমালয়ৰ চিলনী",
     "iucnStatus": "LC",
@@ -3485,6 +3753,7 @@
   },
   {
     "id": "himalayan-cuckoo",
+    "scientificName": "Cuculus saturatus",
     "name": "Himalayan Cuckoo",
     "assameseName": "পাহাৰী কেতেকী",
     "iucnStatus": "LC",
@@ -3498,6 +3767,7 @@
   },
   {
     "id": "himalayan-griffon",
+    "scientificName": "Gyps himalayensis",
     "name": "Himalayan griffon",
     "assameseName": "জপৰা শগুণ / হিমালয়ৰ শগুন / বৰ শগুণ",
     "iucnStatus": "NT",
@@ -3511,6 +3781,7 @@
   },
   {
     "id": "himalayan-prinia",
+    "scientificName": "Prinia crinigera",
     "name": "Himalayan Prinia",
     "assameseName": "চি্‌পচি্‌প",
     "iucnStatus": "LC",
@@ -3524,6 +3795,7 @@
   },
   {
     "id": "himalayan-swiftlet",
+    "scientificName": "Aerodramus brevirostris",
     "name": "Himalayan swiftlet",
     "assameseName": "বতাহী চৰাই",
     "iucnStatus": "LC",
@@ -3537,6 +3809,7 @@
   },
   {
     "id": "hodgson-s-frogmouth",
+    "scientificName": "Batrachostomus hodgsoni",
     "name": "Hodgson's Frogmouth",
     "assameseName": "ভেকুলীমুখীয়া",
     "iucnStatus": "LC",
@@ -3550,6 +3823,7 @@
   },
   {
     "id": "hodgson-s-hawk-cuckoo",
+    "scientificName": "Hierococcyx nisicolor",
     "name": "Hodgson's Hawk-Cuckoo",
     "assameseName": "হজ্‌চ্‌নৰ শেন-সজীয়া কেতেকী",
     "iucnStatus": "LC",
@@ -3563,6 +3837,7 @@
   },
   {
     "id": "hodgson-s-redstart",
+    "scientificName": "Phoenicurus hodgsoni",
     "name": "Hodgson's Redstart",
     "assameseName": "হড্‌চনৰ ৰঙিলী / হড্‌চনৰ চমকা",
     "iucnStatus": "LC",
@@ -3576,6 +3851,7 @@
   },
   {
     "id": "house-crow",
+    "scientificName": "Corvus splendens",
     "name": "House Crow",
     "assameseName": "পাতি কাউৰী",
     "iucnStatus": "LC",
@@ -3589,6 +3865,7 @@
   },
   {
     "id": "house-sparrow",
+    "scientificName": "Passer domesticus",
     "name": "House Sparrow",
     "assameseName": "ঘৰচিৰিকা / ঘনচিৰিকা",
     "iucnStatus": "LC",
@@ -3602,6 +3879,7 @@
   },
   {
     "id": "hume-s-lark",
+    "scientificName": "Calandrella acutirostris",
     "name": "Hume's Lark",
     "assameseName": "হিউমৰ ভৰত পক্ষী",
     "iucnStatus": "LC",
@@ -3615,6 +3893,7 @@
   },
   {
     "id": "hume-s-warbler",
+    "scientificName": "Phylloscopus humei",
     "name": "Hume's Warbler",
     "assameseName": "হিউমৰ টিপচী",
     "iucnStatus": "LC",
@@ -3628,6 +3907,7 @@
   },
   {
     "id": "ibisbill",
+    "scientificName": "Ibidorhyncha struthersii",
     "name": "Ibisbill",
     "assameseName": "সৰু আকুহী",
     "iucnStatus": "LC",
@@ -3641,6 +3921,7 @@
   },
   {
     "id": "imperial-eagle",
+    "scientificName": "Aquila heliaca",
     "name": "Imperial Eagle",
     "assameseName": "বৰ কুৰুৱা",
     "iucnStatus": "VU",
@@ -3654,6 +3935,7 @@
   },
   {
     "id": "indian-cormorant",
+    "scientificName": "Phalacrocorax fuscicollis",
     "name": "Indian Cormorant",
     "assameseName": "কৈলাঙী / ৰামকলা",
     "iucnStatus": "LC",
@@ -3667,6 +3949,7 @@
   },
   {
     "id": "indian-cuckoo",
+    "scientificName": "Cuculus micropterus",
     "name": "Indian Cuckoo",
     "assameseName": "কেতেকী",
     "iucnStatus": "LC",
@@ -3680,6 +3963,7 @@
   },
   {
     "id": "indian-grassbird",
+    "scientificName": "Graminicola bengalensis",
     "name": "Indian Grassbird",
     "assameseName": "চেকচেকী টিপচী",
     "iucnStatus": "NT",
@@ -3693,6 +3977,7 @@
   },
   {
     "id": "indian-peafowl",
+    "scientificName": "Pavo cristatus",
     "name": "Indian Peafowl",
     "assameseName": "ম'ৰা চৰাই / ময়ুৰ",
     "iucnStatus": "LC",
@@ -3706,6 +3991,7 @@
   },
   {
     "id": "indian-pied-starling",
+    "scientificName": "Gracupica contra",
     "name": "Indian Pied Starling",
     "assameseName": "কাণ-কুৰিকা",
     "iucnStatus": "LC",
@@ -3719,6 +4005,7 @@
   },
   {
     "id": "indian-pond-heron",
+    "scientificName": "Ardeola grayii",
     "name": "Indian Pond Heron",
     "assameseName": "কণামুচৰি",
     "iucnStatus": "LC",
@@ -3732,6 +4019,7 @@
   },
   {
     "id": "indian-spot-billed-duck",
+    "scientificName": "Anas poecilorhyncha",
     "name": "Indian Spot-billed Duck",
     "assameseName": "ফুটুকী হাঁহ",
     "iucnStatus": "LC",
@@ -3745,6 +4033,7 @@
   },
   {
     "id": "indian-thick-knee",
+    "scientificName": "Burhinus indicus",
     "name": "Indian Thick-knee",
     "assameseName": "বন-খোচৰা",
     "iucnStatus": "LC",
@@ -3758,6 +4047,7 @@
   },
   {
     "id": "indian-vulture",
+    "scientificName": "Gyps indicus",
     "name": "Indian Vulture",
     "assameseName": "ভাৰতীয় শগুন",
     "iucnStatus": "CR",
@@ -3771,6 +4061,7 @@
   },
   {
     "id": "indian-white-eye",
+    "scientificName": "Zosterops palpebrosus",
     "name": "Indian White-eye",
     "assameseName": "বগা চকুৱা টিপচী / পাতমুগী",
     "iucnStatus": "LC",
@@ -3784,6 +4075,7 @@
   },
   {
     "id": "indochinese-roller",
+    "scientificName": "Coracias affinis",
     "name": "Indochinese Roller",
     "assameseName": "নীলকণ্ঠী / কাও চৰাই / কাও-চা",
     "iucnStatus": "LC",
@@ -3797,6 +4089,7 @@
   },
   {
     "id": "intermediate-egret",
+    "scientificName": "Ardea intermedia",
     "name": "Intermediate Egret (Medium Egret)",
     "assameseName": "মাজু বগ / পেটীয়া বগ",
     "iucnStatus": "LC",
@@ -3810,6 +4103,7 @@
   },
   {
     "id": "jack-snipe",
+    "scientificName": "Lymnocryptes minimus",
     "name": "Jack Snipe",
     "assameseName": "ভুৰুং চৰাই",
     "iucnStatus": "LC",
@@ -3823,6 +4117,7 @@
   },
   {
     "id": "jerdon-s-babbler",
+    "scientificName": "Chrysomma altirostre",
     "name": "Jerdon's Babbler",
     "assameseName": "মুগী কাহুক",
     "iucnStatus": "VU",
@@ -3836,6 +4131,7 @@
   },
   {
     "id": "jerdon-s-baza",
+    "scientificName": "Aviceda jerdoni",
     "name": "Jerdon's Baza",
     "assameseName": "বামুন বাজ",
     "iucnStatus": "LC",
@@ -3849,6 +4145,7 @@
   },
   {
     "id": "jerdon-s-bushchat",
+    "scientificName": "Saxicola jerdoni",
     "name": "Jerdon's Bushchat",
     "assameseName": "ৰূপহী চমকা চৰাই",
     "iucnStatus": "LC",
@@ -3862,6 +4159,7 @@
   },
   {
     "id": "jungle-babbler",
+    "scientificName": "Argya striata",
     "name": "Jungle Babbler",
     "assameseName": "সাতভনী / জাকৰুৱা চৰাই",
     "iucnStatus": "LC",
@@ -3875,6 +4173,7 @@
   },
   {
     "id": "jungle-myna",
+    "scientificName": "Acridotheres fuscus",
     "name": "Jungle Myna",
     "assameseName": "চুতীয়া শালিকা",
     "iucnStatus": "LC",
@@ -3888,6 +4187,7 @@
   },
   {
     "id": "kalij-pheasant",
+    "scientificName": "Lophura leucomelanos",
     "name": "Kalij Pheasant",
     "assameseName": "দৰিক চৰাই",
     "iucnStatus": "LC",
@@ -3901,6 +4201,7 @@
   },
   {
     "id": "kentish-plover",
+    "scientificName": "Anarhynchus alexandrinus",
     "name": "kentish Plover",
     "assameseName": "লৰিয়লী",
     "iucnStatus": "LC",
@@ -3914,6 +4215,7 @@
   },
   {
     "id": "knob-billed-duck",
+    "scientificName": "Sarkidiornis melanotos",
     "name": "Knob-billed Duck",
     "assameseName": "নাক-খেৰী",
     "iucnStatus": "LC",
@@ -3927,6 +4229,7 @@
   },
   {
     "id": "lanceolated-warbler",
+    "scientificName": "Locustella lanceolata",
     "name": "Lanceolated Warbler",
     "assameseName": "পখৰা টিপচী",
     "iucnStatus": "LC",
@@ -3940,6 +4243,7 @@
   },
   {
     "id": "large-hawk-cuckoo",
+    "scientificName": "Hierococcyx sparverioides",
     "name": "Large Hawk-Cuckoo",
     "assameseName": "বৰ শেন-সজীয়া কেতেকী",
     "iucnStatus": "LC",
@@ -3953,6 +4257,7 @@
   },
   {
     "id": "large-niltava",
+    "scientificName": "Niltava grandis",
     "name": "Large Niltava",
     "assameseName": "নীলমণি",
     "iucnStatus": "LC",
@@ -3966,6 +4271,7 @@
   },
   {
     "id": "large-scimiter-babbler",
+    "scientificName": "Erythrogenys hypoleucos",
     "name": "Large Scimiter Babbler",
     "assameseName": "বৰ আকুহী ঢাপলিকা",
     "iucnStatus": "LC",
@@ -3979,6 +4285,7 @@
   },
   {
     "id": "large-woodshrike",
+    "scientificName": "Tephrodornis virgatus",
     "name": "Large Woodshrike",
     "assameseName": "বাগদৈয়া / বৰ কাঠঅৰিয়া",
     "iucnStatus": "LC",
@@ -3992,6 +4299,7 @@
   },
   {
     "id": "large-billed-crow",
+    "scientificName": "Corvus macrorhynchos",
     "name": "Large-billed Crow",
     "assameseName": "ঢোৰা কাউৰী",
     "iucnStatus": "LC",
@@ -4005,6 +4313,7 @@
   },
   {
     "id": "large-tailed-nightjar",
+    "scientificName": "Caprimulgus macrurus",
     "name": "Large-tailed Nightjar",
     "assameseName": "বৰ দিনকণা",
     "iucnStatus": "LC",
@@ -4018,6 +4327,7 @@
   },
   {
     "id": "lemon-rumped-warbler",
+    "scientificName": "Phylloscopus chloronotus",
     "name": "Lemon-rumped Warbler",
     "assameseName": "সেউজী-পিঠিয়া টিপচী",
     "iucnStatus": "LC",
@@ -4031,6 +4341,7 @@
   },
   {
     "id": "lesser-adjutant-stork",
+    "scientificName": "Leptoptilos javanicus",
     "name": "Lesser Adjutant Stork",
     "assameseName": "বৰটোকোলা / হদং",
     "iucnStatus": "NT",
@@ -4044,6 +4355,7 @@
   },
   {
     "id": "lesser-black-backed-gull",
+    "scientificName": "Larus fuscus",
     "name": "Lesser Black-backed Gull",
     "assameseName": "সৰু ক'লাপিঠীয়া ৰামপাৰ",
     "iucnStatus": "LC",
@@ -4057,6 +4369,7 @@
   },
   {
     "id": "lesser-coucal",
+    "scientificName": "Centropus bengalensis",
     "name": "Lesser Coucal",
     "assameseName": "উলূ কুকুহা / পাতি কুকুহা",
     "iucnStatus": "LC",
@@ -4070,6 +4383,7 @@
   },
   {
     "id": "lesser-fish-eagle",
+    "scientificName": "Icthyophaga humilis",
     "name": "Lesser Fish Eagle",
     "assameseName": "বৰ চৰাই",
     "iucnStatus": "NT",
@@ -4083,6 +4397,7 @@
   },
   {
     "id": "lesser-racket-tailed-drongo",
+    "scientificName": "Dicrurus remifer",
     "name": "Lesser Racket-tailed Drongo",
     "assameseName": "ভীমৰাজ",
     "iucnStatus": "LC",
@@ -4096,6 +4411,7 @@
   },
   {
     "id": "lesser-shortwing",
+    "scientificName": "Brachypteryx leucophris",
     "name": "Lesser Shortwing",
     "assameseName": "সৰু মুকুতা",
     "iucnStatus": "LC",
@@ -4109,6 +4425,7 @@
   },
   {
     "id": "lesser-whistling-duck",
+    "scientificName": "Dendrocygna javanica",
     "name": "Lesser Whistling-Duck",
     "assameseName": "শৰালি হাঁহ",
     "iucnStatus": "LC",
@@ -4122,6 +4439,7 @@
   },
   {
     "id": "lesser-white-fronted-goose",
+    "scientificName": "Anser erythropus",
     "name": "Lesser White-fronted Goose",
     "assameseName": "বগামুখীয়া সৰু দেও ৰাজহাঁহ",
     "iucnStatus": "VU",
@@ -4135,6 +4453,7 @@
   },
   {
     "id": "lesser-white-throat",
+    "scientificName": "Curruca curruca",
     "name": "Lesser Whitethroat",
     "assameseName": "সৰু গলমণিকা",
     "iucnStatus": "LC",
@@ -4148,6 +4467,7 @@
   },
   {
     "id": "lesser-yellownape",
+    "scientificName": "Picus chlorolophus",
     "name": "Lesser Yellownape",
     "assameseName": "হালধীয়াবাউসীয়া বৰ বাঢ়ৈটোকা",
     "iucnStatus": "LC",
@@ -4161,6 +4481,7 @@
   },
   {
     "id": "lesser-necklaced-laughingthrush",
+    "scientificName": "Garrulax monileger",
     "name": "Lesser-necklaced Laughingthrush",
     "assameseName": "সাতসৰীয়া ঢাপলিকা / হাঁহিয়তী",
     "iucnStatus": "LC",
@@ -4174,6 +4495,7 @@
   },
   {
     "id": "lineated-barbet",
+    "scientificName": "Psilopogon lineatus",
     "name": "Lineated Barbet",
     "assameseName": "ঘুং-কুলুং",
     "iucnStatus": "LC",
@@ -4187,6 +4509,7 @@
   },
   {
     "id": "little-bunting",
+    "scientificName": "Schoeniclus pusillus",
     "name": "Little Bunting",
     "assameseName": "সৰু টুনি-টোকোৰা",
     "iucnStatus": "LC",
@@ -4200,6 +4523,7 @@
   },
   {
     "id": "little-cormorant",
+    "scientificName": "Microcarbo niger",
     "name": "Little Cormorant",
     "assameseName": "পানী কাউৰী",
     "iucnStatus": "LC",
@@ -4213,6 +4537,7 @@
   },
   {
     "id": "little-egret",
+    "scientificName": "Egretta garzetta",
     "name": "Little Egret",
     "assameseName": "পানী বগলী / বামুণ বগলী / টেটেৰী বগ/বগলী",
     "iucnStatus": "LC",
@@ -4226,6 +4551,7 @@
   },
   {
     "id": "little-forktail",
+    "scientificName": "Enicurus scouleri",
     "name": "Little Forktail",
     "assameseName": "সৰু চেপেনানেজী",
     "iucnStatus": "LC",
@@ -4239,6 +4565,7 @@
   },
   {
     "id": "little-grebe",
+    "scientificName": "Tachybaptus ruficollis",
     "name": "Little Grebe",
     "assameseName": "পানীডুবি",
     "iucnStatus": "LC",
@@ -4252,6 +4579,7 @@
   },
   {
     "id": "little-heron",
+    "scientificName": "Butorides atricapilla",
     "name": "Little Heron (Striated Heron)",
     "assameseName": "গুটি মুচৰি / সৰু মুচৰি",
     "iucnStatus": "LC",
@@ -4265,6 +4593,7 @@
   },
   {
     "id": "little-pied-flycatcher",
+    "scientificName": "Ficedula westermanni",
     "name": "Little Pied Flycatcher",
     "assameseName": "পখৰা নাচনী / এধানি নাচনী",
     "iucnStatus": "LC",
@@ -4278,6 +4607,7 @@
   },
   {
     "id": "little-ringed-plover",
+    "scientificName": "Thinornis dubius",
     "name": "Little Ringed Plover",
     "assameseName": "লৰিয়লি",
     "iucnStatus": "LC",
@@ -4291,6 +4621,7 @@
   },
   {
     "id": "little-spiderhunter",
+    "scientificName": "Arachnothera longirostra",
     "name": "Little Spiderhunter",
     "assameseName": "সৰু মকৰা খোৱা/ মকৰা খাঁতী",
     "iucnStatus": "LC",
@@ -4304,6 +4635,7 @@
   },
   {
     "id": "little-stint",
+    "scientificName": "Calidris minuta",
     "name": "Little Stint",
     "assameseName": "সৰু বালিটোকা",
     "iucnStatus": "LC",
@@ -4317,6 +4649,7 @@
   },
   {
     "id": "little-swift",
+    "scientificName": "Apus affinis",
     "name": "Little Swift (House)",
     "assameseName": "ঘৰ বতাহী",
     "iucnStatus": "LC",
@@ -4330,6 +4663,7 @@
   },
   {
     "id": "long-billed-plover",
+    "scientificName": "Thinornis placidus",
     "name": "Long-billed Plover",
     "assameseName": "দীঘল-ঠুঁটীয়া লৰিয়লী",
     "iucnStatus": "LC",
@@ -4343,6 +4677,7 @@
   },
   {
     "id": "long-legged-buzzard",
+    "scientificName": "Buteo rufinus",
     "name": "Long-legged Buzzard",
     "assameseName": "দীঘলবেতী চিলনী",
     "iucnStatus": "LC",
@@ -4356,6 +4691,7 @@
   },
   {
     "id": "long-tailed-broadbill",
+    "scientificName": "Psarisomus dalhousiae",
     "name": "Long-tailed Broadbill",
     "assameseName": "বহলঠোঁটীয়া / দীঘল-নেজীয়া কুঠৰী",
     "iucnStatus": "LC",
@@ -4369,6 +4705,7 @@
   },
   {
     "id": "long-tailed-minivet",
+    "scientificName": "Pericrocotus ethologus",
     "name": "Long-tailed Minivet",
     "assameseName": "দীঘল-নেজী ৰূপহী",
     "iucnStatus": "LC",
@@ -4382,6 +4719,7 @@
   },
   {
     "id": "long-tailed-shrike",
+    "scientificName": "Lanius schach",
     "name": "Long-tailed Shrike",
     "assameseName": "দীঘলনেজী এৰাখাতী",
     "iucnStatus": "LC",
@@ -4395,6 +4733,7 @@
   },
   {
     "id": "malayan-night-heron",
+    "scientificName": "Gorsachius melanolophus",
     "name": "Malayan Night-heron",
     "assameseName": "ৰাজ বগ / পাটিয়ৰি",
     "iucnStatus": "LC",
@@ -4408,6 +4747,7 @@
   },
   {
     "id": "mallard",
+    "scientificName": "Anas platyrhynchos",
     "name": "Mallard",
     "assameseName": "আমৰলীয়া / বনৰীয়া পাতি হাঁহ / তেলগাজ",
     "iucnStatus": "LC",
@@ -4421,6 +4761,7 @@
   },
   {
     "id": "mandarin-duck",
+    "scientificName": "Aix galericulata",
     "name": "Mandarin Duck",
     "assameseName": "বিলাতী ৰূপহী হাঁহ",
     "iucnStatus": "LC",
@@ -4434,6 +4775,7 @@
   },
   {
     "id": "maroon-oriole",
+    "scientificName": "Oriolus traillii",
     "name": "Maroon Oriole",
     "assameseName": "সেন্দুৰীয়া সখিয়তী / ৰঙচুৱা পাটমাদৈ",
     "iucnStatus": "LC",
@@ -4447,6 +4789,7 @@
   },
   {
     "id": "marsh-babbler",
+    "scientificName": "Pellorneum palustre",
     "name": "Marsh Babbler",
     "assameseName": "পানিটুকী চৰাই / লাজুকী ঢাপলিকা",
     "iucnStatus": "VU",
@@ -4460,6 +4803,7 @@
   },
   {
     "id": "marsh-sandpiper",
+    "scientificName": "Tringa stagnatilis",
     "name": "Marsh Sandpiper",
     "assameseName": "বোকাপানী খোঁচৰা / লৰীয়তী",
     "iucnStatus": "LC",
@@ -4473,6 +4817,7 @@
   },
   {
     "id": "masked-finfoot",
+    "scientificName": "Heliopais personatus",
     "name": "Masked Finfoot",
     "assameseName": "বন ঢেকৰ",
     "iucnStatus": "EN",
@@ -4486,6 +4831,7 @@
   },
   {
     "id": "mountain-bulbul",
+    "scientificName": "Ixos mcclellandii",
     "name": "Mountain Bulbul",
     "assameseName": "পাহাৰীয়া বুলবুলি",
     "iucnStatus": "LC",
@@ -4499,6 +4845,7 @@
   },
   {
     "id": "mountain-hawk-eagle",
+    "scientificName": "Nisaetus nipalensis",
     "name": "Mountain Hawk Eagle",
     "assameseName": "টিকনি ঈগল",
     "iucnStatus": "LC",
@@ -4512,6 +4859,7 @@
   },
   {
     "id": "mountain-imperial-pigeon",
+    "scientificName": "Ducula badia",
     "name": "Mountain Imperial Pigeon",
     "assameseName": "পাহাৰী পৰঘুমা",
     "iucnStatus": "LC",
@@ -4525,6 +4873,7 @@
   },
   {
     "id": "mountain-scops-owl",
+    "scientificName": "Otus spilocephalus",
     "name": "Mountain Scops Owl",
     "assameseName": "পাহাৰী নিউ ফেঁচা",
     "iucnStatus": "LC",
@@ -4538,6 +4887,7 @@
   },
   {
     "id": "mountain-tailorbird",
+    "scientificName": "Phyllergates cucullatus",
     "name": "Mountain Tailorbird",
     "assameseName": "পৰ্বতীয় পাতসীয়া",
     "iucnStatus": "LC",
@@ -4551,6 +4901,7 @@
   },
   {
     "id": "nepal-fulvetta",
+    "scientificName": "Alcippe nipalensis",
     "name": "Nepal Fulvetta",
     "assameseName": "নেপালি ফালভেটা চৰাই",
     "iucnStatus": "LC",
@@ -4564,6 +4915,7 @@
   },
   {
     "id": "nepal-house-martin",
+    "scientificName": "Delichon nipalense",
     "name": "Nepal House Martin",
     "assameseName": "নেপালী ঘৰ-তেলটুপী",
     "iucnStatus": "LC",
@@ -4577,6 +4929,7 @@
   },
   {
     "id": "northern-lapwing",
+    "scientificName": "Vanellus vanellus",
     "name": "Northern Lapwing",
     "assameseName": "টেটাটুৱা / টিকনী বালিঘোঁৰা",
     "iucnStatus": "NT",
@@ -4590,6 +4943,7 @@
   },
   {
     "id": "northern-pintail",
+    "scientificName": "Anas acuta",
     "name": "Northern Pintail",
     "assameseName": "জোঙা-নেজী হাঁহ / কাঁড়নেজী হাঁহ",
     "iucnStatus": "LC",
@@ -4603,6 +4957,7 @@
   },
   {
     "id": "northern-shoveler",
+    "scientificName": "Spatula clypeata",
     "name": "Northern Shoveler",
     "assameseName": "খন্তীয়া হাঁহ / মহডলা",
     "iucnStatus": "LC",
@@ -4616,6 +4971,7 @@
   },
   {
     "id": "olive-backed-pipit",
+    "scientificName": "Anthus hodgsoni",
     "name": "Olive-backed Pipit",
     "assameseName": "পাত মাটিমাহী / কেঁচুখাটী",
     "iucnStatus": "LC",
@@ -4629,6 +4985,7 @@
   },
   {
     "id": "orange-bellied-leafbird",
+    "scientificName": "Chloropsis hardwickii",
     "name": "Orange-bellied Leafbird",
     "assameseName": "কমলা-পেট চৰাই",
     "iucnStatus": "LC",
@@ -4642,6 +4999,7 @@
   },
   {
     "id": "orange-breasted-green-pigeon",
+    "scientificName": "Treron bicinctus",
     "name": "Orange-breasted Green Pigeon",
     "assameseName": "কমলা-বুকু হাইঠা",
     "iucnStatus": "LC",
@@ -4655,6 +5013,7 @@
   },
   {
     "id": "orange-headed-thrush",
+    "scientificName": "Geokichla citrina",
     "name": "Orange-headed Thrush",
     "assameseName": "কমলামূৰীয়া মাটিকতৰা",
     "iucnStatus": "LC",
@@ -4668,6 +5027,7 @@
   },
   {
     "id": "oriental-bay-owl",
+    "scientificName": "Phodilus badius",
     "name": "Oriental Bay Owl",
     "assameseName": "মূগা ফেঁচা",
     "iucnStatus": "LC",
@@ -4681,6 +5041,7 @@
   },
   {
     "id": "oriental-cuckooshrike",
+    "scientificName": "Coracina javensis",
     "name": "Oriental Cuckooshrike",
     "assameseName": "ধোঁৱাবৰণীয়া চৰাই",
     "iucnStatus": "LC",
@@ -4694,6 +5055,7 @@
   },
   {
     "id": "oriental-darter",
+    "scientificName": "Anhinga melanogaster",
     "name": "Oriental Darter",
     "assameseName": "মণিয়ৰী",
     "iucnStatus": "NT",
@@ -4707,6 +5069,7 @@
   },
   {
     "id": "oriental-dollarbird",
+    "scientificName": "Eurystomus orientalis",
     "name": "Oriental Dollarbird",
     "assameseName": "নীলা কাও চৰাই",
     "iucnStatus": "LC",
@@ -4720,6 +5083,7 @@
   },
   {
     "id": "oriental-hobby",
+    "scientificName": "Falco severus",
     "name": "Oriental Hobby",
     "assameseName": "দেশী বাজ",
     "iucnStatus": "LC",
@@ -4733,6 +5097,7 @@
   },
   {
     "id": "oriental-honey-buzzard",
+    "scientificName": "Pernis ptilorhynchus",
     "name": "Oriental Honey Buzzard",
     "assameseName": "মৌ-খাপ",
     "iucnStatus": "LC",
@@ -4746,6 +5111,7 @@
   },
   {
     "id": "oriental-magpie-robin",
+    "scientificName": "Copsychus saularis",
     "name": "Oriental Magpie Robin",
     "assameseName": "দহিকতৰা",
     "iucnStatus": "LC",
@@ -4759,6 +5125,7 @@
   },
   {
     "id": "oriental-pied-hornbill",
+    "scientificName": "Anthracoceros albirostris",
     "name": "Oriental Pied Hornbill",
     "assameseName": "পাকৈঢোঁৰা",
     "iucnStatus": "LC",
@@ -4772,6 +5139,7 @@
   },
   {
     "id": "oriental-scops-owl",
+    "scientificName": "Otus sunia",
     "name": "Oriental Scops Owl",
     "assameseName": "বহুৰূপী ফেঁচা",
     "iucnStatus": "LC",
@@ -4785,6 +5153,7 @@
   },
   {
     "id": "oriental-skylark",
+    "scientificName": "Alauda gulgula",
     "name": "Oriental Skylark",
     "assameseName": "ভৰত পক্ষী / পিয়ঁতী চৰাই",
     "iucnStatus": "LC",
@@ -4798,6 +5167,7 @@
   },
   {
     "id": "oriental-turtle-dove",
+    "scientificName": "Streptopelia orientalis",
     "name": "Oriental Turtle Dove",
     "assameseName": "শন কপৌ",
     "iucnStatus": "LC",
@@ -4811,6 +5181,7 @@
   },
   {
     "id": "osprey",
+    "scientificName": "Pandion haliaetus",
     "name": "Osprey",
     "assameseName": "চিল কুৰুৱা / পানী কুৰুৱা",
     "iucnStatus": "LC",
@@ -4824,6 +5195,7 @@
   },
   {
     "id": "pacific-golden-plover",
+    "scientificName": "Pluvialis fulva",
     "name": "Pacific Golden Plover",
     "assameseName": "সোণালী লৰিয়লী",
     "iucnStatus": "LC",
@@ -4837,6 +5209,7 @@
   },
   {
     "id": "paddyfield-pipit",
+    "scientificName": "Anthus rufulus",
     "name": "Paddyfield Pipit",
     "assameseName": "মাটিমাহী",
     "iucnStatus": "LC",
@@ -4850,6 +5223,7 @@
   },
   {
     "id": "paddyfield-warbler",
+    "scientificName": "Acrocephalus agricola",
     "name": "Paddyfield Warbler",
     "assameseName": "চট্‌চটী",
     "iucnStatus": "LC",
@@ -4863,6 +5237,7 @@
   },
   {
     "id": "painted-stork",
+    "scientificName": "Mycteria leucocephala",
     "name": "Painted Stork",
     "assameseName": "ৰূপহী সাৰেং / কাকৈচেৰা",
     "iucnStatus": "NT",
@@ -4876,6 +5251,7 @@
   },
   {
     "id": "pale-blue-flycatcher",
+    "scientificName": "Cyornis unicolor",
     "name": "Pale-blue Flycatcher",
     "assameseName": "পাতল-নীলা নাচনী",
     "iucnStatus": "LC",
@@ -4889,6 +5265,7 @@
   },
   {
     "id": "pale-capped-pigeon",
+    "scientificName": "Columba punicea",
     "name": "Pale-Capped Pigeon",
     "assameseName": "বনৰীয়া পাৰ/  লালী পৰঘূমা",
     "iucnStatus": "VU",
@@ -4902,6 +5279,7 @@
   },
   {
     "id": "pale-headed-woodpecker",
+    "scientificName": "Gecinulus grantia",
     "name": "Pale-headed Woodpecker",
     "assameseName": "ছাইমূৰী বঢ়ৈটোকা",
     "iucnStatus": "LC",
@@ -4915,6 +5293,7 @@
   },
   {
     "id": "pallas-s-fish-eagle",
+    "scientificName": "Haliaeetus leucoryphus",
     "name": "Pallas's Fish -Eagle",
     "assameseName": "বৰ উকহ",
     "iucnStatus": "EN",
@@ -4928,6 +5307,7 @@
   },
   {
     "id": "pallas-s-grasshopper-warbler",
+    "scientificName": "Helopsaltes certhiola",
     "name": "Pallas's Grasshopper Warbler",
     "assameseName": "নলবাগৰা টিপচী",
     "iucnStatus": "LC",
@@ -4941,6 +5321,7 @@
   },
   {
     "id": "pallas-s-gull",
+    "scientificName": "Ichthyaetus ichthyaetus",
     "name": "Pallas's Gull",
     "assameseName": "সাগৰ চিলনী",
     "iucnStatus": "LC",
@@ -4954,6 +5335,7 @@
   },
   {
     "id": "peregrine-falcon",
+    "scientificName": "Falco peregrinus",
     "name": "Peregrine falcon",
     "assameseName": "শেন / পাহাৰী শেন",
     "iucnStatus": "LC",
@@ -4967,6 +5349,7 @@
   },
   {
     "id": "pheasant-tailed-jacana",
+    "scientificName": "Hydrophasianus chirurgus",
     "name": "Pheasant-tailed Jacana",
     "assameseName": "দলম'ৰা / জলময়ূৰ",
     "iucnStatus": "LC",
@@ -4980,6 +5363,7 @@
   },
   {
     "id": "pied-avocet",
+    "scientificName": "Recurvirostra avosetta",
     "name": "Pied Avocet",
     "assameseName": "ওপৰঠুটিয়া বগ",
     "iucnStatus": "LC",
@@ -4993,6 +5377,7 @@
   },
   {
     "id": "pied-bushchat",
+    "scientificName": "Saxicola caprata",
     "name": "Pied Bushchat",
     "assameseName": "পখৰা বনকথকি",
     "iucnStatus": "LC",
@@ -5006,6 +5391,7 @@
   },
   {
     "id": "pied-cuckoo",
+    "scientificName": "Clamator jacobinus",
     "name": "Pied Cuckoo",
     "assameseName": "পাপিহা / পানীপিয়া",
     "iucnStatus": "LC",
@@ -5019,6 +5405,7 @@
   },
   {
     "id": "pied-falconet",
+    "scientificName": "Microhierax melanoleucos",
     "name": "Pied Falconet",
     "assameseName": "পখৰা শেন",
     "iucnStatus": "LC",
@@ -5032,6 +5419,7 @@
   },
   {
     "id": "pied-harrier",
+    "scientificName": "Circus melanoleucos",
     "name": "Pied Harrier",
     "assameseName": "পখৰা মছুৱা শেন / সাপ কাউৰী",
     "iucnStatus": "LC",
@@ -5045,6 +5433,7 @@
   },
   {
     "id": "pied-kingfisher",
+    "scientificName": "Ceryle rudis",
     "name": "Pied Kingfisher",
     "assameseName": "পখৰা মাছৰোকা",
     "iucnStatus": "LC",
@@ -5058,6 +5447,7 @@
   },
   {
     "id": "pin-striped-tit-babbler",
+    "scientificName": "Mixornis gularis",
     "name": "Pin-striped Tit Babbler",
     "assameseName": "হালধি বুকুৱা ঢাপলিকা",
     "iucnStatus": "LC",
@@ -5071,6 +5461,7 @@
   },
   {
     "id": "pin-tailed-green-pigeon",
+    "scientificName": "Treron apicauda",
     "name": "Pin-tailed Green Pigeon",
     "assameseName": "দীঘল নেজী হাইঠা / নেজাল হাইঠা",
     "iucnStatus": "LC",
@@ -5084,6 +5475,7 @@
   },
   {
     "id": "pin-tailed-snipe",
+    "scientificName": "Gallinago stenura",
     "name": "Pin-tailed Snipe",
     "assameseName": "চোহা চৰাই",
     "iucnStatus": "LC",
@@ -5097,6 +5489,7 @@
   },
   {
     "id": "plain-flowerpecker",
+    "scientificName": "Dicaeum minullum",
     "name": "Plain Flowerpecker",
     "assameseName": "ফুলঠোকৰা",
     "iucnStatus": "LC",
@@ -5110,6 +5503,7 @@
   },
   {
     "id": "plain-prinia",
+    "scientificName": "Prinia inornata",
     "name": "Plain Prinia",
     "assameseName": "নলচুপি",
     "iucnStatus": "LC",
@@ -5123,6 +5517,7 @@
   },
   {
     "id": "plaintive-cuckoo",
+    "scientificName": "Cacomantis merulinus",
     "name": "Plaintive Cuckoo",
     "assameseName": "বিনোৱা কেতেকী",
     "iucnStatus": "LC",
@@ -5136,6 +5531,7 @@
   },
   {
     "id": "plumbeous-redstart",
+    "scientificName": "Phoenicurus fuliginosus",
     "name": "Plumbeous Redstart",
     "assameseName": "নেজ নাচনী / পানী চমকা",
     "iucnStatus": "LC",
@@ -5149,6 +5545,7 @@
   },
   {
     "id": "puff-throated-babbler",
+    "scientificName": "Pellorneum ruficeps",
     "name": "Puff-throated Babbler",
     "assameseName": "খুপটী",
     "iucnStatus": "LC",
@@ -5162,6 +5559,7 @@
   },
   {
     "id": "purple-heron",
+    "scientificName": "Ardea purpurea",
     "name": "Purple Heron",
     "assameseName": "আজান চৰাই / কোল চৰাই",
     "iucnStatus": "LC",
@@ -5175,6 +5573,7 @@
   },
   {
     "id": "purple-sunbird",
+    "scientificName": "Cinnyris asiaticus",
     "name": "Purple Sunbird",
     "assameseName": "মৌপিয়া",
     "iucnStatus": "LC",
@@ -5188,6 +5587,7 @@
   },
   {
     "id": "purple-rumped-sunbird",
+    "scientificName": "Leptocoma zeylonica",
     "name": "Purple-rumped Sunbird",
     "assameseName": "সেন্দুৰীপিঠীয়া মৌপিয়া",
     "iucnStatus": "LC",
@@ -5201,6 +5601,7 @@
   },
   {
     "id": "red-avadavat",
+    "scientificName": "Amandava amandava",
     "name": "Red Avadavat",
     "assameseName": "ৰঙা টুনি",
     "iucnStatus": "LC",
@@ -5214,6 +5615,7 @@
   },
   {
     "id": "red-collared-dove",
+    "scientificName": "Streptopelia tranquebarica",
     "name": "Red Collared Dove",
     "assameseName": "হাৰুৱা কপৌ /  মাটি কপৌ",
     "iucnStatus": "LC",
@@ -5227,6 +5629,7 @@
   },
   {
     "id": "red-junglefowl",
+    "scientificName": "Gallus gallus",
     "name": "Red Junglefowl",
     "assameseName": "বন কুকুৰা",
     "iucnStatus": "LC",
@@ -5240,6 +5643,7 @@
   },
   {
     "id": "red-vented-bulbul",
+    "scientificName": "Pycnonotus cafer",
     "name": "Red vented Bulbul",
     "assameseName": "ফেচুলুকা / বুলবুলি / পেটুলুকা",
     "iucnStatus": "LC",
@@ -5253,6 +5657,7 @@
   },
   {
     "id": "red-whiskered-bulbul",
+    "scientificName": "Pycnonotus jocosus",
     "name": "Red whiskered Bulbul",
     "assameseName": "বুলবুলি / টিকনি বুলবুলি / নগা পেটুলুকা",
     "iucnStatus": "LC",
@@ -5266,6 +5671,7 @@
   },
   {
     "id": "red-billed-leiothrix",
+    "scientificName": "Leiothrix lutea",
     "name": "Red-billed Leiothrix",
     "assameseName": "ৰঙাঠুঁটী সুন্দৰী",
     "iucnStatus": "LC",
@@ -5279,6 +5685,7 @@
   },
   {
     "id": "red-billed-scimiter-babbler",
+    "scientificName": "Pomatorhinus ochraceiceps",
     "name": "Red-billed Scimiter Babbler",
     "assameseName": "ৰঙাঠুটীয়া আকুহী ঢাপলিকা",
     "iucnStatus": "LC",
@@ -5292,6 +5699,7 @@
   },
   {
     "id": "red-breasted-flycatcher",
+    "scientificName": "Ficedula parva",
     "name": "Red-breasted Flycatcher",
     "assameseName": "গলমণিকা নাচনী",
     "iucnStatus": "LC",
@@ -5305,6 +5713,7 @@
   },
   {
     "id": "red-breasted-parakeet",
+    "scientificName": "Psittacula alexandri",
     "name": "Red-breasted Parakeet",
     "assameseName": "গলপোৰা ভাটৌ",
     "iucnStatus": "NT",
@@ -5318,6 +5727,7 @@
   },
   {
     "id": "red-crested-pochard",
+    "scientificName": "Netta rufina",
     "name": "Red-Crested Pochard",
     "assameseName": "ৰঙামূৰী হাঁহ",
     "iucnStatus": "LC",
@@ -5331,6 +5741,7 @@
   },
   {
     "id": "red-headed-trogon",
+    "scientificName": "Harpactes erythrocephalus",
     "name": "Red-headed Trogon",
     "assameseName": "কাঠনি বোৱাৰী",
     "iucnStatus": "LC",
@@ -5344,6 +5755,7 @@
   },
   {
     "id": "red-headed-vulture",
+    "scientificName": "Sarcogyps calvus",
     "name": "Red-headed Vulture",
     "assameseName": "ৰজা শগুন",
     "iucnStatus": "CR",
@@ -5357,6 +5769,7 @@
   },
   {
     "id": "red-naped-ibis",
+    "scientificName": "Pseudibis papillosa",
     "name": "Red-naped Ibis (Indian Black Ibis)",
     "assameseName": "ৰঙামূৰীয়া আকুহী বগ",
     "iucnStatus": "LC",
@@ -5370,6 +5783,7 @@
   }, 
   {
     "id": "red-necked-falcon",
+    "scientificName": "Falco chicquera",
     "name": "Red-necked Falcon",
     "assameseName": "ৰঙামূৰীয়া শেন",
     "iucnStatus": "NT",
@@ -5383,6 +5797,7 @@
   },
   {
     "id": "red-tailed-minla",
+    "scientificName": "Minla ignotincta",
     "name": "Red-tailed Minla",
     "assameseName": "ৰঙানেজী মিন্‌লা",
     "iucnStatus": "LC",
@@ -5396,6 +5811,7 @@
   },
   {
     "id": "red-throated-pipit",
+    "scientificName": "Anthus cervinus",
     "name": "Red-throated Pipit",
     "assameseName": "মাটিমাহী / ৰঙচুৱা মাটিমাহী",
     "iucnStatus": "LC",
@@ -5409,6 +5825,7 @@
   },
   {
     "id": "red-throated-thrush",
+    "scientificName": "Turdus ruficollis",
     "name": "Red-throated Thrush",
     "assameseName": "ৰঙচুৱা বনজুৰি",
     "iucnStatus": "LC",
@@ -5422,6 +5839,7 @@
   },
   {
     "id": "red-wattled-lapwing",
+    "scientificName": "Vanellus indicus",
     "name": "Red-wattled Lapwing",
     "assameseName": "বালি-ঘোঁৰা / টিটি হুঁট",
     "iucnStatus": "LC",
@@ -5435,6 +5853,7 @@
   },
   {
     "id": "richard-s-pipit",
+    "scientificName": "Anthus richardi",
     "name": "Richard's Pipit",
     "assameseName": "মাটিমাহী / ৰিচাৰ্ডৰ মাটিমাহী",
     "iucnStatus": "LC",
@@ -5448,6 +5867,7 @@
   },
   {
     "id": "river-lapwing",
+    "scientificName": "Vanellus duvaucelii",
     "name": "River Lapwing",
     "assameseName": "শিল-ঘোঁৰা / কাঁচিয়লি",
     "iucnStatus": "NT",
@@ -5461,6 +5881,7 @@
   },
   {
     "id": "river-tern",
+    "scientificName": "Sterna aurantia",
     "name": "River Tern",
     "assameseName": "গঙা চিলনী",
     "iucnStatus": "VU",
@@ -5474,6 +5895,7 @@
   },
   {
     "id": "rock-pigeon",
+    "scientificName": "Columba livia",
     "name": "Rock Pigeon",
     "assameseName": "পাৰ চৰাই",
     "iucnStatus": "LC",
@@ -5487,6 +5909,7 @@
   },
   {
     "id": "rose-ringed-parakeet",
+    "scientificName": "Psittacula krameri",
     "name": "Rose ringed Parakeet",
     "assameseName": "গলমণিকা ভটৌ/ টিয়া",
     "iucnStatus": "LC",
@@ -5500,6 +5923,7 @@
   },
   {
     "id": "rosy-minivet",
+    "scientificName": "Pericrocotus roseus",
     "name": "Rosy Minivet",
     "assameseName": "গুলপীয়া ৰূপহী",
     "iucnStatus": "LC",
@@ -5513,6 +5937,7 @@
   },
   {
     "id": "rosy-pipit",
+    "scientificName": "Anthus roseatus",
     "name": "Rosy Pipit",
     "assameseName": "গুলপীয়া মাটিমাহী",
     "iucnStatus": "LC",
@@ -5526,6 +5951,7 @@
   },
   {
     "id": "rosy-starling",
+    "scientificName": "Pastor roseus",
     "name": "Rosy Starling",
     "assameseName": "গুলপীয়া মইনা",
     "iucnStatus": "LC",
@@ -5539,6 +5965,7 @@
   },
   {
     "id": "ruby-cheeked-sunbird",
+    "scientificName": "Chalcoparia singalensis",
     "name": "Ruby-cheeked Sunbird",
     "assameseName": "মৌপিয়া",
     "iucnStatus": "LC",
@@ -5552,6 +5979,7 @@
   },
   {
     "id": "ruddy-kingfisher",
+    "scientificName": "Halcyon coromanda",
     "name": "Ruddy Kingfisher",
     "assameseName": "ৰঙচুৱা মাছৰোকা",
     "iucnStatus": "LC",
@@ -5565,6 +5993,7 @@
   },
   {
     "id": "ruddy-shelduck",
+    "scientificName": "Tadorna ferruginea",
     "name": "Ruddy Shelduck",
     "assameseName": " চাকৈ-চকোৱা / ৰাম কং",
     "iucnStatus": "LC",
@@ -5578,6 +6007,7 @@
   },
   {
     "id": "ruddy-breasted-crake",
+    "scientificName": "Zapornia fusca",
     "name": "Ruddy-breasted Crake",
     "assameseName": "জিকৰ / ৰঙা জিকৰ",
     "iucnStatus": "LC",
@@ -5591,6 +6021,7 @@
   },
   {
     "id": "rufescent-prinia",
+    "scientificName": "Prinia rufescens",
     "name": "Rufescent Prinia",
     "assameseName": "সৰু নলচুপি",
     "iucnStatus": "LC",
@@ -5604,6 +6035,7 @@
   },
   {
     "id": "ruff",
+    "scientificName": "Calidris pugnax",
     "name": "Ruff",
     "assameseName": "ৰাফ্‌",
     "iucnStatus": "LC",
@@ -5617,6 +6049,7 @@
   },
   {
     "id": "rufous-treepie",
+    "scientificName": "Dendrocitta vagabunda",
     "name": "Rufous Treepie",
     "assameseName": "চেক-চেকী / কোকলোঙা / কলাখাতী",
     "iucnStatus": "LC",
@@ -5630,6 +6063,7 @@
   },
   {
     "id": "rufous-woodpecker",
+    "scientificName": "Micropternus brachyurus",
     "name": "Rufous Woodpecker",
     "assameseName": "মুগা কাঠৰোকা",
     "iucnStatus": "LC",
@@ -5643,6 +6077,7 @@
   },
   {
     "id": "rufous-necked-laughingthrush",
+    "scientificName": "Pterorhinus ruficollis",
     "name": "Rufous- Necked Laughingthrush",
     "assameseName": "গলমনিকা হাঁহিয়তী",
     "iucnStatus": "LC",
@@ -5656,6 +6091,7 @@
   },
   {
     "id": "rufous-bellied-eagle",
+    "scientificName": "Lophotriorchis kienerii",
     "name": "Rufous-bellied Eagle",
     "assameseName": "মামৰ পেটীয়া ঈগল",
     "iucnStatus": "LC",
@@ -5669,6 +6105,7 @@
   },
   {
     "id": "rufous-faced-warbler",
+    "scientificName": "Abroscopus albogularis",
     "name": "Rufous-faced Warbler",
     "assameseName": "মামৰ-মুখী টিপচী",
     "iucnStatus": "LC",
@@ -5682,6 +6119,7 @@
   },
   {
     "id": "rufous-gorgeted-flycatcher",
+    "scientificName": "Ficedula strophiata",
     "name": "Rufous-gorgeted Flycatcher",
     "assameseName": "ৰঙাডিঙীয়া মাখিয়তী / মামৰকন্ঠী নাচনী",
     "iucnStatus": "LC",
@@ -5695,6 +6133,7 @@
   },
   {
     "id": "rufous-throated-partridge",
+    "scientificName": "Arborophila rufogularis",
     "name": "Rufous-throated Partridge",
     "assameseName": "মামৰ-ডিঙিয়া হঁয়কলি",
     "iucnStatus": "LC",
@@ -5708,6 +6147,7 @@
   },
   {
     "id": "russet-bush-warbler",
+    "scientificName": "Locustella mandelli",
     "name": "Russet Bush Warbler",
     "assameseName": "মামৰ-পেটীয়া টিপচী",
     "iucnStatus": "LC",
@@ -5721,6 +6161,7 @@
   },
   {
     "id": "russet-sparrow",
+    "scientificName": "Passer cinnamomeus",
     "name": "Russet Sparrow",
     "assameseName": "পাহাৰী বনচিৰিকা",
     "iucnStatus": "LC",
@@ -5734,6 +6175,7 @@
   },
   {
     "id": "rusty-bellied-shortwing",
+    "scientificName": "Brachypteryx hyperythra",
     "name": "Rusty-bellied Shortwing",
     "assameseName": "মামৰ-পেটীয়া মুকুতা",
     "iucnStatus": "LC",
@@ -5747,6 +6189,7 @@
   },
   {
     "id": "sand-lark",
+    "scientificName": "Alaudala raytal",
     "name": "Sand lark",
     "assameseName": "বালিটোকা ভৰদ্বাজ",
     "iucnStatus": "LC",
@@ -5760,6 +6203,7 @@
   },
   {
     "id": "sapphire-flycatcher",
+    "scientificName": "Ficedula sapphira",
     "name": "Sapphire Flycatcher",
     "assameseName": "নীলমণি নাচনী",
     "iucnStatus": "LC",
@@ -5773,6 +6217,7 @@
   },
   {
     "id": "sarus-crane",
+    "scientificName": "Antigone antigone",
     "name": "Sarus Crane (Not found/Extinct from Assam)",
     "assameseName": "খোৰচেং",
     "iucnStatus": "VU",
@@ -5786,6 +6231,7 @@
   },
   {
     "id": "scaly-thrush",
+    "scientificName": "Zoothera dauma",
     "name": "Scaly Thrush",
     "assameseName": "বাকলিবুলীয়া বনজুৰি",
     "iucnStatus": "LC",
@@ -5799,6 +6245,7 @@
   },
   {
     "id": "scaly-breasted-munia",
+    "scientificName": "Lonchura punctulata",
     "name": "Scaly-breasted Munia",
     "assameseName": "ফুটুকী টুনি",
     "iucnStatus": "LC",
@@ -5812,6 +6259,7 @@
   },
   {
     "id": "scarlet-minivet",
+    "scientificName": "Pericrocotus flammeus",
     "name": "Scarlet Minivet",
     "assameseName": "ৰূপহী চৰাই",
     "iucnStatus": "LC",
@@ -5825,6 +6273,7 @@
   },
   {
     "id": "scarlet-backed-flowerpecker",
+    "scientificName": "Dicaeum cruentatum",
     "name": "Scarlet-backed Flowerpecker",
     "assameseName": "ফুলঠোকৰা/ ফুলকুঁৱৰী",
     "iucnStatus": "LC",
@@ -5838,6 +6287,7 @@
   },
   {
     "id": "shikra",
+    "scientificName": "Tachyspiza badia",
     "name": "Shikra",
     "assameseName": "বাৰী শেন / চিকৰা চৰাই",
     "iucnStatus": "LC",
@@ -5851,6 +6301,7 @@
   },
   {
     "id": "short-billed-minivet",
+    "scientificName": "Pericrocotus brevirostris",
     "name": "Short-billed Minivet",
     "assameseName": "ৰূপহী চৰাই",
     "iucnStatus": "LC",
@@ -5864,6 +6315,7 @@
   },
   {
     "id": "short-eared-owl",
+    "scientificName": "Asio flammeus",
     "name": "Short-eared Owl",
     "assameseName": "কাণচুটি ফেঁচা",
     "iucnStatus": "LC",
@@ -5877,6 +6329,7 @@
   },
   {
     "id": "short-toed-snake-eagle",
+    "scientificName": "Circaetus gallicus",
     "name": "Short-toed Snake Eagle",
     "assameseName": "সাপখোৱা ঈগল",
     "iucnStatus": "LC",
@@ -5890,6 +6343,7 @@
   },
   {
     "id": "siberian-rubythroat",
+    "scientificName": "Calliope calliope",
     "name": "Siberian Rubythroat",
     "assameseName": "তেজ টিপ্‌",
     "iucnStatus": "LC",
@@ -5903,6 +6357,7 @@
   },
   {
     "id": "siberian-stonechat",
+    "scientificName": "Saxicola maurus",
     "name": "Siberian Stonechat",
     "assameseName": "শিলকতৰা",
     "iucnStatus": "LC",
@@ -5916,6 +6371,7 @@
   },
   {
     "id": "silver-backed-needletail",
+    "scientificName": "Hirundapus cochinchinensis",
     "name": "Silver-backed Needletail",
     "assameseName": "ৰূপালী-পিঠিয়া বতাহী",
     "iucnStatus": "LC",
@@ -5929,6 +6385,7 @@
   },
   {
     "id": "silver-eared-mesia",
+    "scientificName": "Leiothrix argentauris",
     "name": "Silver-eared Mesia",
     "assameseName": "ৰূপালী মেচিয়া",
     "iucnStatus": "LC",
@@ -5942,6 +6399,7 @@
   },
   {
     "id": "slaty-bellied-tesia",
+    "scientificName": "Tesia olivea",
     "name": "Slaty-bellied Tesia",
     "assameseName": "মাটি চটচটী / মাটি ধেপেচি",
     "iucnStatus": "LC",
@@ -5955,6 +6413,7 @@
   },
   {
     "id": "slaty-blue-flycatcher",
+    "scientificName": "Ficedula tricolor",
     "name": "Slaty-blue Flycatcher",
     "assameseName": "নীলা নাচনী",
     "iucnStatus": "LC",
@@ -5968,6 +6427,7 @@
   },
   {
     "id": "slaty-breasted-rail",
+    "scientificName": "Lewinia striata",
     "name": "Slaty-breasted rail",
     "assameseName": "ধোঁৱাৰঙী জিকৰ",
     "iucnStatus": "LC",
@@ -5981,6 +6441,7 @@
   },
   {
     "id": "slaty-legged-crake",
+    "scientificName": "Rallina eurizonoides",
     "name": "Slaty-legged Crake",
     "assameseName": "পানী জিকৰ",
     "iucnStatus": "LC",
@@ -5994,6 +6455,7 @@
   },
   {
     "id": "slender-billed-babbler",
+    "scientificName": "Argya longirostris",
     "name": "Slender billed Babbler",
     "assameseName": "নল ঢাপলিকা",
     "iucnStatus": "VU",
@@ -6007,6 +6469,7 @@
   },
   {
     "id": "slender-billed-oriole",
+    "scientificName": "Oriolus tenuirostris",
     "name": "Slender-billed Oriole",
     "assameseName": "নল-ঠুঁটীয়া পাটমাদৈ",
     "iucnStatus": "LC",
@@ -6020,6 +6483,7 @@
   },
   {
     "id": "slender-billed-vulture",
+    "scientificName": "Gyps tenuirostris",
     "name": "Slender-billed Vulture",
     "assameseName": "তামুলীয়া শগুন / লাহী ঠোঁটিয়া শগুন",
     "iucnStatus": "CR",
@@ -6033,6 +6497,7 @@
   },
   {
     "id": "small-minivet",
+    "scientificName": "Pericrocotus cinnamomeus",
     "name": "Small Minivet",
     "assameseName": "ক'লামণি ৰূপহী",
     "iucnStatus": "LC",
@@ -6046,6 +6511,7 @@
   },
   {
     "id": "small-niltava",
+    "scientificName": "Niltava macgrigoriae",
     "name": "Small Niltava",
     "assameseName": "সৰু নীলমণি",
     "iucnStatus": "LC",
@@ -6059,6 +6525,7 @@
   },
   {
     "id": "small-pratincole",
+    "scientificName": "Glareola lactea",
     "name": "Small Pratincole",
     "assameseName": "টীটীয়লী / সৰু বলিশংখ",
     "iucnStatus": "LC",
@@ -6072,6 +6539,7 @@
   },
   {
     "id": "smew",
+    "scientificName": "Mergellus albellus",
     "name": "Smew",
     "assameseName": "খেদেলী হাঁহ / স্মিও",
     "iucnStatus": "LC",
@@ -6085,6 +6553,7 @@
   },
   {
     "id": "smoky-warbler",
+    "scientificName": "Phylloscopus fuligiventer",
     "name": "smoky Warbler",
     "assameseName": "ধোঁৱাবৰণীয়া টিপচী",
     "iucnStatus": "LC",
@@ -6098,6 +6567,7 @@
   },
   {
     "id": "snowy-browed-flycatcher",
+    "scientificName": "Ficedula hyperythra",
     "name": "Snowy-browed Flycatcher",
     "assameseName": "চেলাউৰি-বগা নাচনী / বগা-চেলাউৰি নাচনী",
     "iucnStatus": "LC",
@@ -6111,6 +6581,7 @@
   },
   {
     "id": "speckled-piculet",
+    "scientificName": "Picumnus innominatus",
     "name": "Speckled Piculet",
     "assameseName": "ঘিলা কাঠৰোকা",
     "iucnStatus": "LC",
@@ -6124,6 +6595,7 @@
   },
   {
     "id": "spoon-billed-sandpiper",
+    "scientificName": "Calidris pygmaea",
     "name": "Spoon-billed Sandpiper",
     "assameseName": "খন্তীয়া বালিটোকা",
     "iucnStatus": "CR",
@@ -6137,6 +6609,7 @@
   },
   {
     "id": "spot-bellied-eagle-owl",
+    "scientificName": "Ketupa nipalensis",
     "name": "Spot-bellied Eagle Owl",
     "assameseName": "দুধকুশী হুদু / যম ডাকিনী",
     "iucnStatus": "LC",
@@ -6150,6 +6623,7 @@
   },
   {
     "id": "spot-billed-pelican",
+    "scientificName": "Pelecanus philippensis",
     "name": "Spot-billed Pelican",
     "assameseName": "ঢেৰা / ভেলা",
     "iucnStatus": "NT",
@@ -6163,6 +6637,7 @@
   },
   {
     "id": "spot-winged-starling",
+    "scientificName": "Saroglossa spilopterus",
     "name": "Spot-winged Starling",
     "assameseName": "বৰুৱা শালিকা",
     "iucnStatus": "LC",
@@ -6176,6 +6651,7 @@
   },
   {
     "id": "spotted-dove",
+    "scientificName": "Spilopelia chinensis",
     "name": "Spotted Dove",
     "assameseName": "কপৌ / তিল কপৌ",
     "iucnStatus": "LC",
@@ -6189,6 +6665,7 @@
   },
   {
     "id": "spotted-forktail",
+    "scientificName": "Enicurus maculatus",
     "name": "Spotted Forktail",
     "assameseName": "ফুটুকী চেপেনানেজী",
     "iucnStatus": "LC",
@@ -6202,6 +6679,7 @@
   },
   {
     "id": "spotted-owlet",
+    "scientificName": "Athene brama",
     "name": "Spotted Owlet",
     "assameseName": "ফুটুকী ফেঁচা / পূবালী ফেঁচা",
     "iucnStatus": "LC",
@@ -6215,6 +6693,7 @@
   },
   {
     "id": "spotted-redshank",
+    "scientificName": "Tringa erythropus",
     "name": "Spotted Redshank",
     "assameseName": "ফুটুকী পানীখোঁচৰা",
     "iucnStatus": "LC",
@@ -6228,6 +6707,7 @@
   },
   {
     "id": "square-tailed-drongo-cuckoo",
+    "scientificName": "Surniculus lugubris",
     "name": "Square-tailed Drongo Cuckoo",
     "assameseName": "ফেঁচু কেতেকী",
     "iucnStatus": "LC",
@@ -6241,6 +6721,7 @@
   },
   {
     "id": "steepe-eagle",
+    "scientificName": "Aquila nipalensis",
     "name": "Steepe Eagle",
     "assameseName": "ঘাঁহনিৰ কুৰুৱা",
     "iucnStatus": "EN",
@@ -6254,6 +6735,7 @@
   },
   {
     "id": "stork-billed-kingfisher",
+    "scientificName": "Pelargopsis capensis",
     "name": "Stork billed Kingfisher",
     "assameseName": "বৰঠুটিয়া মাছৰোকা",
     "iucnStatus": "LC",
@@ -6267,6 +6749,7 @@
   },
   {
     "id": "straited-babbler",
+    "scientificName": "Argya earlei",
     "name": "Straited Babbler",
     "assameseName": "ঢাপলিকা চৰাই / সাতভনী",
     "iucnStatus": "LC",
@@ -6280,6 +6763,7 @@
   },
   {
     "id": "straited-grassbird",
+    "scientificName": "Megalurus palustris",
     "name": "Straited grassbird",
     "assameseName": "দীঘল-নেজীয়া পখৰা টিপচী",
     "iucnStatus": "LC",
@@ -6293,6 +6777,7 @@
   },
   {
     "id": "streak-breasted-scimiter-babbler",
+    "scientificName": "Pomatorhinus ruficollis",
     "name": "Streak-breasted Scimiter Babbler",
     "assameseName": "শিবালবুকুৱা আকুহী ঢাপলিকা",
     "iucnStatus": "LC",
@@ -6306,6 +6791,7 @@
   },
   {
     "id": "streak-throated-woodpecker",
+    "scientificName": "Picus xanthopygaeus",
     "name": "Streak-throated Woodpecker",
     "assameseName": "কাঠৰোকা",
     "iucnStatus": "LC",
@@ -6319,6 +6805,7 @@
   },
   {
     "id": "streaked-spiderhunter",
+    "scientificName": "Arachnothera magna",
     "name": "Streaked Spiderhunter",
     "assameseName": "মকৰা খোৱা / মকৰাখাঁতি",
     "iucnStatus": "LC",
@@ -6332,6 +6819,7 @@
   },
   {
     "id": "streaked-weaver",
+    "scientificName": "Ploceus manyar",
     "name": "Streaked Weaver",
     "assameseName": "ফুটুকী টোকোৰা",
     "iucnStatus": "LC",
@@ -6345,6 +6833,7 @@
   },
   {
     "id": "striated-bulbul",
+    "scientificName": "Alcurus striatus",
     "name": "Striated Bulbul",
     "assameseName": "পাহাৰী বুলবুলি",
     "iucnStatus": "LC",
@@ -6358,6 +6847,7 @@
   },
   {
     "id": "sultan-tit",
+    "scientificName": "Melanochlora sultanea",
     "name": "Sultan Tit",
     "assameseName": "মুকুট পিন্ধা",
     "iucnStatus": "LC",
@@ -6371,6 +6861,7 @@
   },
   {
     "id": "swamp-francolin",
+    "scientificName": "Ortygornis gularis",
     "name": "Swamp Francolin",
     "assameseName": "হঁয়কলী",
     "iucnStatus": "VU",
@@ -6384,6 +6875,7 @@
   },
   {
     "id": "swamp-grass-babbler",
+    "scientificName": "Laticilla cinerascens",
     "name": "Swamp Grass Babbler",
     "assameseName": "কহুৱাৰ নলচুপি-ঢাপলিকা",
     "iucnStatus": "EN",
@@ -6397,6 +6889,7 @@
   },
   {
     "id": "taiga-flycatcher",
+    "scientificName": "Ficedula albicilla",
     "name": "Taiga Flycatcher",
     "assameseName": "মাখিয়তী",
     "iucnStatus": "LC",
@@ -6410,6 +6903,7 @@
   },
   {
     "id": "thick-billed-green-pigeon",
+    "scientificName": "Treron curvirostra",
     "name": "Thick-billed Green Pigeon",
     "assameseName": "বৰ হাইঠা",
     "iucnStatus": "LC",
@@ -6423,6 +6917,7 @@
   },
   {
     "id": "thick-billed-warbler",
+    "scientificName": "Arundinax aedon",
     "name": "Thick-billed Warbler",
     "assameseName": "বৰঠুঁটিয়া চটচটী",
     "iucnStatus": "LC",
@@ -6436,6 +6931,7 @@
   },
   {
     "id": "tibetan-sand-plover",
+    "scientificName": "Anarhynchus atrifrons",
     "name": "Tibetan Sand Plover",
     "assameseName": "বলি-খোঁচৰা লৰিয়লী",
     "iucnStatus": "LC",
@@ -6449,6 +6945,7 @@
   },
   {
     "id": "tickell-s-leaf-warbler",
+    "scientificName": "Phylloscopus affinis",
     "name": "Tickell's Leaf Warbler",
     "assameseName": "টিপচী/ পাত চটচটী",
     "iucnStatus": "LC",
@@ -6462,6 +6959,7 @@
   },
   {
     "id": "timminck-s-stint",
+    "scientificName": "Calidris temminckii",
     "name": "Timminck's Stint",
     "assameseName": "বালিচিৰিকা",
     "iucnStatus": "LC",
@@ -6475,6 +6973,7 @@
   },
   {
     "id": "tricolored-munia",
+    "scientificName": "Lonchura malacca",
     "name": "Tricolored Munia",
     "assameseName": "সুন্দৰী টুনি",
     "iucnStatus": "LC",
@@ -6488,6 +6987,7 @@
   },
   {
     "id": "tufted-duck",
+    "scientificName": "Aythya fuligula",
     "name": "Tufted Duck",
     "assameseName": "টিকনি হাঁহ",
     "iucnStatus": "LC",
@@ -6501,6 +7001,7 @@
   },
   {
     "id": "ultramarine-flycatcher",
+    "scientificName": "Ficedula superciliaris",
     "name": "Ultramarine Flycatcher",
     "assameseName": "সামুদ্ৰিক নীলা নাচনী",
     "iucnStatus": "LC",
@@ -6514,6 +7015,7 @@
   },
   {
     "id": "velvet-fronted-nuthatch",
+    "scientificName": "Sitta frontalis",
     "name": "Velvet-fronted Nuthatch",
     "assameseName": "নীলা জেঠী চৰাই",
     "iucnStatus": "LC",
@@ -6527,6 +7029,7 @@
   },
   {
     "id": "verditer-flycatcher",
+    "scientificName": "Eumyias thalassinus",
     "name": "Verditer Flycatcher",
     "assameseName": "নীলা নাচনী চৰাই",
     "iucnStatus": "LC",
@@ -6540,6 +7043,7 @@
   },
   {
     "id": "vernal-hanging-parrot",
+    "scientificName": "Loriculus vernalis",
     "name": "Vernal Hanging Parrot",
     "assameseName": "ভাটৌ / বাসন্তী ভাটৌ",
     "iucnStatus": "LC",
@@ -6553,6 +7057,7 @@
   },
   {
     "id": "violet-cuckoo",
+    "scientificName": "Chrysococcyx xanthorhynchus",
     "name": "Violet Cuckoo",
     "assameseName": "বেঙুনীয়া কেতেকী",
     "iucnStatus": "LC",
@@ -6566,6 +7071,7 @@
   },
   {
     "id": "wallcreeper",
+    "scientificName": "Tichodroma muraria",
     "name": "Wallcreeper",
     "assameseName": "বেৰ-বগোৱা",
     "iucnStatus": "LC",
@@ -6579,6 +7085,7 @@
   },
   {
     "id": "water-rail",
+    "scientificName": "Rallus aquaticus",
     "name": "Water Rail",
     "assameseName": "পানী জিকৰ",
     "iucnStatus": "LC",
@@ -6592,6 +7099,7 @@
   },
   {
     "id": "watercock",
+    "scientificName": "Gallicrex cinerea",
     "name": "Watercock",
     "assameseName": "কুটুম চৰাই / কোঢ়া",
     "iucnStatus": "LC",
@@ -6605,6 +7113,7 @@
   },
   {
     "id": "wedge-tailed-green-pigeon",
+    "scientificName": "Treron sphenurus",
     "name": "Wedge-tailed Green Pigeon",
     "assameseName": "শলখানেজীয়া হাইঠা",
     "iucnStatus": "LC",
@@ -6618,6 +7127,7 @@
   },
   {
     "id": "western-hooded-pitta",
+    "scientificName": "Pitta sordida",
     "name": "Western Hooded Pitta",
     "assameseName": "বাঁহতলি",
     "iucnStatus": "LC",
@@ -6631,6 +7141,7 @@
   },
   {
     "id": "western-marsh-harrier",
+    "scientificName": "Circus aeruginosus",
     "name": "Western Marsh Harrier",
     "assameseName": "ডবা শেন",
     "iucnStatus": "LC",
@@ -6644,6 +7155,7 @@
   },
   {
     "id": "whiskered-tern",
+    "scientificName": "Chlidonias hybrida",
     "name": "Whiskered Tern",
     "assameseName": "কজলা গঙাচিলনী",
     "iucnStatus": "LC",
@@ -6657,6 +7169,7 @@
   },
   {
     "id": "whiskered-yuhina",
+    "scientificName": "Yuhina flavicollis",
     "name": "Whiskered Yuhina",
     "assameseName": "দঢ়ীয়া ইউহিনা",
     "iucnStatus": "LC",
@@ -6670,6 +7183,7 @@
   },
   {
     "id": "white-wagtail",
+    "scientificName": "Motacilla alba",
     "name": "White Wagtail",
     "assameseName": "বালিমাহী / খঞ্জন / বগা বালিমাহী",
     "iucnStatus": "LC",
@@ -6683,6 +7197,7 @@
   },
   {
     "id": "white-bellied-heron",
+    "scientificName": "Ardea insignis",
     "name": "White-bellied Heron",
     "assameseName": "বৰ আজান / ক'লা আজান",
     "iucnStatus": "CR",
@@ -6696,6 +7211,7 @@
   },
   {
     "id": "white-breasted-waterhen",
+    "scientificName": "Amaurornis phoenicurus",
     "name": "White-breasted Waterhen",
     "assameseName": "ডাউক",
     "iucnStatus": "LC",
@@ -6709,6 +7225,7 @@
   },
   {
     "id": "white-browed-fantail",
+    "scientificName": "Rhipidura aureola",
     "name": "White-browed fantail",
     "assameseName": "বহলনেজী নাচনী",
     "iucnStatus": "LC",
@@ -6722,6 +7239,7 @@
   },
   {
     "id": "white-browed-piculet",
+    "scientificName": "Sasia ochracea",
     "name": "White-browed Piculet",
     "assameseName": "ঘিলা কাঠৰোকা",
     "iucnStatus": "LC",
@@ -6735,6 +7253,7 @@
   },
   {
     "id": "white-browed-scimiter-babbler",
+    "scientificName": "Pomatorhinus schisticeps",
     "name": "White-browed Scimiter Babbler",
     "assameseName": "প্ৰবাল ঠোঁটি",
     "iucnStatus": "LC",
@@ -6748,6 +7267,7 @@
   },
   {
     "id": "white-browed-wagtail",
+    "scientificName": "Motacilla maderaspatensis",
     "name": "White-browed Wagtail",
     "assameseName": "বৰিয়লি / গোবৰ ধুপনী",
     "iucnStatus": "LC",
@@ -6761,6 +7281,7 @@
   },
   {
     "id": "white-capped-redstart",
+    "scientificName": "Phoenicurus leucocephalus",
     "name": "White-capped Redstart",
     "assameseName": "বগা টুপী",
     "iucnStatus": "LC",
@@ -6774,6 +7295,7 @@
   },
   {
     "id": "white-crested-laughingthrush",
+    "scientificName": "Garrulax leucolophus",
     "name": "White-crested Laughingthrush",
     "assameseName": "বগামূৰীয়া হাঁহিয়তী",
     "iucnStatus": "LC",
@@ -6787,6 +7309,7 @@
   },
   {
     "id": "white-crowned-forktail",
+    "scientificName": "Enicurus sinensis",
     "name": "White-crowned Forktail (Northern Forktail)",
     "assameseName": "বগা-কপালী চেপেনানেজী",
     "iucnStatus": "LC",
@@ -6800,6 +7323,7 @@
   },
   {
     "id": "white-eyed-buzzard",
+    "scientificName": "Butastur teesa",
     "name": "White-eyed Buzzard",
     "assameseName": "বগাচকুৱা চিলনী",
     "iucnStatus": "LC",
@@ -6813,6 +7337,7 @@
   },
   {
     "id": "white-hooded-babbler",
+    "scientificName": "Gampsorhynchus rufulus",
     "name": "White-hooded Babbler",
     "assameseName": "বগামুৰীয়া ঢাপলিকা",
     "iucnStatus": "LC",
@@ -6826,6 +7351,7 @@
   },
   {
     "id": "white-naped-yuhina",
+    "scientificName": "Yuhina bakeri",
     "name": "White-naped Yuhina",
     "assameseName": "খোপাতী",
     "iucnStatus": "LC",
@@ -6839,6 +7365,7 @@
   },
   {
     "id": "white-rumped-munia",
+    "scientificName": "Lonchura striata",
     "name": "White-rumped Munia",
     "assameseName": "টুনি চৰাই",
     "iucnStatus": "LC",
@@ -6852,6 +7379,7 @@
   },
   {
     "id": "white-rumped-shama",
+    "scientificName": "Copsychus malabaricus",
     "name": "White-rumped Shama",
     "assameseName": "খোলাকটি / শ্যামা",
     "iucnStatus": "LC",
@@ -6865,6 +7393,7 @@
   },
   {
     "id": "white-rumped-vulture",
+    "scientificName": "Gyps bengalensis",
     "name": "White-rumped Vulture",
     "assameseName": "পাতি শগুন",
     "iucnStatus": "CR",
@@ -6878,6 +7407,7 @@
   },
   {
     "id": "white-spectacled-warbler",
+    "scientificName": "Phylloscopus intermedius",
     "name": "White-spectacled Warbler",
     "assameseName": "টিপচী / বগা চকুৱা চটচটী",
     "iucnStatus": "LC",
@@ -6891,6 +7421,7 @@
   },
   {
     "id": "white-tailed-eagle",
+    "scientificName": "Haliaeetus albicilla",
     "name": "White-tailed Eagle",
     "assameseName": "বগানেজীয়া কুৰুৱা",
     "iucnStatus": "LC",
@@ -6904,6 +7435,7 @@
   },
   {
     "id": "white-tailed-robin",
+    "scientificName": "Myiomela leucura",
     "name": "White-tailed Robin",
     "assameseName": "বগা-নেজী নীলা দহিকতৰা",
     "iucnStatus": "LC",
@@ -6917,6 +7449,7 @@
   },
   {
     "id": "white-tailed-stonechat",
+    "scientificName": "Saxicola leucurus",
     "name": "White-tailed Stonechat",
     "assameseName": "বগানেজী শিলকতৰা",
     "iucnStatus": "LC",
@@ -6930,6 +7463,7 @@
   },
   {
     "id": "white-throated-bulbul",
+    "scientificName": "Alophoixus flaveolus",
     "name": "White-throated Bulbul",
     "assameseName": "গলবগা বুলবুলি",
     "iucnStatus": "LC",
@@ -6943,6 +7477,7 @@
   },
   {
     "id": "white-throated-fantail",
+    "scientificName": "Rhipidura albicollis",
     "name": "White-throated Fantail",
     "assameseName": "নাচনী চৰাই",
     "iucnStatus": "LC",
@@ -6956,6 +7491,7 @@
   },
   {
     "id": "white-throated-kingfisher",
+    "scientificName": "Halcyon smyrnensis",
     "name": "White-throated Kingfisher",
     "assameseName": "বগা বুকুৱা মাছৰোকা / বৰালি বুকুৱা মাছৰোকা",
     "iucnStatus": "LC",
@@ -6969,6 +7505,7 @@
   },
   {
     "id": "white-throated-needletail",
+    "scientificName": "Hirundapus caudacutus",
     "name": "White-throated Needletail",
     "assameseName": "দীঘলনেজী বতাহী",
     "iucnStatus": "LC",
@@ -6982,6 +7519,7 @@
   },
   {
     "id": "white-winged-tern",
+    "scientificName": "Chlidonias leucopterus",
     "name": "White-winged Tern",
     "assameseName": "বগাপাখি গঙ্গাচিলনী",
     "iucnStatus": "LC",
@@ -6995,6 +7533,7 @@
   },
   {
     "id": "white-winged-wood-duck",
+    "scientificName": "Asarcornis scutulata",
     "name": "White-winged Wood Duck",
     "assameseName": "দেও হাঁহ",
     "iucnStatus": "CR",
@@ -7008,6 +7547,7 @@
   },
   {
     "id": "wood-sandpiper",
+    "scientificName": "Tringa glareola",
     "name": "Wood Sandpiper",
     "assameseName": "মূৰলৰি বালিবগুৱা",
     "iucnStatus": "LC",
@@ -7021,6 +7561,7 @@
   },
   {
     "id": "wood-snipe",
+    "scientificName": "Gallinago nemoricola",
     "name": "Wood Snipe",
     "assameseName": "কাঠনিৰ বোকা-খোঁচৰা",
     "iucnStatus": "VU",
@@ -7034,6 +7575,7 @@
   },
   {
     "id": "wreathed-hornbill",
+    "scientificName": "Rhyticeros undulatus",
     "name": "Wreathed Hornbill",
     "assameseName": "মোনাথকা ধনেশ",
     "iucnStatus": "VU",
@@ -7047,6 +7589,7 @@
   },
   {
     "id": "yellow-bellied-prinia",
+    "scientificName": "Prinia flaviventris",
     "name": "Yellow bellied Prinia",
     "assameseName": "হালধি-বুলুৱা নলচুপি",
     "iucnStatus": "LC",
@@ -7060,6 +7603,7 @@
   },
   {
     "id": "yellow-billed-whistling-thrush",
+    "scientificName": "Myophonus flavirostris",
     "name": "Yellow Billed Whistling Thrush",
     "assameseName": "নীলমতী",
     "iucnStatus": "LC",
@@ -7073,6 +7617,7 @@
   },
   {
     "id": "yellow-bittern",
+    "scientificName": "Botaurus sinensis",
     "name": "Yellow Bittern",
     "assameseName": "হালধি কণা",
     "iucnStatus": "LC",
@@ -7086,6 +7631,7 @@
   },
   {
     "id": "yellow-eyed-babbler",
+    "scientificName": "Chrysomma sinense",
     "name": "Yellow eyed Babbler",
     "assameseName": "হালধীয়া চকুৱা ঢাপলিকা",
     "iucnStatus": "LC",
@@ -7099,6 +7645,7 @@
   },
   {
     "id": "yellow-bellied-fairy-fantail",
+    "scientificName": "Chelidorhynx hypoxanthus",
     "name": "Yellow-bellied Fairy Fantail",
     "assameseName": "হালধী-বুলীয়া নাচনী",
     "iucnStatus": "LC",
@@ -7112,6 +7659,7 @@
   },
   {
     "id": "yellow-bellied-warbler",
+    "scientificName": "Abroscopus superciliaris",
     "name": "Yellow-bellied Warbler",
     "assameseName": "হালধী বুলীয়া চটচটী / টিপচী",
     "iucnStatus": "LC",
@@ -7125,6 +7673,7 @@
   },
   {
     "id": "yellow-breasted-bunting",
+    "scientificName": "Schoeniclus aureolus",
     "name": "Yellow-breasted Bunting",
     "assameseName": "হালধীয়া টুনী টোকোৰা",
     "iucnStatus": "CR",
@@ -7138,6 +7687,7 @@
   },
   {
     "id": "yellow-browed-warbler",
+    "scientificName": "Phylloscopus inornatus",
     "name": "Yellow-browed Warbler",
     "assameseName": "হালধীয়া চেলাউৰি টিপচী",
     "iucnStatus": "LC",
@@ -7151,6 +7701,7 @@
   },
   {
     "id": "yellow-footed-green-pigeon",
+    "scientificName": "Treron phoenicopterus",
     "name": "Yellow-footed Green Pigeon",
     "assameseName": "হাইঠা",
     "iucnStatus": "LC",
@@ -7164,6 +7715,7 @@
   },
   {
     "id": "yellow-vented-flowerpecker",
+    "scientificName": "Pachyglossa chrysorrhea",
     "name": "Yellow-vented Flowerpecker",
     "assameseName": "হালধীয়াপেটীয়া ফুলকুঁৱৰী",
     "iucnStatus": "LC",
@@ -7177,6 +7729,7 @@
   },
   {
     "id": "yellow-vented-warbler",
+    "scientificName": "Phylloscopus cantator",
     "name": "Yellow-vented Warbler",
     "assameseName": "হালধীয়া টিকাৰ টিপচী",
     "iucnStatus": "LC",
@@ -7190,6 +7743,7 @@
   },
   {
     "id": "yellow-wattled-lapwing",
+    "scientificName": "Vanellus malabaricus",
     "name": "Yellow-wattled Lapwing",
     "assameseName": "নাকী-হালধীয়া বালিঘোঁৰা",
     "iucnStatus": "LC",
@@ -7203,6 +7757,7 @@
   },
   {
     "id": "zitting-cisticola",
+    "scientificName": "Cisticola juncidis",
     "name": "Zitting Cisticola",
     "assameseName": "এচাৰি কোবোৱা / নাচনী চৰাই",
     "iucnStatus": "LC",

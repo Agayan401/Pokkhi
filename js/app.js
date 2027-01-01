@@ -304,12 +304,29 @@ bird.searchIndex.english.compounds.forEach(word => {
     return score;
 }
 
+function normalizeScientificName(text) {
+    return normalizeQuery(text).replace(/\s+/g, " ");
+}
+
+// Match Latin names literally rather than applying Assamese phonetic rules.
+function scientificMatchScore(bird, query) {
+    const name = normalizeScientificName(bird.scientificName);
+    if (!name || !query) return 0;
+    if (name === query) return 1000;
+    if (query.length >= 3 && name.startsWith(query)) return 220;
+    if (query.length >= 3 && name.split(" ").some(word => word.startsWith(query))) return 160;
+    return 0;
+}
+
 function findMatchingBirds(query) {
+    const scientificQuery = normalizeScientificName(query);
     query = normalizeRoman(normalizeQuery(query));
     if (!query) return birds;
+    const exactScientific = birds.filter(bird => scientificMatchScore(bird, scientificQuery) === 1000);
+    if (exactScientific.length) return exactScientific;
 
     return birds
-        .map(bird => ({ bird: bird, score: scoreBird(bird, query) }))
+        .map(bird => ({ bird: bird, score: Math.max(scoreBird(bird, query), scientificMatchScore(bird, scientificQuery)) }))
         .filter(result => result.score > 0)
         .sort((a, b) => {
             if (b.score !== a.score) return b.score - a.score;
@@ -368,7 +385,7 @@ function getAssameseDisplay(bird) {
 
 async function loadBirds() {
     try {
-        const response = await fetch("data/birds.json");
+        const response = await fetch("data/birds.json?v=20270101e");
         if (!response.ok) {
             throw new Error(`Failed to load birds.json (${response.status})`);
         }
@@ -575,6 +592,7 @@ function renderBirdOfDay() {
             </div>
             <div class="bird-info">
                 <h3>${bird.name}</h3>
+                <p class="scientific-name">${bird.scientificName || ""}</p>
                 <p class="assamese-name">${getAssameseDisplay(bird)}</p>
                 <div class="bird-card-actions"><span class="status-badge ${getStatusClass(bird.iucnStatus)}">${bird.iucnStatus || ""}</span></div>
                 <p class="featured-description">${(bird.description || "").substring(0, 180)}...</p>
@@ -609,6 +627,7 @@ function renderBirds(birdList) {
             </div>
             <div class="bird-info">
                 <h3>${bird.name}</h3>
+                <p class="scientific-name">${bird.scientificName || ""}</p>
                 <p class="assamese-name">${getAssameseDisplay(bird)}</p>
                 <div class="bird-card-actions"><span class="status-badge ${getStatusClass(bird.iucnStatus)}">${bird.iucnStatus || ""}</span></div>
             </div>
@@ -641,6 +660,7 @@ function showSuggestions(searchTerm, targetBox, targetInput) {
 
     let matches = findMatchingBirds(searchTerm);
     const query = normalizeRoman(normalizeQuery(searchTerm));
+    const scientificQuery = normalizeScientificName(searchTerm);
 
 matches.sort((a, b) => {
 
@@ -664,6 +684,9 @@ matches.sort((a, b) => {
 
     if (aStarts !== bStarts)
         return bStarts - aStarts;
+
+    const scientificDifference = scientificMatchScore(b, scientificQuery) - scientificMatchScore(a, scientificQuery);
+    if (scientificDifference) return scientificDifference;
 
     return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
 
@@ -691,6 +714,7 @@ matches.sort((a, b) => {
 
         item.innerHTML = `
             <div class="suggestion-title">${englishHighlighted}</div>
+            <div class="scientific-name suggestion-scientific">${highlightMatch(bird.scientificName || "", searchTerm)}</div>
             <div class="suggestion-assamese">${assameseHighlighted}</div>
         `;
 
@@ -913,6 +937,7 @@ function openModal(bird) {
     imageBlur.src = imagePath;
 
     document.getElementById("modalName").textContent = bird.name || "";
+    document.getElementById("modalScientific").textContent = bird.scientificName || "";
     document.getElementById("modalAssamese").innerHTML =
     getAssameseDisplay(bird);
 

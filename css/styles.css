@@ -1021,6 +1021,40 @@ p {
     color: #111827;
 }
 
+.scientific-name {
+    color: #4b5563;
+    font-size: .95rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.35;
+    margin: 0 0 .5rem;
+    overflow-wrap: anywhere;
+}
+.scientific-name:empty {
+    display: none;
+}
+.bird-info h3 {
+    margin-bottom: .2rem;
+}
+.suggestion-scientific {
+    font-size: .88rem;
+    margin: .15rem 0;
+}
+#modalScientific {
+    font-size: 1.1rem;
+    margin-bottom: .65rem;
+}
+.directory-taxonomy {
+    color: #4b5563;
+    text-align: center;
+    font-size: .88rem;
+    margin: 0 0 1rem;
+}
+.directory-taxonomy a {
+    color: #166534;
+    text-decoration: underline;
+}
+
 .assamese-name {
 
     color: #166534;
