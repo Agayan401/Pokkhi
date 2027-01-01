@@ -1780,12 +1780,12 @@ details.learn summary,#regionalYears summary{cursor:pointer;font-weight:600;colo
 <button class="recordsAction" id="mapRefs" aria-haspopup="dialog" hidden><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>View GBIF records</button><p id="limited" hidden></p><details hidden class="displaced" id="extraDisplaced"></details>
 <div class="birdOnly">
 <button id="viewReport" class="primary">Regional bird profile <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><p class="profileNote">All eight states · All dates</p>
-<div id="miniChart">
+</div>
+<div id="miniChart" hidden>
 <div class="row"><h3>Reports by month</h3><button class="link" id="clearTime" hidden>All months</button></div>
 <p class="tapHint">Tap a month to filter. Tap again to clear.</p><div id="spark"></div><p id="insight"></p>
 </div>
-<div id="historyBox" hidden><h3>Recently viewed</h3><div id="recent"></div></div>
-</div>
+<div id="historyBox" class="birdOnly" hidden><h3>Recently viewed</h3><div id="recent"></div></div>
 <div id="near">
 <div class="row listHeader"><h3 id="nearTitle">Bird checklist</h3><select aria-label="Sort checklist" id="sort"><option value="counts">Most reports</option><option value="alpha">A–Z</option><option value="least">Fewest reports</option></select></div>
 <label class="look"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><input type="search" id="findLocal" aria-label="Search this checklist" placeholder="Search this checklist"></label>
@@ -1977,7 +1977,7 @@ details.learn summary,#regionalYears summary{cursor:pointer;font-weight:600;colo
 </div>
 <h3 id="mapGuide">Explore the map</h3>
 <ul class="facts"><li><b>Pin on map</b> selects a place. Adjust the radius to change the search area.</li><li><b>Move pin</b> changes the centre. <b>Remove pin</b> clears the circle without changing the map view. Tap an empty spot to pin another location.</li><li>Choose one map layer. Habitat shows land cover, Satellite shows imagery and Street shows roads and place names.</li><li>Tap a dot for reports and links to the original GBIF records. Zoom in to separate nearby dots.</li></ul>
-<h3>Read the results</h3><ul class="facts"><li>Choose a bird to see its reports. <b>All birds</b> returns to the checklist.</li><li>Choose <b>Habitat summary</b> for land cover inside the circle.</li><li>Use the date selector above the map to choose a range, or select a month or year in a chart.</li><li>The regional profile and its CSV cover all eight states and all dates. Selecting a profile chart resets the map area.</li><li><b>Explorer home</b> clears filters. <b>Home</b> opens Pokkhi.</li></ul>
+<h3>Read the results</h3><ul class="facts"><li>Choose a bird to see its reports. <b>All birds</b> returns to the checklist.</li><li>Choose <b>Habitat summary</b> for land cover inside the circle.</li><li>Use the date selector above the map to choose a range, or select a month or year in a chart. The monthly chart is available for a selected bird or area, including all birds at a pinned location.</li><li>The regional profile and its CSV cover all eight states and all dates. Selecting a profile chart resets the map area.</li><li><b>Explorer home</b> clears filters. <b>Home</b> opens Pokkhi.</li></ul>
 </section>
 <section id="methods" hidden><details class="methodCard"><summary>District boundaries</summary><p>District searches use the geoBoundaries India ADM2 dataset (2021 boundaries), not a radius around a place. A report is counted when its approximate mapped position lies within the selected district and its recorded state matches. Historical reports use the same 2021 boundaries; newer districts or changes may not be represented. Locations near a boundary may be uncertain. Some approximate report positions lie outside the district layer even though they match the regional state index; those reports remain in state and regional totals. District-wide habitat estimates are not yet available.</p><p>Source: geoBoundaries / Pathways Data Pvt. Ltd. and Local Government Directory. <a href="districts-manifest.json" target="_blank" rel="noopener">Boundary information and download details</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. The district geometry is separate from the bird data.</p></details>
 <h2>About the data</h2>
@@ -2929,7 +2929,8 @@ function aggregate(){
    const code=key[j],k=code>>4,m=code&15;
    if(filter&&!filter.includes(k))continue;
    const n=amount[j];
-   if(filter&&m)hist[m-1]+=n;
+   // Compare all known months within the same taxon, area and year selection.
+   if(m)hist[m-1]+=n;
    if(!periodOK(m,i))continue;
    counts[k]+=n;sum+=n;
   }
@@ -3349,12 +3350,10 @@ function draw(){
    const [species,group]=whistlingPair();
    $('selectedTaxonomy').textContent='Selected filters: '+fmt(counts[species.id])+' Yellow-billed reports + '+fmt(counts[group.id])+' Blue Whistling Thrush (pre-split group) reports. Historical identifications remain unchanged (2026 split).';
   }
-  $('miniChart').hidden=!hist.some(Boolean);
   if(active||!total){
    $('limited').hidden=false;$('limited').textContent=scope+'All eight states · '+fmt(b.count)+(b.count===1?' mapped report':' mapped reports')+' across all dates.';
    if(!pt&&state.mask===255&&!selectedCounts&&state.month<0)$('limited').hidden=true;
   }
-  updateMonths();
  }else{
   if(state.mask!==255&&(pt||regionName().includes(','))){
    $('limited').hidden=false;$('limited').textContent=regionName()+(pt?' · Only reports inside the circle count.':'');
@@ -3363,6 +3362,10 @@ function draw(){
   local=d.birds.filter(x=>counts[x.id]);localList();
  }
  if(state.district){$('limited').hidden=false;$('limited').textContent=(state.pt?'Within the circle and district. ':'')+'2021 district boundary · approximate report locations. Historical reports use this boundary.';}
+ // Show a comparable monthly chart for a bird OR a selected geographic area.
+ // Keep the untouched regional home uncluttered and exclude unknown months.
+ $('miniChart').hidden=!hasSelection()||!hist.some(Boolean);
+ if(!$('miniChart').hidden)updateMonths();
  paint();
 }
 function clearLocal(){$('findLocal').value='';limit=10}
@@ -3949,7 +3952,7 @@ function updateMonths(){
   $('spark').append(btn);
  });
  const month=i>=0&&i<12?i:hist.indexOf(peak);
- $('insight').textContent=(i>=0&&i<12?'Selected month · ':'Most reported · ')+longMonths[month]+' · '+fmt(hist[month])+(hist[month]===1?' report':' reports')+'. All months shown for comparison.';
+ $('insight').textContent=(i>=0&&i<12?'Selected month · ':'Most reported · ')+longMonths[month]+' · '+fmt(hist[month])+(hist[month]===1?' report':' reports')+'. All months shown for comparison; reports without a known month are excluded.';
 }
 function identity(x){
  monthly=true;show(x);
