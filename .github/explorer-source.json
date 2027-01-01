@@ -5,5 +5,14 @@
   "fileCount": 1423,
   "totalBytes": 47525641,
   "sourceReleaseManifest": "release/checksums.json",
-  "allSHA256Verified": true
+  "allSHA256Verified": true,
+  "photoRollout": {
+    "sourceCommit": "ff09dbb71b18862eb34bab210df84e32662d53fe",
+    "uiReferenceCommit": "d8c3ec5fbe140ecbe22b6bee4c2636e444854e35",
+    "scope": "Photo assets and compact attribution/citations only; original full-release audit above remains unchanged. No AI copied.",
+    "verifiedJPEGs": 427,
+    "verifiedPilotPreviews": 6,
+    "sourceCatalogueSHA256": "f0360539fe3b6fc818cc0e41fdcfeb5d6caec3da58be918b5f1fbd0602e9376d",
+    "allPhotoSHA256Verified": true
+  }
 }
