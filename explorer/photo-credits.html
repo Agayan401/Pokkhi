@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com">
 <title>Photo credits · Pokkhi Explorer</title>
+<!-- Google tag (gtag.js): standard analytics, no advertising features -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-80W4XF6LFL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-80W4XF6LFL', {
+    page_location: location.origin + location.pathname,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
+
 <style>
 :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#203a2d;background:#f6f9f6;line-height:1.55}
 *{box-sizing:border-box}body{margin:0}header{background:#1c5639;color:#fff;padding:16px 20px}header a{color:#fff;font-weight:650;text-decoration:none}main{max-width:850px;margin:0 auto;padding:22px 18px 36px}
