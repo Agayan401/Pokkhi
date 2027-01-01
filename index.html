@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokkhi | The Birds of Assam</title>
-    <link rel="stylesheet" href="css/styles.css?v=20270101d">
+    <link rel="stylesheet" href="css/styles.css?v=20270101e">
     <link rel="icon" type="image/png" href="images/favicon.png">
 
     <!-- Google tag (gtag.js) -->
@@ -70,7 +70,7 @@
                     photographs and conservation information.
                 </p>
                 <div class="search-wrapper">
-                    <input type="text" id="searchInput" placeholder="Search birds (English / অসমীয়া)...">
+                    <input type="text" id="searchInput" placeholder="Search English / অসমীয়া / scientific name">
                     <div id="suggestions" class="suggestions"></div>
                 </div>
             </div>
@@ -141,9 +141,10 @@
 
     <section class="directory" id="directory">
         <h2>Bird Directory</h2>
+        <p class="directory-taxonomy">Scientific names follow <a href="https://www.avilist.org/checklist/v2026/" target="_blank" rel="noopener noreferrer">AviList v2026</a>.</p>
         <div class="directory-controls">
             <div class="directory-search">
-                <input type="text" id="directorySearchInput" placeholder="Search birds by English or Assamese name...">
+                <input type="text" id="directorySearchInput" placeholder="English / অসমীয়া / scientific name">
                 <div id="directorySuggestions" class="suggestions"></div>
             </div>
             <button id="resetSearchBtn" class="reset-search-btn" style="display:none;">
@@ -176,6 +177,7 @@
                 </div>
                 <div class="modal-details">
                     <h2 id="modalName"></h2>
+                    <p id="modalScientific" class="scientific-name"></p>
                     <p id="modalAssamese"></p>
                     <p id="modalStatus"></p>
                     <hr>
@@ -426,7 +428,7 @@ if (!sessionStorage.getItem("loaderShown")) {
 }
 </script>
 
-<script src="js/app.js?v=20270101d"></script>
+<script src="js/app.js?v=20270101e"></script>
 
 </body>
 
