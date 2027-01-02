@@ -25,7 +25,20 @@ test('Clerk production JWT, verified primary email, live session and exact allow
  const tok=(claim={})=>{let s=b64({alg:'RS256',kid:'test-key'})+'.'+b64({iss:issuer,azp:origin,iat:now,nbf:now-1,exp:now+60,sub:'user_abc',sid:'sess_abc',...claim});return s+'.'+crypto.sign('RSA-SHA256',Buffer.from(s),privateKey).toString('base64url')};
  const req=(t,path='/api/session',host=origin,extras={})=>new Request(host+path,{headers:{Authorization:'Bearer '+t},...extras});
  let email='admin@example.org',verified='verified',status='active',locked=false;
- const f=async(url,opts)=>{if(url===issuer+'/.well-known/jwks.json')return Response.json({keys:[jwk]});
+ const f=async function(url,opts){
+  // Cloudflare's native fetch rejects a non-global receiver; Node's fetch does not.
+  assert.equal(this,undefined,'fetch must be invoked without a custom receiver');
+  if(url===issuer+'/.well-known/jwks.json')return Response.json({keys:[jwk]});
+  if(url.startsWith('https://api.github.com/repos/')){
+    assert.equal(opts.method,'GET');assert.equal(opts.headers.Authorization,undefined);
+    if(url.endsWith('/git/ref/heads/main'))return Response.json({object:{sha:'a'.repeat(40)}});
+    if(url.endsWith('/git/commits/'+'a'.repeat(40)))return Response.json({tree:{sha:'b'.repeat(40)}});
+  }
+  if(url.startsWith('https://raw.githubusercontent.com/')){
+    assert.equal(opts.headers.Authorization,undefined);
+    if(url.endsWith('/data/birds.json'))return new Response(JSON.stringify(src.birds));
+    if(url.endsWith('/explorer/index.html'))return new Response(src.prodHtml);
+  }
   assert.equal(opts.headers.Authorization,'Bearer sk_live_mock_only');
   if(url.endsWith('/users/user_abc'))return Response.json({id:'user_abc',locked,banned:false,primary_email_address_id:'idn_first',email_addresses:[{id:'idn_first',email_address:email,verification:{status:verified}}]});
   if(url.endsWith('/sessions/sess_abc'))return Response.json({id:'sess_abc',user_id:'user_abc',status});
@@ -44,5 +57,12 @@ test('Clerk production JWT, verified primary email, live session and exact allow
  const testKey={...env,CLERK_PUBLISHABLE_KEY:env.CLERK_PUBLISHABLE_KEY.replace('pk_live_','pk_test_')};assert.equal((await handle(req(tok()),testKey,f)).status,503);
  const publicConfig=await (await handle(new Request(origin+'/api/auth-config'),env,f)).json();assert.equal(publicConfig.configured,true);assert.equal(publicConfig.publishableKey,env.CLERK_PUBLISHABLE_KEY);assert.doesNotMatch(JSON.stringify(publicConfig),/mock_only|admin@example.org/);
  assert.equal((await handle(req(tok()),env,f)).status,200);assert.equal((await (await handle(req(tok()),env,f)).json()).publishingConfigured,false);
+ const catalogResponse=await handle(req(tok(),'/api/catalog'),env,f);
+ assert.equal(catalogResponse.status,200);
+ const catalogueResult=await catalogResponse.json();
+ assert.equal(catalogueResult.birds.length,555);assert.equal(catalogueResult.taxonomy.length,990);
+ assert.equal(catalogueResult.base.prod,'a'.repeat(40));assert.equal(catalogueResult.base.preview,'a'.repeat(40));
+ const validationRequest=new Request(origin+'/api/validate',{method:'POST',headers:{Authorization:'Bearer '+tok(),Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({base:catalogueResult.base,draft,hasPhoto:true})});
+ const validationResponse=await handle(validationRequest,env,f);assert.equal(validationResponse.status,200);assert.equal((await validationResponse.json()).record.id,existing.id);
  const p=new Request(origin+'/api/publish',{method:'POST',headers:{Authorization:'Bearer '+tok(),Origin:origin,'Content-Type':'application/json'},body:'{}'});assert.equal((await handle(p,env,f)).status,503);
 });
