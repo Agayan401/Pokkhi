@@ -2565,7 +2565,7 @@
     "id": "eurasian-collared-dove",
     "scientificName": "Streptopelia decaocto",
     "name": "Eurasian Collared Dove",
-    "assameseName": "শেত কপৌ",
+    "assameseName": "শ্বেত কপৌ",
     "iucnStatus": "LC",
     "description": "Assam Seasonality: Year-round resident across agricultural and forest zones. The size of the bird is 31-33 cm. Plump body, short neck, slender bill with a fleshy cere. Dimorphism: Most species are similar, though males can be slightly glossier or display more intense color patches.",
     "image": "images/birds/eurasian-collared-dove.avif",
@@ -5778,9 +5778,9 @@
     "ebird": {
       "speciesCode": "renibi1",
       "url": "https://ebird.org/species/renibi1"
-      },
+    },
     "assameseTransliteration": "Ronga.muriya Akuhi Bog"
-  }, 
+  },
   {
     "id": "red-necked-falcon",
     "scientificName": "Falco chicquera",

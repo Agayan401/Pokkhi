@@ -1,6 +1,7 @@
 // Cache-bust only the original photographs refreshed in this release.
 const refreshedBirdPhotos = new Set(["pallas-s-grasshopper-warbler","daurian-redstart","bank-myna","small-pratincole","plain-flowerpecker","greenish-warbler","rufous-bellied-eagle","white-throated-bulbul","asian-emerald-dove","white-tailed-robin","common-green-magpie","pin-striped-tit-babbler","crested-treeswift","pin-tailed-green-pigeon","white-browed-wagtail","hume-s-warbler","long-billed-plover","grey-lored-broadbill","yellow-billed-whistling-thrush"]);
 const refreshedPhotoSuffix = id => refreshedBirdPhotos.has(id) ? '?v=20270102photos' : '';
+const adminPhotoSuffix = bird => /^[a-f0-9]{16}$/.test(bird.photoVersion||"") ? "?v="+bird.photoVersion : refreshedPhotoSuffix(bird.id);
 
 /* ==========================
    LOADER
@@ -389,7 +390,7 @@ function getAssameseDisplay(bird) {
 
 async function loadBirds() {
     try {
-        const response = await fetch("data/birds.json?v=20270101e");
+        const response = await fetch("data/birds.json?v=adminmyemahvk");
         if (!response.ok) {
             throw new Error(`Failed to load birds.json (${response.status})`);
         }
@@ -587,7 +588,7 @@ function renderBirdOfDay() {
     container.innerHTML = `
         <div class="bird-card featured-bird">
             <div class="featured-image-wrapper">
-                <img src="images/birds/cards/${bird.id}.avif${refreshedPhotoSuffix(bird.id)}"
+                <img src="images/birds/cards/${bird.id}.avif${adminPhotoSuffix(bird)}"
                      alt="${bird.name}"
                      loading="lazy"
                      decoding="async"
@@ -623,7 +624,7 @@ function renderBirds(birdList) {
         card.dataset.birdId = bird.id;
         card.innerHTML = `
             <div class="bird-image">
-                <img src="images/birds/cards/${bird.id}.avif${refreshedPhotoSuffix(bird.id)}"
+                <img src="images/birds/cards/${bird.id}.avif${adminPhotoSuffix(bird)}"
                      alt="${bird.name}"
                      loading="lazy"
                      decoding="async"
@@ -907,7 +908,7 @@ if (resetSearchBtn) {
 function openModal(bird) {
     const image = document.getElementById("modalImage");
     const imageBlur = document.getElementById("modalImageBlur");
-    const imagePath = `images/birds/${bird.id}.avif${refreshedPhotoSuffix(bird.id)}`;
+    const imagePath = `images/birds/${bird.id}.avif${adminPhotoSuffix(bird)}`;
     const placeholder = "images/placeholder.jpg";
 
     // Hide the previously displayed image
@@ -949,6 +950,22 @@ function openModal(bird) {
     modalStatus.textContent = `IUCN Status: ${bird.iucnStatus || ""}`;
     modalStatus.className = `status-badge ${getStatusClass(bird.iucnStatus)}`;
     document.getElementById("modalDescription").textContent = bird.description || "";
+    let credit = document.getElementById("adminPhotoCredit");
+    if (!credit) {
+        credit = document.createElement("p"); credit.id = "adminPhotoCredit";
+        credit.className = "photo-credit";
+        document.getElementById("modalDescription").after(credit);
+    }
+    credit.replaceChildren();
+    credit.hidden = !bird.photoCredit;
+    if (bird.photoCredit) {
+        const a = document.createElement("a");
+        const url = new URL("/explorer/photo-credits.html", location.origin);
+        url.search = new URLSearchParams({species: bird.scientificName, name: bird.name, pokkhi: bird.id});
+        a.href = url.href; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.textContent = "Photo credit: " + (bird.photoCredit.author || "Pokkhi directory");
+        credit.append(a);
+    }
 
 const modalExplorer = document.getElementById("modalExplorer");
 if (modalExplorer) {
