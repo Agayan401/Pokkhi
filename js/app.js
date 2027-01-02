@@ -1,3 +1,7 @@
+// Cache-bust only the original photographs refreshed in this release.
+const refreshedBirdPhotos = new Set(["pallas-s-grasshopper-warbler","daurian-redstart","bank-myna","small-pratincole","plain-flowerpecker","greenish-warbler","rufous-bellied-eagle","white-throated-bulbul","asian-emerald-dove","white-tailed-robin","common-green-magpie","pin-striped-tit-babbler","crested-treeswift","pin-tailed-green-pigeon","white-browed-wagtail","hume-s-warbler","long-billed-plover","grey-lored-broadbill","yellow-billed-whistling-thrush"]);
+const refreshedPhotoSuffix = id => refreshedBirdPhotos.has(id) ? '?v=20270102photos' : '';
+
 /* ==========================
    LOADER
 ========================== */
@@ -583,7 +587,7 @@ function renderBirdOfDay() {
     container.innerHTML = `
         <div class="bird-card featured-bird">
             <div class="featured-image-wrapper">
-                <img src="images/birds/cards/${bird.id}.avif"
+                <img src="images/birds/cards/${bird.id}.avif${refreshedPhotoSuffix(bird.id)}"
                      alt="${bird.name}"
                      loading="lazy"
                      decoding="async"
@@ -619,7 +623,7 @@ function renderBirds(birdList) {
         card.dataset.birdId = bird.id;
         card.innerHTML = `
             <div class="bird-image">
-                <img src="images/birds/cards/${bird.id}.avif"
+                <img src="images/birds/cards/${bird.id}.avif${refreshedPhotoSuffix(bird.id)}"
                      alt="${bird.name}"
                      loading="lazy"
                      decoding="async"
@@ -903,7 +907,7 @@ if (resetSearchBtn) {
 function openModal(bird) {
     const image = document.getElementById("modalImage");
     const imageBlur = document.getElementById("modalImageBlur");
-    const imagePath = `images/birds/${bird.id}.avif`;
+    const imagePath = `images/birds/${bird.id}.avif${refreshedPhotoSuffix(bird.id)}`;
     const placeholder = "images/placeholder.jpg";
 
     // Hide the previously displayed image
