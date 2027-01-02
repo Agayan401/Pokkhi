@@ -1,6 +1,8 @@
 // Pokkhi Admin — isolated, server-authorised publisher. No credentials in source.
 const PROD='Agayan401/Pokkhi', PREVIEW='Agayan401/pokkhi-habitat-explorer';
 const ASSET_PATH='admin-app/assets/';
+// Verified default-branch snapshots, used exclusively while publishing is locked.
+const REVIEW_SNAPSHOT=Object.freeze({prod:'42980a5857e81635378c23ce60eb6790e3f36890',preview:'ff9f5c818f97d7d41d0d846c5a80ed8db05b9e6a',date:'2027-01-02'});
 const MAX_IMAGE=8*1024*1024, MAX_BODY=12*1024*1024;
 const REF=/^[0-9a-f]{40}$/;
 const SAFE_ID=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -255,8 +257,9 @@ export class GitHub{
   }
   async advance(repo,expected,commit){const check=await this.head(repo);if(check.sha!==expected)fail('Another update was published while you were editing. Reload before retrying.',409);await this.call(repo,'/git/refs/heads/main','PATCH',{sha:commit,force:false});}
 }
-async function sources(gh,onlyCatalogue=false){
-  const [prod,preview]=await Promise.all([gh.head(PROD),gh.head(PREVIEW)]);
+async function sources(gh,onlyCatalogue=false,snapshot=null){
+  if(snapshot&&!onlyCatalogue)fail('A fixed read-only snapshot cannot be published.',503);
+  const [prod,preview]=snapshot?[{sha:snapshot.prod},{sha:snapshot.preview}]:await Promise.all([gh.head(PROD),gh.head(PREVIEW)]);
   const [birdsText,prodHtml]=await Promise.all([gh.file(PROD,'data/birds.json',prod.sha),gh.file(PROD,'explorer/index.html',prod.sha)]);
   const birds=JSON.parse(birdsText);const cat=catalogue(birds,prodHtml);
   if(onlyCatalogue)return {prod,preview,birds,prodHtml,cat};
@@ -297,16 +300,17 @@ export async function handle(req,env,fetcher=fetch){
     const identity=await authenticate(req,env,fetcher);
     const publishingConfigured=Boolean(env.GITHUB_TOKEN)&&env.ENABLE_PUBLISHING==='true';
     if(path==='/api/session'&&req.method==='GET')return json({email:identity.email,publishingConfigured});
-    const gh=new GitHub(env.GITHUB_TOKEN,fetcher);
+    const gh=new GitHub(publishingConfigured?env.GITHUB_TOKEN:null,fetcher);
+    const snapshot=publishingConfigured?null:REVIEW_SNAPSHOT;
     if(path==='/api/catalog'&&req.method==='GET'){
-      const s=await sources(gh,true);
-      return json({email:identity.email,base:{prod:s.prod.sha,preview:s.preview.sha},birds:s.birds,taxonomy:s.cat.taxonomy,crosswalk:s.cat.crosswalk,reference:'AviList v2026 species catalogued in Pokkhi Explorer'});
+      const s=await sources(gh,true,snapshot);
+      return json({email:identity.email,base:{prod:s.prod.sha,preview:s.preview.sha},birds:s.birds,taxonomy:s.cat.taxonomy,crosswalk:s.cat.crosswalk,snapshotDate:snapshot?.date||null,reference:'AviList v2026 species catalogued in Pokkhi Explorer'});
     }
     if(req.method!=='POST'||!['/api/validate','/api/publish'].includes(path))return json({error:'Not found'},404);
     if(req.headers.get('Origin')!==url.origin)fail('Cross-origin publishing is not allowed.',403);
     if(path==='/api/publish'&&!publishingConfigured)fail('Publishing is locked. The site maintainer must enable the verified publishing credential.',503);
     const body=await parseBody(req);if(!obj(body))fail('Invalid request.');
-    const s=await sources(gh,path==='/api/validate');checkBase(body,s);
+    const s=await sources(gh,path==='/api/validate',snapshot);checkBase(body,s);
     if(path==='/api/validate'){
       const draft=validateDraft(body.draft,s.cat,body.hasPhoto===true);
       return json({record:draft.record,original:draft.existing,changed:draft.changed,warnings:draft.warnings,photoChanged:draft.photoChanged,taxonomy:draft.tax});
