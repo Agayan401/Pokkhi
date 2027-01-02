@@ -24,13 +24,13 @@ test('Clerk production JWT, verified primary email, live session and exact allow
  const now=Math.floor(Date.now()/1000),b64=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
  const tok=(claim={})=>{let s=b64({alg:'RS256',kid:'test-key'})+'.'+b64({iss:issuer,azp:origin,iat:now,nbf:now-1,exp:now+60,sub:'user_abc',sid:'sess_abc',...claim});return s+'.'+crypto.sign('RSA-SHA256',Buffer.from(s),privateKey).toString('base64url')};
  const req=(t,path='/api/session',host=origin,extras={})=>new Request(host+path,{headers:{Authorization:'Bearer '+t},...extras});
- let email='admin@example.org',verified='verified',status='active',locked=false;
+ let email='admin@example.org',verified='verified',status='active',locked=false,gitCalls=0;
  const f=async function(url,opts){
   // Cloudflare's native fetch rejects a non-global receiver; Node's fetch does not.
   assert.equal(this,undefined,'fetch must be invoked without a custom receiver');
   if(url===issuer+'/.well-known/jwks.json')return Response.json({keys:[jwk]});
   if(url.startsWith('https://api.github.com/repos/')){
-    assert.equal(opts.method,'GET');assert.equal(opts.headers.Authorization,undefined);
+    gitCalls++;assert.equal(opts.method,'GET');if(!opts.headers.Authorization)return Response.json({message:'API rate limit exceeded'},{status:403});assert.equal(opts.headers.Authorization,'Bearer mock_write');
     if(url.endsWith('/git/ref/heads/main'))return Response.json({object:{sha:'a'.repeat(40)}});
     if(url.endsWith('/git/commits/'+'a'.repeat(40)))return Response.json({tree:{sha:'b'.repeat(40)}});
   }
@@ -61,8 +61,14 @@ test('Clerk production JWT, verified primary email, live session and exact allow
  assert.equal(catalogResponse.status,200);
  const catalogueResult=await catalogResponse.json();
  assert.equal(catalogueResult.birds.length,555);assert.equal(catalogueResult.taxonomy.length,990);
- assert.equal(catalogueResult.base.prod,'a'.repeat(40));assert.equal(catalogueResult.base.preview,'a'.repeat(40));
+ assert.equal(catalogueResult.base.prod,'42980a5857e81635378c23ce60eb6790e3f36890');assert.equal(catalogueResult.base.preview,'ff9f5c818f97d7d41d0d846c5a80ed8db05b9e6a');assert.equal(catalogueResult.snapshotDate,'2027-01-02');
  const validationRequest=new Request(origin+'/api/validate',{method:'POST',headers:{Authorization:'Bearer '+tok(),Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({base:catalogueResult.base,draft,hasPhoto:true})});
  const validationResponse=await handle(validationRequest,env,f);assert.equal(validationResponse.status,200);assert.equal((await validationResponse.json()).record.id,existing.id);
+ assert.equal(gitCalls,0,'snapshot catalogue and review need no GitHub API requests');
+ const liveEnv={...env,GITHUB_TOKEN:'mock_write',ENABLE_PUBLISHING:'true'};
+ const live=await handle(req(tok(),'/api/catalog'),liveEnv,f);assert.equal(live.status,200);
+ const liveCat=await live.json();assert.equal(liveCat.base.prod,'a'.repeat(40));assert.equal(liveCat.snapshotDate,null);assert.equal(gitCalls,4);
+ const stale=new Request(origin+'/api/validate',{method:'POST',headers:{Authorization:'Bearer '+tok(),Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({base:catalogueResult.base,draft,hasPhoto:true})});
+ assert.equal((await handle(stale,liveEnv,f)).status,409,'review snapshot cannot be used when publishing is enabled');
  const p=new Request(origin+'/api/publish',{method:'POST',headers:{Authorization:'Bearer '+tok(),Origin:origin,'Content-Type':'application/json'},body:'{}'});assert.equal((await handle(p,env,f)).status,503);
 });
