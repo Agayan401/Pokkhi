@@ -239,6 +239,48 @@ export async function planChanges(src,validated,photoBytes,version){
   previewFiles['release/checksums.json']=JSON.stringify(manifest,null,2)+'\n';
   return {record,birds,prodFiles,previewFiles,photoVersion:record.photoVersion||null};
 }
+// Dedicated private GitHub App. The long-lived signing key stays in a Worker secret;
+// GitHub issues narrowly scoped, one-hour installation credentials on demand.
+const appCredentials=env=>/^[0-9]+$/.test(String(env.GITHUB_APP_ID||''))&&/^[0-9]+$/.test(String(env.GITHUB_INSTALLATION_ID||''))&&/-----BEGIN (?:RSA )?PRIVATE KEY-----/.test(String(env.GITHUB_APP_PRIVATE_KEY||''));
+const b64u=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const json64=value=>b64u(enc.encode(JSON.stringify(value)));
+function der(tag,bytes){
+  const n=bytes.length;let len=n<128?[n]:[n>>>8,n&255];if(n>=128&&n<256)len=[0x81,n];else if(n>=256)len=[0x82,...len];
+  return Uint8Array.from([tag,...len,...bytes]);
+}
+export function githubKeyDer(pem){
+  const m=String(pem).trim().match(/^-----BEGIN (RSA PRIVATE KEY|PRIVATE KEY)-----\s*([A-Za-z0-9+/=\s]+)-----END \1-----$/);
+  if(!m)fail('GitHub App signing key is not a supported PEM private key.',503);
+  const bytes=b64bytes(m[2].replace(/\s+/g,''));
+  if(m[1]==='PRIVATE KEY')return bytes;
+  // Wrap GitHub's PKCS#1 RSA key in the PKCS#8 PrivateKeyInfo format for Web Crypto.
+  const rsaAlgorithm=[0x30,0x0d,0x06,0x09,0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x01,0x01,0x05,0x00];
+  return der(0x30,Uint8Array.from([0x02,0x01,0x00,...rsaAlgorithm,...der(0x04,bytes)]));
+}
+let appTokenCache=null;
+export async function githubAppToken(env,fetcher=fetch){
+  if(!appCredentials(env))fail('GitHub App publishing credentials are not configured.',503);
+  const app=String(env.GITHUB_APP_ID),installation=String(env.GITHUB_INSTALLATION_ID);
+  // Cache only in the current Worker isolate; refreshing automatically before expiry.
+  const cacheKey=app+':'+installation+':'+await sha256(env.GITHUB_APP_PRIVATE_KEY);
+  if(appTokenCache?.key===cacheKey&&appTokenCache.until>Date.now()+120000)return appTokenCache.token;
+  let jwt;
+  try{
+    const key=await crypto.subtle.importKey('pkcs8',githubKeyDer(env.GITHUB_APP_PRIVATE_KEY),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']);
+    const now=Math.floor(Date.now()/1000),unsigned=json64({alg:'RS256',typ:'JWT'})+'.'+json64({iat:now-60,exp:now+540,iss:app});
+    jwt=unsigned+'.'+b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,enc.encode(unsigned)));
+  }catch{fail('GitHub App signing key is invalid. Contact the maintainer.',503);}
+  const r=await fetcher('https://api.github.com/app/installations/'+installation+'/access_tokens',{method:'POST',headers:{Authorization:'Bearer '+jwt,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'Pokkhi-Admin','Content-Type':'application/json'},body:JSON.stringify({repositories:[PROD.split('/')[1],PREVIEW.split('/')[1]],permissions:{contents:'write'}})});
+  if(!r.ok)fail('GitHub App credential exchange failed ('+r.status+'). Verify its installation and repository scope.',503);
+  const v=await r.json(),until=Date.parse(v.expires_at);
+  if(typeof v.token!=='string'||!v.token||!Number.isFinite(until)||until<=Date.now()+120000||v.permissions?.contents!=='write')fail('GitHub did not return a valid write credential.',503);
+  if(Array.isArray(v.repositories)){
+    const expected=[PROD,PREVIEW].map(x=>x.toLowerCase()).sort(),actual=v.repositories.map(x=>String(x.full_name).toLowerCase()).sort();
+    if(JSON.stringify(expected)!==JSON.stringify(actual))fail('GitHub App repository scope does not match Pokkhi.',503);
+  }
+  appTokenCache={key:cacheKey,token:v.token,until};
+  return v.token;
+}
 export class GitHub{
   constructor(token,fetcher=fetch){this.token=token;this.fetcher=(input,init)=>fetcher(input,init);}
   async call(repo,path,method='GET',data){
@@ -298,10 +340,24 @@ export async function handle(req,env,fetcher=fetch){
     }
     if(req.method==='GET'&&!path.startsWith('/api/'))return asset(path,env,fetcher,config&&url.origin===config.origin?config:null);
     const identity=await authenticate(req,env,fetcher);
-    const publishingConfigured=Boolean(env.GITHUB_TOKEN)&&env.ENABLE_PUBLISHING==='true';
-    if(path==='/api/session'&&req.method==='GET')return json({email:identity.email,publishingConfigured});
-    const gh=new GitHub(publishingConfigured?env.GITHUB_TOKEN:null,fetcher);
+    const publishingConfigured=appCredentials(env)&&env.ENABLE_PUBLISHING==='true';
+    if(path==='/api/session'&&req.method==='GET')return json({email:identity.email,publishingConfigured,publishingCheckAvailable:appCredentials(env)&&!publishingConfigured&&env.ENABLE_PUBLISH_CHECK==='true'});
+    const gh=new GitHub(publishingConfigured?await githubAppToken(env,fetcher):null,fetcher);
     const snapshot=publishingConfigured?null:REVIEW_SNAPSHOT;
+    if(path==='/api/publishing-check'&&req.method==='POST'){
+      if(env.ENABLE_PUBLISH_CHECK!=='true'||publishingConfigured)fail('Publishing check is disabled.',403);
+      if(req.headers.get('Origin')!==url.origin)fail('Cross-origin publishing is not allowed.',403);
+      const body=await parseBody(req);if(body?.confirmed!==true)fail('Confirm the nonpublishing credential check.');
+      const testGit=new GitHub(await githubAppToken(env,fetcher),fetcher);
+      const checks=await Promise.all([PROD,PREVIEW].map(async repo=>{
+        const head=await testGit.head(repo);
+        // Create an unattached, identical-tree commit. No branch or public data is changed.
+        const commit=await testGit.call(repo,'/git/commits','POST',{message:'Pokkhi Admin credential check (no changes)',tree:head.tree,parents:[head.sha]});
+        if(!REF.test(commit.sha||''))fail('GitHub App write check failed.',503);
+        return {repo,read:true,write:true};
+      }));
+      return json({checks,publicBranchesChanged:false});
+    }
     if(path==='/api/catalog'&&req.method==='GET'){
       const s=await sources(gh,true,snapshot);
       return json({email:identity.email,base:{prod:s.prod.sha,preview:s.preview.sha},birds:s.birds,taxonomy:s.cat.taxonomy,crosswalk:s.cat.crosswalk,snapshotDate:snapshot?.date||null,reference:'AviList v2026 species catalogued in Pokkhi Explorer'});
