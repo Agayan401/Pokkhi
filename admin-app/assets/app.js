@@ -3,7 +3,7 @@ let data=null,selected=null,mode='edit',photo=null,photoURL='',converter=null,re
 const fields=['name','sci','assamese','phonetic','iucn','ebird','description','author','license','source'];
 function show(el,text,cls=''){el.textContent=text;el.className=cls;el.hidden=!text;}
 function error(message){show($('form-error'),message)}
-function setBusy(value){busy=value;for(const id of ['add','reload','search','review','publish','back','cancel'])$(id).disabled=value||!data||(id==='publish'&&!publishingEnabled);}
+function setBusy(value){busy=value;for(const id of ['add','reload','search','review','publish','back','cancel'])$(id).disabled=value||(id!=='reload'&&!data)||(id==='publish'&&!publishingEnabled);}
 async function api(path,body){
  const token=await clerk?.session?.getToken();
  if(!token)throw Error('Your session has expired. Sign in again.');
