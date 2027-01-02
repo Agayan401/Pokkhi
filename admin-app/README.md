@@ -2,14 +2,17 @@
 
 Separate, authenticated management application for the Pokkhi directory and both Explorer sites. No observation or habitat changes; no Ask Pokkhi changes. Source lives on an independent branch.
 
-## Deploy
+## Deploy (Clerk Hobby, no billing)
 
-1. Create a separate Cloudflare Worker named `pokkhi-admin` and upload `worker.mjs`. Do not replace the existing assistant Worker.
-2. Set `ASSET_REF` to the exact Git commit containing this directory. Assets and AVIF encoder are loaded from that immutable GitHub revision, never from a moving branch.
-3. Protect the Worker (including preview URLs) with Cloudflare Access. Configure Google as an identity provider and email one-time PIN; configure the Access application's Allow rule with **only** the approved individual emails and no bypass rule. Set the Worker variables `ACCESS_ISSUER` (https://TEAM.cloudflareaccess.com) and `ACCESS_AUD` (application audience tag), and secret `ADMIN_EMAILS` (comma-separated exact emails). Worker verifies RS256 signature, issuer, audience, expiry and the separate allowlist. With any configuration missing, the Worker refuses access.
-4. Create a least-privilege, expiring fine-grained GitHub token, restricted to the two Pokkhi repositories and Contents read/write. Put it **only** in the Worker secret `GITHUB_TOKEN`. Never commit or paste the token in chat. A GitHub App with equivalent scoped permissions and short-lived tokens would be preferable for long-term operation.
-5. Verify logged-out access fails, approved Google and PIN logins work, all other addresses are denied; test actual catalogue load and review. Do not publish a test species/photo to production. Confirm Worker CPU usage stays under the account's limits; no paid upgrade is necessary to configure the app, but large publication requests may require a different execution architecture if the free CPU quota is insufficient.
-6. Publish a real approved edit only after completing the above. GitHub Pages deployment is asynchronous. The Worker uses fast-forward updates only; a partial two-repository publication is reported explicitly.
+1. Deploy `worker.mjs` on the separate Cloudflare Worker named `pokkhi-admin`. Set `ASSET_REF` to the exact Git commit that contains the reviewed assets.
+2. Create a Clerk application on the free Hobby plan. Do not enable paid plans, SMS, or upgrades. Enable verified email-code sign-in and Google social sign-in only (disable passwords, phone, other strategies). Restrict access to the three authorised addresses where the plan allows; the Worker enforces an independent exact allowlist regardless of Clerk restrictions.
+3. Activate a **production** Clerk instance (do not use test credentials for this publishing application). Clerk production requires an owned domain and DNS verification; use the dedicated `admin.pokkhi.in` subdomain and configure only the new admin/auth DNS records. Do not change apex, www, mail or existing Explorer records. Enable Google's production OAuth credentials from that app's Google OAuth project.
+4. Set `CLERK_APP_ORIGIN=https://admin.pokkhi.in` and `CLERK_PUBLISHABLE_KEY` (production key beginning pk_live_); the production frontend issuer is derived from the key and restricted to a pokkhi.in subdomain. Set `CLERK_SECRET_KEY` (sk_live_…) as a Cloudflare encrypted secret, never public source. Keep the existing encrypted exact administrator email list in `ADMIN_EMAILS`. Credentials must be provided securely and remain separate from the public source.
+5. Add a custom domain for this Worker at `admin.pokkhi.in`; the Worker deliberately rejects authentication and publishing from all other origins, including workers.dev preview URLs.
+6. After verifying all approved and unapproved account cases, configure a least-privilege, expiring fine-grained GitHub token, restricted to the two Pokkhi repositories and Contents read/write. Put it in Worker secret `GITHUB_TOKEN`. Set `ENABLE_PUBLISHING=true` only after successful authentication and draft review using production data. Until then users can view/edit drafts in review-only mode after sign-in, but cannot publish.
+7. Verify logged-out and unapproved API calls fail; valid sessions must pass signature, origin, issuer, expiry, fresh session status and verified primary email checks. Test actual catalogue load and review. Do not publish test species/photo changes. Confirm Worker CPU usage remains under the free account's limits; if insufficient, move publication processing to a free GitHub Actions workflow rather than upgrading billing.
+
+The Clerk public SDK is loaded only from the instance's configured production frontend domain. The public login shell has no access to data-editing APIs unless the verified account is authorised. Preview URLs cannot administer the public sites. All publication updates are fast-forward only; partial two-repository updates are reported.
 
 ## Editor
 

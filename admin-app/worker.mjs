@@ -18,30 +18,46 @@ const fail=(message,status=400,detail=null)=>{throw Object.assign(new Error(mess
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 const sha256=async value=>hex(await crypto.subtle.digest('SHA-256',typeof value==='string'?enc.encode(value):value));
-const b64bytes=s=>{if(typeof s!=='string'||!s.length||s.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))fail('Invalid image encoding.');const bin=atob(s);return Uint8Array.from(bin,c=>c.charCodeAt(0));};
+const b64bytes=s=>{if(typeof s!=='string'||!s.length||s.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))fail('Invalid image encoding.');if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(s);const bin=atob(s),out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;};
 const fromB64=s=>dec.decode(b64bytes(s.replace(/\s/g,'')));
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{...securityHeaders(),'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
-function securityHeaders(){return {'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' https://pokkhi.in blob:; connect-src 'self'; worker-src 'self'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"}}
+// Only trust configured Clerk production instances; no test keys, no fallback authentication.
+function authConfig(env){
+  const pk=String(env.CLERK_PUBLISHABLE_KEY||'');
+  const origin=String(env.CLERK_APP_ORIGIN||'').replace(/\/$/,'');
+  const secret=String(env.CLERK_SECRET_KEY||'');
+  const emails=new Set(String(env.ADMIN_EMAILS||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean));
+  if(!/^pk_live_[A-Za-z0-9+/=_-]+$/.test(pk)||!secret.startsWith('sk_live_')||!emails.size)return null;
+  let domain;
+  try{
+    domain=atob(pk.slice(8).replace(/-/g,'+').replace(/_/g,'/'));
+    if(!domain.endsWith('$'))return null;
+    domain=domain.slice(0,-1);
+    if(!/^[a-z0-9.-]+\.pokkhi\.in$/.test(domain)||origin!=='https://admin.pokkhi.in')return null;
+  }catch{return null}
+  return {pk,issuer:'https://'+domain,origin,secret,emails};
+}
+function securityHeaders(config=null){
+  const base={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=()','X-Robots-Tag':'noindex, nofollow'};
+  const csp=config
+    ? "default-src 'none'; script-src 'self' 'wasm-unsafe-eval' "+config.issuer+" https://challenges.cloudflare.com https://*.protect.clerk.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://pokkhi.in https://img.clerk.com blob: data:; connect-src 'self' "+config.issuer+" https://*.protect.clerk.com:* https://img.clerk.com; worker-src 'self' blob:; font-src 'self'; frame-src "+config.issuer+" https://challenges.cloudflare.com https://*.protect.clerk.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+    : "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' https://pokkhi.in blob:; connect-src 'self'; worker-src 'self'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
+  return {...base,'Content-Security-Policy':csp};
+}
 const jwtCache=new Map();
 const b64url=s=>{if(!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Invalid JWT encoding');const v=s.replace(/-/g,'+').replace(/_/g,'/');return b64bytes(v+'='.repeat((4-v.length%4)%4))};
-function authConfig(env){
-  const issuer=String(env.ACCESS_ISSUER||'').replace(/\/$/,'');
-  const audience=String(env.ACCESS_AUD||'');
-  const emails=new Set(String(env.ADMIN_EMAILS||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean));
-  if(!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer)||!audience||!emails.size)return null;
-  return {issuer,audience,emails};
-}
 export async function authenticate(request,env,fetcher=fetch){
   const config=authConfig(env);if(!config)fail('Administrator sign-in is not configured. Publishing is locked.',503);
-  const raw=request.headers.get('Cf-Access-Jwt-Assertion')||'';
-  if(raw.length>12000)fail('Invalid sign-in token.',401);
-  const p=raw.split('.');if(p.length!==3)fail('Sign in using an approved administrator email.',401);
+  if(new URL(request.url).origin!==config.origin)fail('Use the verified Pokkhi Admin domain.',403);
+  const raw=request.headers.get('Authorization')?.match(/^Bearer ([A-Za-z0-9_.-]+)$/)?.[1]||'';
+  if(!raw||raw.length>12000)fail('Sign in using an approved administrator email.',401);
+  const p=raw.split('.');if(p.length!==3)fail('Invalid sign-in token.',401);
   let h,c,sig;try{h=JSON.parse(dec.decode(b64url(p[0])));c=JSON.parse(dec.decode(b64url(p[1])));sig=b64url(p[2]);}catch{fail('Invalid sign-in token.',401);}
   const now=Math.floor(Date.now()/1000);
-  if(h.alg!=='RS256'||typeof h.kid!=='string'||c.iss!==config.issuer||!(Array.isArray(c.aud)?c.aud:[c.aud]).includes(config.audience)||!Number.isFinite(c.exp)||c.exp<=now||!Number.isFinite(c.iat)||c.iat>now+60||(c.nbf!=null&&(!Number.isFinite(c.nbf)||c.nbf>now+60)))fail('Sign-in expired or is not valid for Pokkhi Admin.',401);
+  if(h.alg!=='RS256'||typeof h.kid!=='string'||c.iss!==config.issuer||c.azp!==config.origin||!/^user_[A-Za-z0-9]+$/.test(c.sub||'')||!/^sess_[A-Za-z0-9]+$/.test(c.sid||'')||!Number.isFinite(c.exp)||c.exp<=now||!Number.isFinite(c.iat)||c.iat>now+30||c.exp-c.iat>300||!Number.isFinite(c.nbf)||c.nbf>now+30||(c.sts&&c.sts!=='active')||c.act)fail('Sign-in expired or is not valid for Pokkhi Admin.',401);
   let keys=jwtCache.get(config.issuer);
   if(!keys||keys.until<Date.now()||!keys.keys.some(k=>k.kid===h.kid)){
-    const res=await fetcher(config.issuer+'/cdn-cgi/access/certs',{headers:{Accept:'application/json'}});
+    const res=await fetcher(config.issuer+'/.well-known/jwks.json',{headers:{Accept:'application/json'}});
     if(!res.ok)fail('Sign-in verification is temporarily unavailable.',503);
     const body=await res.json();if(!Array.isArray(body.keys))fail('Sign-in verification is temporarily unavailable.',503);
     keys={keys:body.keys,until:Date.now()+300000};jwtCache.set(config.issuer,keys);
@@ -49,8 +65,19 @@ export async function authenticate(request,env,fetcher=fetch){
   const key=keys.keys.find(k=>k.kid===h.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256'));if(!key)fail('Unknown sign-in key.',401);
   let valid=false;try{const k=await crypto.subtle.importKey('jwk',key,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);valid=await crypto.subtle.verify('RSASSA-PKCS1-v1_5',k,sig,enc.encode(p[0]+'.'+p[1]));}catch{}
   if(!valid)fail('Sign-in signature is not valid.',401);
-  const email=String(c.email||'').toLowerCase();if(!config.emails.has(email))fail('This email is not authorised to administer Pokkhi.',403);
-  return {email,sub:String(c.sub||'')};
+  // Never trust a browser-supplied email or unverified secondary email. Verify the user and session
+  // against the Clerk Backend API using server-only credentials.
+  const headers={Authorization:'Bearer '+config.secret,Accept:'application/json'};
+  const [ur,sr]=await Promise.all([
+    fetcher('https://api.clerk.com/v1/users/'+c.sub,{headers}),
+    fetcher('https://api.clerk.com/v1/sessions/'+c.sid,{headers})]);
+  if(!ur.ok||!sr.ok)fail('Unable to verify your current administrator session.',401);
+  const [user,session]=await Promise.all([ur.json(),sr.json()]);
+  if(user.id!==c.sub||user.banned||user.locked||session.id!==c.sid||session.user_id!==c.sub||session.status!=='active')fail('This session is not active.',401);
+  const primary=user.email_addresses?.find(a=>a.id===user.primary_email_address_id);
+  const email=String(primary?.email_address||'').trim().toLowerCase();
+  if(primary?.verification?.status!=='verified'||!config.emails.has(email))fail('This email is not authorised to administer Pokkhi.',403);
+  return {email,sub:c.sub};
 }
 function readScript(html,id){
   const re=new RegExp('<script type="application/json" id="'+id+'">([\\s\\S]+?)<\\/script>');
@@ -214,13 +241,13 @@ export class GitHub{
   constructor(token,fetcher=fetch){this.token=token;this.fetcher=fetcher;}
   async call(repo,path,method='GET',data){
     if(![PROD,PREVIEW].includes(repo))fail('Invalid repository.',500);
-    const r=await this.fetcher('https://api.github.com/repos/'+repo+path,{method,headers:{Authorization:'Bearer '+this.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'Pokkhi-Admin','Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})});
+    const r=await this.fetcher('https://api.github.com/repos/'+repo+path,{method,headers:{...(this.token?{Authorization:'Bearer '+this.token}:{}),Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'Pokkhi-Admin','Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})});
     let result;try{result=await r.json()}catch{result={}};
     if(!r.ok)fail('GitHub '+method+' request failed ('+r.status+'). '+(r.status===409||r.status===422?'The repository may have changed; reload and review.':r.status===401||r.status===403?'Check the scoped publishing credential and repository permissions.':'Try again shortly.'),r.status===409||r.status===422?409:r.status===401||r.status===403?503:502);
     return result;
   }
   async head(repo){const x=await this.call(repo,'/git/ref/heads/main');const sha=x.object?.sha;if(!REF.test(sha||''))fail('Could not read the repository head.',502);const c=await this.call(repo,'/git/commits/'+sha);return {sha,tree:c.tree.sha};}
-  async file(repo,path,ref){const x=await this.call(repo,'/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+ref);if(x.encoding!=='base64'||!x.content)fail('GitHub file '+path+' was not readable.',502);return fromB64(x.content);}
+  async file(repo,path,ref){if(!REF.test(ref)||![PROD,PREVIEW].includes(repo))fail('Invalid source reference.',500);const r=await this.fetcher('https://raw.githubusercontent.com/'+repo+'/'+ref+'/'+path.split('/').map(encodeURIComponent).join('/'),{headers:{Accept:'text/plain'}});if(!r.ok)fail('GitHub file '+path+' was not readable.',502);return r.text();}
   async stage(repo,head,files,photo,record,message){
     const tree=Object.entries(files).map(([path,content])=>({path,mode:'100644',type:'blob',content}));
     if(photo){const b=await this.call(repo,'/git/blobs','POST',{content:photo,encoding:'base64'});if(!REF.test(b.sha||''))fail('GitHub image blob could not be created.',502);for(const dir of ['images/birds/','images/birds/cards/'])tree.push({path:dir+record.id+'.avif',mode:'100644',type:'blob',sha:b.sha});}
@@ -248,21 +275,28 @@ async function parseBody(req){
   const bytes=new Uint8Array(n);let offset=0;for(const p of parts){bytes.set(p,offset);offset+=p.length;}
   try{return JSON.parse(dec.decode(bytes))}catch{fail('Invalid request JSON.')}
 }
-async function asset(path,env,fetcher){
+async function asset(path,env,fetcher,config){
   const file=ASSETS[path];if(!file)return json({error:'Not found'},404);
   const ref=env.ASSET_REF;if(!REF.test(ref||''))fail('Admin interface deployment is not configured.',503);
   const r=await fetcher('https://raw.githubusercontent.com/'+PROD+'/'+ref+'/'+ASSET_PATH+file);
   if(!r.ok)fail('Admin interface assets could not be loaded.',503);
-  const extension=file.slice(file.lastIndexOf('.'));const headers={...securityHeaders(),'Content-Type':MIME[extension]||'text/plain; charset=utf-8','Cache-Control':file==='index.html'?'no-store':'private, max-age=3600'};
+  const extension=file.slice(file.lastIndexOf('.'));const headers={...securityHeaders(file==='index.html'?config:null),'Content-Type':MIME[extension]||'text/plain; charset=utf-8','Cache-Control':file==='index.html'?'no-store':'private, max-age=3600'};
   return new Response(r.body,{headers});
 }
 export async function handle(req,env,fetcher=fetch){
   try{
     const url=new URL(req.url),path=url.pathname;
+    const config=authConfig(env);
+    // Public shell and SDK configuration contain no directory information or private keys.
+    // Only the dedicated verified custom domain can authenticate; workers.dev cannot publish.
+    if(req.method==='GET'&&path==='/api/auth-config'){
+      if(!config||url.origin!==config.origin)return json({configured:false,message:'Secure sign-in is being configured. Publishing is locked.'});
+      return json({configured:true,publishableKey:config.pk,issuer:config.issuer});
+    }
+    if(req.method==='GET'&&!path.startsWith('/api/'))return asset(path,env,fetcher,config&&url.origin===config.origin?config:null);
     const identity=await authenticate(req,env,fetcher);
-    if(req.method==='GET'&&!path.startsWith('/api/'))return asset(path,env,fetcher);
-    if(path==='/api/session'&&req.method==='GET')return json({email:identity.email,publishingConfigured:Boolean(env.GITHUB_TOKEN)});
-    if(!env.GITHUB_TOKEN)fail('Publishing credential is not configured. No changes can be made.',503);
+    const publishingConfigured=Boolean(env.GITHUB_TOKEN)&&env.ENABLE_PUBLISHING==='true';
+    if(path==='/api/session'&&req.method==='GET')return json({email:identity.email,publishingConfigured});
     const gh=new GitHub(env.GITHUB_TOKEN,fetcher);
     if(path==='/api/catalog'&&req.method==='GET'){
       const s=await sources(gh,true);
@@ -270,6 +304,7 @@ export async function handle(req,env,fetcher=fetch){
     }
     if(req.method!=='POST'||!['/api/validate','/api/publish'].includes(path))return json({error:'Not found'},404);
     if(req.headers.get('Origin')!==url.origin)fail('Cross-origin publishing is not allowed.',403);
+    if(path==='/api/publish'&&!publishingConfigured)fail('Publishing is locked. The site maintainer must enable the verified publishing credential.',503);
     const body=await parseBody(req);if(!obj(body))fail('Invalid request.');
     const s=await sources(gh,path==='/api/validate');checkBase(body,s);
     if(path==='/api/validate'){

@@ -1,10 +1,15 @@
 const $=id=>document.getElementById(id),norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
-let data=null,selected=null,mode='edit',photo=null,photoURL='',converter=null,reviewed=null,busy=false,dirty=false;
+let data=null,selected=null,mode='edit',photo=null,photoURL='',converter=null,reviewed=null,busy=false,dirty=false,clerk=null,publishingEnabled=false;
 const fields=['name','sci','assamese','phonetic','iucn','ebird','description','author','license','source'];
 function show(el,text,cls=''){el.textContent=text;el.className=cls;el.hidden=!text;}
 function error(message){show($('form-error'),message)}
-function setBusy(value){busy=value;for(const id of ['add','reload','search','review','publish','back','cancel'])$(id).disabled=value||!data;}
-async function api(path,body){const r=await fetch('/api/'+path,{credentials:'same-origin',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});let out;try{out=await r.json()}catch{throw Error('Your session may have expired. Sign in again.')}if(!r.ok)throw Error(out.error||'Request failed.');return out;}
+function setBusy(value){busy=value;for(const id of ['add','reload','search','review','publish','back','cancel'])$(id).disabled=value||!data||(id==='publish'&&!publishingEnabled);}
+async function api(path,body){
+ const token=await clerk?.session?.getToken();
+ if(!token)throw Error('Your session has expired. Sign in again.');
+ const r=await fetch('/api/'+path,{credentials:'same-origin',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{method:'POST',body:JSON.stringify(body)}:{})});
+ let out;try{out=await r.json()}catch{throw Error('The service could not respond. Please try again.')}if(!r.ok)throw Error(out.error||'Request failed.');return out;
+}
 function visibleBirds(){
  const q=norm($('search').value);return data.birds.filter(b=>!q||[b.name,b.scientificName,b.assameseName,b.assameseTransliteration,data.crosswalk[b.id]].some(s=>norm(s).includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'en'));
 }
@@ -32,7 +37,7 @@ function searchTax(){
 }
 function draft(){return {mode,id:selected?.id||'',name:$('name').value,scientificName:$('sci').value,assameseName:$('assamese').value,assameseTransliteration:$('phonetic').value,iucnStatus:$('iucn').value,ebirdCode:$('ebird').value,description:$('description').value,photoCredit:{author:$('author').value,license:$('license').value,source:$('source').value},updateCredit:$('edit-credit').checked,rightsConfirmed:$('rights').checked}}
 async function load(){
- setBusy(true);show($('banner'),'Loading the current directory…');try{const s=await api('session');$('account').textContent=s.email;if(!s.publishingConfigured)throw Error('Administrator sign-in is active, but the publishing credential is not configured. Please contact the maintainer.');data=await api('catalog');show($('banner'),'');renderList();}catch(e){show($('banner'),e.message);data=null;$('result-count').textContent='Catalogue unavailable';}finally{setBusy(false);}
+ setBusy(true);show($('banner'),'Loading the current directory…');try{const s=await api('session');$('account').textContent=s.email;publishingEnabled=s.publishingConfigured===true;data=await api('catalog');show($('banner'),publishingEnabled?'':'Review-only mode: you can inspect the directory and validate drafts, but publication is locked until the maintainer enables the publishing credential.');renderList();}catch(e){show($('banner'),e.message);data=null;publishingEnabled=false;$('result-count').textContent='Catalogue unavailable';}finally{setBusy(false);}
 }
 $('search').oninput=renderList;$('add').onclick=()=>{if(canLeave())openEditor(null)};$('reload').onclick=async()=>{if(!canLeave())return;closeEditor();await load()};$('cancel').onclick=()=>{if(canLeave())closeEditor()};
 function closeEditor(){clearPhoto();dirty=false;selected=null;reviewed=null;$('editor').hidden=true;$('review-box').hidden=true;$('empty').hidden=false;renderList()}
@@ -58,6 +63,31 @@ $('editor').onsubmit=async e=>{e.preventDefault();if(busy||converter)return;erro
  }catch(e){error(e.message)}finally{setBusy(false)}};
 $('back').onclick=()=>{$('review-box').hidden=true;$('editor').hidden=false;reviewed=null};
 function b64(buffer){const bytes=new Uint8Array(buffer);let bin='';for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(bin);}
-$('publish').onclick=async()=>{if(!reviewed||busy)return;setBusy(true);$('publish-status').textContent='Verifying and staging both repository updates…';try{const r=await api('publish',{...reviewed,confirmed:true,photoBase64:photo?b64(photo.buffer):null});dirty=false;closeEditor();await load();show($('banner'),r.previewSynced?'Published: '+r.record.name+'. Both repositories were updated. Site deployment may take a few minutes.':r.warning,r.previewSynced?'success':'');if(r.prodCommit){const a=document.createElement('a');a.href='https://github.com/Agayan401/Pokkhi/commit/'+r.prodCommit;a.textContent=' View production commit';a.target='_blank';a.rel='noopener';$('banner').append(a)}if(r.previewSynced&&r.previewCommit){const a=document.createElement('a');a.href='https://github.com/Agayan401/pokkhi-habitat-explorer/commit/'+r.previewCommit;a.textContent=' · View preview commit';a.target='_blank';a.rel='noopener';$('banner').append(a)}}catch(e){$('publish-status').textContent=e.message}finally{setBusy(false)}};
+$('publish').onclick=async()=>{if(!reviewed||busy||!publishingEnabled)return;setBusy(true);$('publish-status').textContent='Verifying and staging both repository updates…';try{const r=await api('publish',{...reviewed,confirmed:true,photoBase64:photo?b64(photo.buffer):null});dirty=false;closeEditor();await load();show($('banner'),r.previewSynced?'Published: '+r.record.name+'. Both repositories were updated. Site deployment may take a few minutes.':r.warning,r.previewSynced?'success':'');if(r.prodCommit){const a=document.createElement('a');a.href='https://github.com/Agayan401/Pokkhi/commit/'+r.prodCommit;a.textContent=' View production commit';a.target='_blank';a.rel='noopener';$('banner').append(a)}if(r.previewSynced&&r.previewCommit){const a=document.createElement('a');a.href='https://github.com/Agayan401/pokkhi-habitat-explorer/commit/'+r.previewCommit;a.textContent=' · View preview commit';a.target='_blank';a.rel='noopener';$('banner').append(a)}}catch(e){$('publish-status').textContent=e.message}finally{setBusy(false)}};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-load();
+// Clerk's production configuration is exposed by the Worker, but the credentials that
+// verify email ownership and publish content never leave the server.
+async function loadScript(src,key){
+ await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.crossOrigin='anonymous';if(key)script.setAttribute('data-clerk-publishable-key',key);script.onload=resolve;script.onerror=()=>reject(Error('Secure sign-in could not load. Please refresh.'));document.head.append(script)});
+}
+async function start(){
+ try{
+  const res=await fetch('/api/auth-config',{cache:'no-store'}),config=await res.json();
+  if(!config.configured){$('login-status').textContent=config.message||'Administrator authentication is not configured.';return}
+  if(!/^https:\/\/[a-z0-9.-]+\.pokkhi\.in$/.test(config.issuer)||!config.publishableKey.startsWith('pk_live_'))throw Error('Secure sign-in configuration is invalid.');
+  await loadScript(config.issuer+'/npm/@clerk/ui@1/dist/ui.browser.js');
+  await loadScript(config.issuer+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js',config.publishableKey);
+  clerk=window.Clerk; if(!clerk)throw Error('Secure sign-in could not start.');
+  await clerk.load();
+  let active=false;
+  async function sync(){
+   if(!clerk.session){active=false;data=null;publishingEnabled=false;$('workspace-main').hidden=true;$('login').hidden=false;$('sign-out').hidden=true;$('account').textContent='Administrator sign-in';$('login-status').textContent='';if(!$('clerk-sign-in').hasChildNodes())clerk.mountSignIn($('clerk-sign-in'),{routing:'hash',forceRedirectUrl:location.origin+'/',fallbackRedirectUrl:location.origin+'/',signUpForceRedirectUrl:location.origin+'/'});return}
+   if(active)return;active=true;clerk.unmountSignIn($('clerk-sign-in'));$('sign-out').hidden=false;
+   try{const session=await api('session');$('account').textContent=session.email;$('login').hidden=true;$('workspace-main').hidden=false;await load()}
+   catch(err){$('workspace-main').hidden=true;$('login').hidden=false;$('login-status').textContent=err.message;$('account').textContent='Access restricted'}
+  }
+  $('sign-out').onclick=async()=>{if(!canLeave())return;dirty=false;await clerk.signOut({redirectUrl:location.origin+'/'})};
+  await sync();clerk.addListener(()=>{void sync()});
+ }catch(err){$('login-status').textContent=err.message||'Secure sign-in could not load.'}
+}
+start();
