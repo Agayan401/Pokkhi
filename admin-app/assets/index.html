@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pokkhi Admin</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js?v=review-snapshot-20270102"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pokkhi Admin</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js?v=github-app-20270102"></script></head>
 <body>
 <header><div class="brand"><span class="brand-mark">পক্ষী</span><div><strong>Pokkhi Admin</strong><small>Bird directory management</small></div></div><div class="session"><span id="account">Administrator sign-in</span><button type="button" id="sign-out" hidden>Sign out</button></div></header>
 <section id="login" class="login-shell" aria-labelledby="login-heading">
@@ -8,6 +8,7 @@
 <main id="workspace-main" hidden>
 <div class="heading"><div><h1>Bird directory</h1><p>Maintain species names, photographs and identification details.</p></div><button id="add" class="primary" disabled>＋ Add species</button></div>
 <div id="banner" role="status" hidden></div>
+<div id="publishing-check-box" hidden><button id="publishing-check" type="button">Verify publishing credential</button><p id="publishing-check-status" role="status"></p></div>
 <div class="workspace">
 <aside class="panel library"><div class="panel-heading"><h2>Species <span id="count"></span></h2><button class="quiet" id="reload" disabled>Refresh</button></div><input id="search" type="search" autocomplete="off" placeholder="English, Assamese or scientific name" aria-label="Find species" disabled><p id="result-count" class="small">Loading catalogue…</p><ul id="bird-list" aria-label="Directory species"></ul></aside>
 <section class="panel editor"><div id="empty"><h2>Select a bird to edit</h2><p>Search the directory or add a species from the accepted regional reference.</p></div>
