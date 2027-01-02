@@ -238,7 +238,7 @@ export async function planChanges(src,validated,photoBytes,version){
   return {record,birds,prodFiles,previewFiles,photoVersion:record.photoVersion||null};
 }
 export class GitHub{
-  constructor(token,fetcher=fetch){this.token=token;this.fetcher=fetcher;}
+  constructor(token,fetcher=fetch){this.token=token;this.fetcher=(input,init)=>fetcher(input,init);}
   async call(repo,path,method='GET',data){
     if(![PROD,PREVIEW].includes(repo))fail('Invalid repository.',500);
     const r=await this.fetcher('https://api.github.com/repos/'+repo+path,{method,headers:{...(this.token?{Authorization:'Bearer '+this.token}:{}),Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'Pokkhi-Admin','Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})});
@@ -328,6 +328,11 @@ export async function handle(req,env,fetcher=fetch){
     await gh.advance(PROD,s.prod.sha,prodCommit);
     try{await gh.advance(PREVIEW,s.preview.sha,previewCommit)}catch(e){return json({published:true,previewSynced:false,record:plan.record,prodCommit,previewCommit,warning:'Directory and production Explorer were published. Experimental Explorer sync failed; reload the catalogue and retry the edit or contact the maintainer. Do not add the species again.'},207)}
     return json({published:true,previewSynced:true,record:plan.record,prodCommit,previewCommit,photoVersion:plan.photoVersion,message:'Published to both repositories. GitHub Pages may take a few minutes to deploy.'});
-  }catch(e){return json({error:e.status?e.message:'Unexpected error. No publication result could be verified. Reload before retrying.',detail:e.status?e.detail:undefined},e.status||500)}
+  }catch(e){
+    const path=new URL(req.url).pathname;
+    const fallback=path==='/api/catalog'?'The catalogue could not be loaded. No data was changed. Refresh to try again.':path==='/api/validate'?'Draft validation could not finish. No data was changed. Try again.':path==='/api/publish'?'Unexpected error. No publication result could be verified. Reload before retrying.':'The service could not complete this request. Try again.';
+    if(!e.status)console.error('Pokkhi Admin request failed', {route:['/api/catalog','/api/session','/api/validate','/api/publish'].includes(path)?path:'other',type:e instanceof TypeError?'TypeError':e instanceof SyntaxError?'SyntaxError':'Error'});
+    return json({error:e.status?e.message:fallback,detail:e.status?e.detail:undefined},e.status||500);
+  }
 }
 export default {fetch(req,env){return handle(req,env)}};
