@@ -20,7 +20,7 @@ const fail=(message,status=400,detail=null)=>{throw Object.assign(new Error(mess
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 const sha256=async value=>hex(await crypto.subtle.digest('SHA-256',typeof value==='string'?enc.encode(value):value));
-const b64bytes=s=>{if(typeof s!=='string'||!s.length||s.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))fail('Invalid image encoding.');if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(s);const bin=atob(s),out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;};
+const b64bytes=s=>{if(typeof s!=='string'||!s.length||s.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))fail('Invalid image encoding.');const native=Reflect.get(Uint8Array,'fromBase64');if(typeof native==='function')return Reflect.apply(native,Uint8Array,[s]);const bin=atob(s),out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;};
 const fromB64=s=>dec.decode(b64bytes(s.replace(/\s/g,'')));
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{...securityHeaders(),'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 // Only trust configured Clerk production instances; no test keys, no fallback authentication.
@@ -293,6 +293,7 @@ export class GitHub{
   async head(repo){const x=await this.call(repo,'/git/ref/heads/main');const sha=x.object?.sha;if(!REF.test(sha||''))fail('Could not read the repository head.',502);const c=await this.call(repo,'/git/commits/'+sha);return {sha,tree:c.tree.sha};}
   async file(repo,path,ref){if(!REF.test(ref)||![PROD,PREVIEW].includes(repo))fail('Invalid source reference.',500);const r=await this.fetcher('https://raw.githubusercontent.com/'+repo+'/'+ref+'/'+path.split('/').map(encodeURIComponent).join('/'),{headers:{Accept:'text/plain'}});if(!r.ok)fail('GitHub file '+path+' was not readable.',502);return r.text();}
   async stage(repo,head,files,photo,record,message){
+    /** @type {Array<{path:string,mode:string,type:string,content?:string,sha?:string}>} */
     const tree=Object.entries(files).map(([path,content])=>({path,mode:'100644',type:'blob',content}));
     if(photo){const b=await this.call(repo,'/git/blobs','POST',{content:photo,encoding:'base64'});if(!REF.test(b.sha||''))fail('GitHub image blob could not be created.',502);for(const dir of ['images/birds/','images/birds/cards/'])tree.push({path:dir+record.id+'.avif',mode:'100644',type:'blob',sha:b.sha});}
     const t=await this.call(repo,'/git/trees','POST',{base_tree:head.tree,tree});const commit=await this.call(repo,'/git/commits','POST',{message,tree:t.sha,parents:[head.sha]});if(!REF.test(commit.sha||''))fail('GitHub commit could not be staged.',502);return commit.sha;
