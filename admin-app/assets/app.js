@@ -78,7 +78,8 @@ async function start(){
   await loadScript(config.issuer+'/npm/@clerk/ui@1/dist/ui.browser.js');
   await loadScript(config.issuer+'/npm/@clerk/clerk-js@6/dist/clerk.browser.js',config.publishableKey);
   clerk=window.Clerk; if(!clerk)throw Error('Secure sign-in could not start.');
-  await clerk.load();
+  if(typeof window.__internal_ClerkUICtor!=='function')throw Error('Secure sign-in interface could not load. Please refresh.');
+  await clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}});
   let active=false;
   async function sync(){
    if(!clerk.session){active=false;data=null;publishingEnabled=false;$('workspace-main').hidden=true;$('login').hidden=false;$('sign-out').hidden=true;$('account').textContent='Administrator sign-in';$('login-status').textContent='';if(!$('clerk-sign-in').hasChildNodes())clerk.mountSignIn($('clerk-sign-in'),{routing:'hash',forceRedirectUrl:location.origin+'/',fallbackRedirectUrl:location.origin+'/',signUpForceRedirectUrl:location.origin+'/'});return}
