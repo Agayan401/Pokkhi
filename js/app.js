@@ -390,7 +390,7 @@ function getAssameseDisplay(bird) {
 
 async function loadBirds() {
     try {
-        const response = await fetch("data/birds.json?v=adminmyemahvk");
+        const response = await fetch("data/birds.json?v=adminmyeo6ip8");
         if (!response.ok) {
             throw new Error(`Failed to load birds.json (${response.status})`);
         }
